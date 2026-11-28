@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 
+import { ProtectedRoute } from "@/components/common";
 import { authRoutes } from "@/features/auth/router";
 import { scrumRoutes } from "@/features/scrum/router";
 import { RootLayout } from "../layouts";
@@ -8,8 +9,11 @@ export const router = createBrowserRouter([
   {
     element: <RootLayout />,
     children: [
-        ...scrumRoutes,
-        ...authRoutes,
+      {
+        element: <ProtectedRoute />,
+        children: [...scrumRoutes],
+      },
+      ...authRoutes,
     ],
   },
 ]);

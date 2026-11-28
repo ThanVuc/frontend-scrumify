@@ -11,7 +11,7 @@ export const useLogout = () => {
     return useMutation({
         mutationFn: logout,
         onSuccess: () => {
-            queryClient.removeQueries({ queryKey: AUTH_QUERY_KEYS.currentUser });
+            queryClient.setQueryData(AUTH_QUERY_KEYS.currentUser, null);
             toast.add({
                 title: "Logout successful",
                 description: "You have signed out successfully.",

@@ -1,4 +1,8 @@
+import { queryClient } from "@/lib/query-client";
+import { AUTH_QUERY_KEYS } from "../constants";
 import { ApiError, type ApiErrorResponse } from "../types/error";
+
+const AUTH_CREDENTIAL_PATHS = new Set(["/as/login", "/as/register"]);
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
@@ -60,6 +64,10 @@ export const apiClient = async (
             path: parsedBody.path ?? path,
             traceId: parsedBody.traceId ?? "",
         };
+
+        if (response.status === 401 && !AUTH_CREDENTIAL_PATHS.has(path)) {
+            queryClient.setQueryData(AUTH_QUERY_KEYS.currentUser, null);
+        }
 
         throw new ApiError(errorBody, response.status);
     }

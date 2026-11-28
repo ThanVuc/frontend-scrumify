@@ -1,7 +1,17 @@
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "@/shared/hooks/useAuth";
 import authCover from "../assets/auth-cover.png";
 import { AuthCard } from "../components";
+import { getSafeRedirectPath } from "../utils/redirect";
 
 export const AuthPage = () => {
+  const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
+
+  if (!isLoading && isAuthenticated) {
+    return <Navigate to={getSafeRedirectPath(location.state)} replace />;
+  }
+
   return (
     <main className="relative min-h-screen">
       <div

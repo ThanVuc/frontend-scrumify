@@ -31,6 +31,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
+import { ScrumSidebarUserFooter } from "../ScrumSidebarUserFooter";
 
 export const getProjectSectionTitleKey = (
   pathname: string,
@@ -376,6 +377,8 @@ export const ProjectSidebar = ({
           </SidebarContent>
         </>
       )}
+
+      <ScrumSidebarUserFooter />
 
       <SidebarRail />
     </Sidebar>
