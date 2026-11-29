@@ -30,6 +30,11 @@ export interface SprintSummary {
   name: string;
 }
 
+export interface UserSummary {
+  id: string;
+  name: string;
+}
+
 export interface PbiResponse {
   id: string;
   code: string;
@@ -43,6 +48,7 @@ export interface PbiResponse {
   status: PbiStatus | string;
   priority: PbiPriority | string;
   storyPoints: number | null;
+  createdBy: UserSummary;
   createdAt: string;
   updatedAt: string;
   archivedAt?: string | null;
@@ -61,6 +67,7 @@ export interface PbiTaskItem {
   priority?: string | number;
   assignee?: { id: string; name: string } | null;
   assigneeId?: string | null;
+  createdBy?: UserSummary;
 }
 
 export interface PbiDetailResponse {

@@ -19,6 +19,7 @@ import {
   PBI_TYPE_OPTIONS,
   PbiTypeIcon,
 } from "../../components/pbi/PbiMetadataBadges";
+import { useProjectEpics } from "../../hooks";
 import type { ProjectDetailResponse } from "../../types";
 import type { CreatePbiForm } from "./createPbi.form";
 
@@ -29,6 +30,8 @@ type CreatePbiFieldsProps = {
 
 export const CreatePbiFields = ({ form, project }: CreatePbiFieldsProps) => {
   const { t } = useTranslation();
+  const { data: epicList } = useProjectEpics(project?.id);
+  const epics = epicList?.items ?? [];
 
   return (
     <div className="px-6 py-5">
@@ -254,34 +257,49 @@ export const CreatePbiFields = ({ form, project }: CreatePbiFieldsProps) => {
 
         <form.Field
           name="epicId"
-          children={(field) => (
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
-                  />
-                }
-              >
-                <LayersIcon className="size-3.5 text-muted-foreground" />
-                <span>
-                  {field.state.value ? field.state.value : t("pbi.fields.noEpic")}
-                </span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="w-44 rounded-xl border border-border bg-popover p-1 shadow-xl"
-              >
-                <DropdownMenuItem
-                  onClick={() => field.handleChange(null)}
-                  className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+          children={(field) => {
+            const selectedEpic = epics.find(
+              (epic) => epic.id === field.state.value,
+            );
+
+            return (
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
+                    />
+                  }
                 >
-                  {t("pbi.fields.noEpic")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
+                  <LayersIcon className="size-3.5 text-muted-foreground" />
+                  <span>
+                    {selectedEpic ? selectedEpic.name : t("pbi.fields.noEpic")}
+                  </span>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="start"
+                  className="max-h-56 w-52 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-xl"
+                >
+                  <DropdownMenuItem
+                    onClick={() => field.handleChange(null)}
+                    className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+                  >
+                    {t("pbi.fields.noEpic")}
+                  </DropdownMenuItem>
+                  {epics.map((epic) => (
+                    <DropdownMenuItem
+                      key={epic.id}
+                      onClick={() => field.handleChange(epic.id)}
+                      className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+                    >
+                      <span className="truncate">{epic.name}</span>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            );
+          }}
         />
       </div>
     </div>

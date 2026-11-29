@@ -1,9 +1,13 @@
+export { useCreateEpic } from "./useCreateEpic";
 export { useCreatePbi } from "./useCreatePbi";
 export { useCreateProject } from "./useCreateProject";
+export { useEpicDetail } from "./useEpicDetail";
 export { useInviteMembers } from "./useInviteMembers";
 export { useLookupInvitableUsers } from "./useLookupInvitableUsers";
 export { usePbiDetail } from "./usePbiDetail";
 export { useProjectDetail } from "./useProjectDetail";
+export { useProjectEpics } from "./useProjectEpics";
 export { useProjectPbis } from "./useProjectPbis";
 export { useProjects } from "./useProjects";
+export { useUpdateEpic } from "./useUpdateEpic";
 export { useUpdatePbi } from "./useUpdatePbi";

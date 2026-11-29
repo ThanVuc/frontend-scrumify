@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CircleAlertIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { ApiErrorState } from "@/components/common";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { ApiError } from "@/shared/types/error";
@@ -70,34 +63,15 @@ export const ProjectOverviewPage = () => {
   if (isError || !project) {
     return (
       <div className="mx-auto max-w-6xl">
-        <Alert variant="destructive">
-          <CircleAlertIcon />
-          <AlertTitle>{t("projectOverview.loadErrorTitle")}</AlertTitle>
-          <AlertDescription>
-            {t("projects.errorCodeLabel")}{" "}
-            <span className="break-all font-mono font-medium">
-              {errorCode}
-            </span>
-          </AlertDescription>
-          <AlertAction className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-            >
-              {t("common.retry")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => navigate("/projects")}
-            >
-              {t("common.backToProjects")}
-            </Button>
-          </AlertAction>
-        </Alert>
+        <ApiErrorState
+          title={t("projectOverview.loadErrorTitle")}
+          errorCode={errorCode}
+          onRetry={() => refetch()}
+          secondaryAction={{
+            label: t("common.backToProjects"),
+            onClick: () => navigate("/projects"),
+          }}
+        />
       </div>
     );
   }

@@ -1,3 +1,9 @@
+export {
+  createEpic,
+  getEpicDetail,
+  listProjectEpics,
+  updateEpic,
+} from "./epic.api";
 export { inviteMembers, listInvitableUsers } from "./member.api";
 export {
   createPbi,

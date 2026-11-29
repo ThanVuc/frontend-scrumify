@@ -1,13 +1,8 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CircleAlertIcon, ListChecksIcon, PlusIcon } from "lucide-react";
+import { ListChecksIcon, PlusIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { ApiErrorState, EmptySearchState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,7 +12,12 @@ import { ApiError } from "@/shared/types/error";
 import { CreatePbiDialog } from "../components/pbi/CreatePbiDialog";
 import { PbiFilterBar } from "../components/pbi/PbiFilterBar";
 import { PbiListRow } from "../components/pbi/PbiListRow";
-import { useProjectDetail, useProjectPbis, useUpdatePbi } from "../hooks";
+import {
+  useProjectDetail,
+  useProjectEpics,
+  useProjectPbis,
+  useUpdatePbi,
+} from "../hooks";
 import type { EpicSummary, PbiStatus, PbiType } from "../types";
 
 export const PbiListPage = () => {
@@ -45,6 +45,7 @@ export const PbiListPage = () => {
   };
 
   const { data: project } = useProjectDetail(id);
+  const { data: epicList } = useProjectEpics(id);
   const {
     data: backlog,
     isLoading,
@@ -62,6 +63,9 @@ export const PbiListPage = () => {
 
   const pbis = backlog?.pbis ?? [];
   const epicMap = new Map<string, EpicSummary>();
+  for (const epic of epicList?.items ?? []) {
+    epicMap.set(epic.id, { id: epic.id, name: epic.name });
+  }
   for (const pbi of pbis) {
     if (pbi.epic) {
       epicMap.set(pbi.epic.id, pbi.epic);
@@ -165,55 +169,49 @@ export const PbiListPage = () => {
       )}
 
       {isError && (
-        <Alert variant="destructive">
-          <CircleAlertIcon />
-          <AlertTitle>{t("pbi.list.loadErrorTitle")}</AlertTitle>
-          <AlertDescription>
-            {t("projects.errorCodeLabel")}{" "}
-            <span className="break-all font-mono font-medium">
-              {errorCode}
-            </span>
-          </AlertDescription>
-          <AlertAction>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-            >
-              {t("common.retry")}
-            </Button>
-          </AlertAction>
-        </Alert>
+        <ApiErrorState
+          title={t("pbi.list.loadErrorTitle")}
+          errorCode={errorCode}
+          onRetry={() => refetch()}
+        />
       )}
 
       {!isLoading && !isError && (
         <>
           {pbis.length === 0 ? (
-            <Card className="rounded-xl border border-dashed border-border bg-surface py-0 shadow-none ring-0">
-              <CardContent className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-                <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-white/[0.04]">
-                  <ListChecksIcon className="size-5 text-info" />
-                </div>
-                <div className="space-y-1">
-                  <h2 className="text-sm font-semibold text-foreground">
-                    {t("pbi.list.emptyTitle")}
-                  </h2>
-                  <p className="text-xs text-muted-foreground">
-                    {t("pbi.list.emptyDescription")}
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  disabled={!project}
-                  onClick={() => setIsCreateOpen(true)}
-                  className="mt-1 inline-flex h-auto items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
-                >
-                  <PlusIcon className="size-3.5" />
-                  {t("pbi.list.newPbi")}
-                </Button>
-              </CardContent>
-            </Card>
+            statusFilter || typeFilter || epicFilter || debouncedSearch.trim() ? (
+              <EmptySearchState
+                title={t("pbi.list.emptySearchTitle")}
+                query={debouncedSearch}
+                onClear={handleClearFilters}
+                className="rounded-xl border border-border bg-surface"
+              />
+            ) : (
+              <Card className="rounded-xl border border-dashed border-border bg-surface py-0 shadow-none ring-0">
+                <CardContent className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+                  <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-white/[0.04]">
+                    <ListChecksIcon className="size-5 text-info" />
+                  </div>
+                  <div className="space-y-1">
+                    <h2 className="text-sm font-semibold text-foreground">
+                      {t("pbi.list.emptyTitle")}
+                    </h2>
+                    <p className="text-xs text-muted-foreground">
+                      {t("pbi.list.emptyDescription")}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    disabled={!project}
+                    onClick={() => setIsCreateOpen(true)}
+                    className="mt-1 inline-flex h-auto items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
+                  >
+                    <PlusIcon className="size-3.5" />
+                    {t("pbi.list.newPbi")}
+                  </Button>
+                </CardContent>
+              </Card>
+            )
           ) : (
             <div className="space-y-2.5">
               {pbis.map((pbi) => (

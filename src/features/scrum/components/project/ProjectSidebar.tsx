@@ -45,7 +45,7 @@ export const getProjectSectionTitleKey = (
   if (pathname === `${basePath}/tasks`) {
     return "projectNav.allTasks" as const;
   }
-  if (pathname === `${basePath}/epics`) {
+  if (pathname.startsWith(`${basePath}/epics`)) {
     return "projectNav.epics" as const;
   }
   if (pathname === `${basePath}/sprints/active`) {

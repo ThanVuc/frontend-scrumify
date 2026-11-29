@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CircleAlertIcon, FolderIcon, PlusIcon } from "lucide-react";
-import {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { FolderIcon, PlusIcon } from "lucide-react";
+import { ApiErrorState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -80,26 +75,11 @@ export const ProjectsPage = () => {
       )}
 
       {isError && (
-        <Alert variant="destructive">
-          <CircleAlertIcon />
-          <AlertTitle>{t("projects.loadErrorTitle")}</AlertTitle>
-          <AlertDescription>
-            {t("projects.errorCodeLabel")}{" "}
-            <span className="break-all font-mono font-medium">
-              {errorCode}
-            </span>
-          </AlertDescription>
-          <AlertAction>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-            >
-              {t("common.retry")}
-            </Button>
-          </AlertAction>
-        </Alert>
+        <ApiErrorState
+          title={t("projects.loadErrorTitle")}
+          errorCode={errorCode}
+          onRetry={() => refetch()}
+        />
       )}
 
       {!isLoading && !isError && (

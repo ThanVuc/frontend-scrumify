@@ -6,7 +6,19 @@
     "new": "Tạo mới",
     "cancel": "Hủy",
     "close": "Đóng",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "emptySearch": {
+      "title": "Không tìm thấy kết quả",
+      "matchPrefix": "Không có mục nào khớp với",
+      "matchSuffix": "Kiểm tra lại chính tả hoặc thử xóa bộ lọc.",
+      "descriptionNoQuery": "Không có mục nào khớp với bộ lọc hiện tại. Hãy thử điều chỉnh hoặc xóa bộ lọc.",
+      "clearAction": "Xóa tìm kiếm & bộ lọc"
+    },
+    "apiError": {
+      "title": "Đã xảy ra lỗi",
+      "description": "Xin lỗi, đã xảy ra sự cố. Vui lòng thử lại sau.",
+      "retryAction": "Thử lại"
+    }
   },
   "nav": {
     "dailyNews": "Tin tức hằng ngày",
@@ -148,6 +160,7 @@
       "type": "Loại",
       "status": "Trạng thái",
       "priority": "Độ ưu tiên",
+      "createdBy": "Người tạo",
       "sprint": "Sprint",
       "noSprint": "Chưa gán Sprint",
       "storyPoints": "Story Point",
@@ -171,6 +184,7 @@
       "movedToTop": "Đã đưa PBI lên đầu backlog",
       "loadErrorTitle": "Không thể tải Product Backlog",
       "emptyTitle": "Chưa có mục backlog nào",
+      "emptySearchTitle": "Không tìm thấy mục backlog nào",
       "emptyDescription": "Tạo Product Backlog Item đầu tiên để bắt đầu lập kế hoạch tính năng, lỗi và công việc kỹ thuật.",
       "newPbi": "Tạo PBI"
     },
@@ -206,7 +220,85 @@
       "loadErrorTitle": "Không thể tải thông tin PBI",
       "backToBacklog": "Quay lại Backlog",
       "updateErrorTitle": "Cập nhật PBI thất bại",
+      "updateError": "Không thể lưu thay đổi. Vui lòng thử lại.",
+      "openSprint": "Mở sprint",
+      "openEpic": "Mở epic"
+    }
+  },
+  "epic": {
+    "list": {
+      "title": "Epics",
+      "subtitle": "Các sáng kiến cấp cao nhóm các mục Product Backlog qua các sprint.",
+      "newEpic": "Tạo Epic",
+      "stats": {
+        "totalEpicsLabel": "TỔNG SỐ EPIC",
+        "activeCount": "{{count}} đang hoạt động",
+        "totalPbisLabel": "PRODUCT BACKLOG ITEMS",
+        "pbisCount": "{{count}} PBI",
+        "overallCompletionLabel": "TIẾN ĐỘ TỔNG THỂ",
+        "progressPct": "{{percent}}% hoàn thành"
+      },
+      "rowStats": "{{completed}} xong • {{inProgress}} đang làm",
+      "loadErrorTitle": "Không thể tải danh sách Epic",
+      "emptyTitle": "Chưa có Epic nào",
+      "emptyDescription": "Tạo Epic đầu tiên để nhóm các mục Product Backlog liên quan thành một sáng kiến."
+    },
+    "create": {
+      "headerTitle": "Tạo Epic mới",
+      "nameLabel": "Tên Epic",
+      "namePlaceholder": "Tên Epic",
+      "descriptionLabel": "Mô tả Epic",
+      "descriptionPlaceholder": "Mô tả phạm vi sáng kiến, mục tiêu hoặc các cột mốc chính...",
+      "createMore": "Tạo thêm",
+      "submit": "Tạo Epic",
+      "submitting": "Đang tạo...",
+      "errorTitle": "Tạo Epic thất bại",
+      "successTitle": "Đã tạo Epic",
+      "successDescription": "{{code}} \"{{name}}\" đã sẵn sàng."
+    },
+    "detail": {
+      "identifier": "Mã Epic",
+      "backlogItemsLabel": "Số lượng PBI",
+      "pbisCount": "{{count}} PBI",
+      "totalStoryPoints": "Tổng Story Point",
+      "progress": "Tiến độ",
+      "completedCardLabel": "ĐÃ HOÀN THÀNH",
+      "workloadCardLabel": "KHỐI LƯỢNG",
+      "linkedPbisUnit": "PBI đã liên kết",
+      "backlogItemsTitle": "Product Backlog Items",
+      "statusAll": "Trạng thái: Tất cả",
+      "addPbi": "Thêm PBI",
+      "unlinkPbi": "Gỡ khỏi Epic",
+      "unlinkPbiAria": "Gỡ {{code}} khỏi Epic",
+      "unlinkedTitle": "Đã gỡ PBI khỏi Epic",
+      "noLinkedPbis": "Chưa có PBI nào được liên kết với Epic này.",
+      "noFilteredPbis": "Không có PBI nào khớp với trạng thái đã chọn.",
+      "archive": "Lưu trữ",
+      "archivedTitle": "Đã lưu trữ Epic",
+      "archivedDescription": "{{code}} đã được lưu trữ.",
+      "loadErrorTitle": "Không thể tải thông tin Epic",
+      "backToEpics": "Quay lại Epics",
+      "updateErrorTitle": "Cập nhật Epic thất bại",
       "updateError": "Không thể lưu thay đổi. Vui lòng thử lại."
+    },
+    "addPbis": {
+      "headerTitle": "Thêm PBI vào Epic",
+      "subtitle": "Chọn các mục Product Backlog để liên kết với {{code}} ({{name}}).",
+      "searchPlaceholder": "Tìm kiếm PBI theo tiêu đề hoặc mã...",
+      "allTab": "Tất cả {{count}}",
+      "selectAll": "Chọn tất cả PBI đang hiển thị",
+      "colKey": "Mã",
+      "colSummary": "Tóm tắt",
+      "colType": "Loại",
+      "colPoints": "Điểm",
+      "emptyAvailable": "Tất cả PBI đang hoạt động trong dự án đã được liên kết với Epic này.",
+      "emptySearch": "Không có PBI nào khớp với từ khóa hoặc bộ lọc loại.",
+      "selectedSummary": "Đã chọn {{count}} PBI • Tổng {{points}} Story Point",
+      "clearSelection": "Bỏ chọn",
+      "totalLinked": "Tổng PBI: {{count}} PBI đã liên kết",
+      "submit": "Thêm vào Epic ({{count}})",
+      "successTitle": "Đã liên kết PBI với Epic",
+      "successDescription": "Đã thêm {{count}} PBI vào {{code}}."
     }
   }
 }

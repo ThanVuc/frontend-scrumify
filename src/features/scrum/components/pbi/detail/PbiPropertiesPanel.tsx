@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  ArrowUpRightIcon,
   CalendarIcon,
   ChevronDownIcon,
   ClockIcon,
@@ -9,14 +10,18 @@ import {
   RefreshCwIcon,
   SignalHighIcon,
   TagIcon,
+  UserIcon,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useProjectEpics } from "../../../hooks";
 import type {
+  EpicSummary,
   PbiResponse,
   ProjectDetailResponse,
   SprintSummary,
@@ -84,6 +89,16 @@ export const PbiPropertiesPanel = ({
     });
   }
   const sprintOptions = Array.from(sprintOptionsMap.values());
+
+  const { data: epicList } = useProjectEpics(project?.id);
+  const epicOptionsMap = new Map<string, EpicSummary>();
+  for (const item of epicList?.items ?? []) {
+    epicOptionsMap.set(item.id, { id: item.id, name: item.name });
+  }
+  if (pbi.epic) {
+    epicOptionsMap.set(pbi.epic.id, pbi.epic);
+  }
+  const epicOptions = Array.from(epicOptionsMap.values());
 
   const startEditingPoints = () => {
     pointsCancelledRef.current = false;
@@ -246,8 +261,44 @@ export const PbiPropertiesPanel = ({
 
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-muted-foreground">
+            <UserIcon className="size-3.5" />
+            {t("pbi.fields.createdBy")}
+          </span>
+          <span className="inline-flex max-w-36 items-center gap-1.5 text-xs font-medium text-foreground-secondary">
+            {pbi.createdBy?.name ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-elevated text-[10px] font-semibold text-foreground"
+                >
+                  {pbi.createdBy.name[0]?.toUpperCase() ?? "?"}
+                </span>
+                <span className="truncate">{pbi.createdBy.name}</span>
+              </>
+            ) : (
+              <span className="text-muted-foreground">—</span>
+            )}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <CalendarIcon className="size-3.5" />
-            {t("pbi.fields.sprint")}
+            <span>{t("pbi.fields.sprint")}</span>
+            {project?.id && pbi.sprint && (
+              <Link
+                to={
+                  project.activeSprint?.id === pbi.sprint.id
+                    ? `/projects/${project.id}/sprints/active`
+                    : `/projects/${project.id}/sprints`
+                }
+                title={t("pbi.detail.openSprint")}
+                aria-label={t("pbi.detail.openSprint")}
+                className="rounded p-0.5 text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+              >
+                <ArrowUpRightIcon className="size-3.5" />
+              </Link>
+            )}
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -344,9 +395,19 @@ export const PbiPropertiesPanel = ({
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <LayersIcon className="size-3.5" />
-            {t("pbi.fields.epic")}
+            <span>{t("pbi.fields.epic")}</span>
+            {project?.id && (pbi.epic?.id || pbi.epicId) && (
+              <Link
+                to={`/projects/${project.id}/epics/${pbi.epic?.id ?? pbi.epicId}`}
+                title={t("pbi.detail.openEpic")}
+                aria-label={t("pbi.detail.openEpic")}
+                className="rounded p-0.5 text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+              >
+                <ArrowUpRightIcon className="size-3.5" />
+              </Link>
+            )}
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -377,18 +438,19 @@ export const PbiPropertiesPanel = ({
               >
                 {t("pbi.fields.noEpic")}
               </DropdownMenuItem>
-              {pbi.epic && (
+              {epicOptions.map((epic) => (
                 <DropdownMenuItem
+                  key={epic.id}
                   onClick={() => {
-                    if (pbi.epicId !== pbi.epic?.id) {
-                      onUpdate({ epicId: pbi.epic!.id });
+                    if (pbi.epicId !== epic.id) {
+                      onUpdate({ epicId: epic.id });
                     }
                   }}
                   className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
                 >
-                  {pbi.epic.name}
+                  <span className="truncate">{epic.name}</span>
                 </DropdownMenuItem>
-              )}
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

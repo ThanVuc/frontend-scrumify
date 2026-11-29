@@ -5,6 +5,7 @@ export {
   PROJECT_STAT_ICON,
   SCRUM_QUERY_KEYS,
 } from "./constants/scrum.constants";
+export { createEpicSchema, updateEpicSchema } from "./schema/epic.schema";
 export { createProjectSchema } from "./schema/createProject.schema";
 export {
   inviteEmailSchema,
@@ -17,6 +18,17 @@ export {
   pbiTypeSchema,
   updatePbiSchema,
 } from "./schema/pbi.schema";
+export type {
+  CreateEpicRequest,
+  EpicBacklogItem,
+  EpicDetailResponse,
+  EpicItemStatistic,
+  EpicListItem,
+  EpicListResponse,
+  EpicResponse,
+  EpicStatistic,
+  UpdateEpicRequest,
+} from "./types/epic.types";
 export type {
   InvitableUser,
   InvitableUserListResponse,
@@ -36,6 +48,7 @@ export type {
   PbiType,
   SprintSummary,
   UpdatePbiRequest,
+  UserSummary,
 } from "./types/pbi.types";
 export type {
   ActiveSprintDetail,

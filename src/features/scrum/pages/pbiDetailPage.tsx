@@ -3,15 +3,9 @@ import {
   ArchiveIcon,
   ArrowLeftIcon,
   ChevronRightIcon,
-  CircleAlertIcon,
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { ApiErrorState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
@@ -114,34 +108,15 @@ export const PbiDetailPage = () => {
   if (isError || !detail) {
     return (
       <div className="mx-auto max-w-6xl">
-        <Alert variant="destructive">
-          <CircleAlertIcon />
-          <AlertTitle>{t("pbi.detail.loadErrorTitle")}</AlertTitle>
-          <AlertDescription>
-            {t("projects.errorCodeLabel")}{" "}
-            <span className="break-all font-mono font-medium">
-              {errorCode}
-            </span>
-          </AlertDescription>
-          <AlertAction className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-            >
-              {t("common.retry")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => navigate(backlogPath)}
-            >
-              {t("pbi.detail.backToBacklog")}
-            </Button>
-          </AlertAction>
-        </Alert>
+        <ApiErrorState
+          title={t("pbi.detail.loadErrorTitle")}
+          errorCode={errorCode}
+          onRetry={() => refetch()}
+          secondaryAction={{
+            label: t("pbi.detail.backToBacklog"),
+            onClick: () => navigate(backlogPath),
+          }}
+        />
       </div>
     );
   }
@@ -172,7 +147,7 @@ export const PbiDetailPage = () => {
           size="sm"
           disabled={updatePbiMutation.isPending}
           onClick={handleArchive}
-          className="h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-white/[0.08] hover:text-foreground"
+          className="h-auto gap-1.5 rounded-full border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive hover:bg-destructive/20 hover:text-destructive"
         >
           <ArchiveIcon className="size-3.5" />
           {t("pbi.detail.archive")}

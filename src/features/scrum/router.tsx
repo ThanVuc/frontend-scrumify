@@ -1,5 +1,7 @@
 import type { RouteObject } from "react-router-dom";
 import {
+  EpicDetailPage,
+  EpicListPage,
   PbiDetailPage,
   PbiListPage,
   ProjectLayout,
@@ -49,7 +51,11 @@ export const scrumRoutes: RouteObject[] = [
       },
       {
         path: "epics",
-        element: null,
+        element: <EpicListPage />,
+      },
+      {
+        path: "epics/:epicId",
+        element: <EpicDetailPage />,
       },
       {
         path: "sprints/active",

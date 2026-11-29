@@ -6,7 +6,19 @@
     "new": "New",
     "cancel": "Cancel",
     "close": "Close",
-    "language": "Language"
+    "language": "Language",
+    "emptySearch": {
+      "title": "No items found",
+      "matchPrefix": "No items match",
+      "matchSuffix": "Check your spelling or try clearing your filters.",
+      "descriptionNoQuery": "No items match your current filters. Try adjusting or clearing your filters.",
+      "clearAction": "Clear search & filters"
+    },
+    "apiError": {
+      "title": "Something went wrong",
+      "description": "Sorry, something went wrong. Please try again later.",
+      "retryAction": "Try again"
+    }
   },
   "nav": {
     "dailyNews": "Daily news",
@@ -148,6 +160,7 @@
       "type": "Type",
       "status": "Status",
       "priority": "Priority",
+      "createdBy": "Created by",
       "sprint": "Sprint",
       "noSprint": "No Sprint",
       "storyPoints": "Story Point",
@@ -171,6 +184,7 @@
       "movedToTop": "Moved PBI to top of backlog",
       "loadErrorTitle": "Unable to load product backlog",
       "emptyTitle": "No backlog items yet",
+      "emptySearchTitle": "No backlog items found",
       "emptyDescription": "Create your first Product Backlog Item to start planning features, bugs, and technical work.",
       "newPbi": "New PBI"
     },
@@ -206,7 +220,85 @@
       "loadErrorTitle": "Unable to load PBI",
       "backToBacklog": "Back to Backlog",
       "updateErrorTitle": "Failed to update PBI",
+      "updateError": "Unable to save changes. Please try again.",
+      "openSprint": "Open sprint",
+      "openEpic": "Open epic"
+    }
+  },
+  "epic": {
+    "list": {
+      "title": "Epics",
+      "subtitle": "High-level initiatives grouping Product Backlog Items across sprints.",
+      "newEpic": "New Epic",
+      "stats": {
+        "totalEpicsLabel": "TOTAL EPICS",
+        "activeCount": "{{count}} Active",
+        "totalPbisLabel": "PRODUCT BACKLOG ITEMS",
+        "pbisCount": "{{count}} Total PBIs",
+        "overallCompletionLabel": "OVERALL COMPLETION",
+        "progressPct": "{{percent}}% Progress"
+      },
+      "rowStats": "{{completed}} done • {{inProgress}} active",
+      "loadErrorTitle": "Unable to load epics",
+      "emptyTitle": "No epics yet",
+      "emptyDescription": "Create your first Epic to group related Product Backlog Items into initiatives."
+    },
+    "create": {
+      "headerTitle": "New epic",
+      "nameLabel": "Epic name",
+      "namePlaceholder": "Epic name",
+      "descriptionLabel": "Epic description",
+      "descriptionPlaceholder": "Describe the initiative scope, goals, or key milestones...",
+      "createMore": "Create more",
+      "submit": "Create epic",
+      "submitting": "Creating...",
+      "errorTitle": "Failed to create epic",
+      "successTitle": "Epic created",
+      "successDescription": "{{code}} \"{{name}}\" is ready."
+    },
+    "detail": {
+      "identifier": "Epic Identifier",
+      "backlogItemsLabel": "Backlog Items",
+      "pbisCount": "{{count}} PBIs",
+      "totalStoryPoints": "Total Story Points",
+      "progress": "Progress",
+      "completedCardLabel": "COMPLETED",
+      "workloadCardLabel": "WORKLOAD",
+      "linkedPbisUnit": "Linked PBIs",
+      "backlogItemsTitle": "Product Backlog Items",
+      "statusAll": "Status: All",
+      "addPbi": "Add PBI",
+      "unlinkPbi": "Unlink from epic",
+      "unlinkPbiAria": "Unlink {{code}} from epic",
+      "unlinkedTitle": "PBI unlinked from epic",
+      "noLinkedPbis": "No PBIs linked to this epic yet.",
+      "noFilteredPbis": "No linked PBIs match the selected status.",
+      "archive": "Archive",
+      "archivedTitle": "Epic archived",
+      "archivedDescription": "{{code}} has been archived.",
+      "loadErrorTitle": "Unable to load epic",
+      "backToEpics": "Back to Epics",
+      "updateErrorTitle": "Failed to update epic",
       "updateError": "Unable to save changes. Please try again."
+    },
+    "addPbis": {
+      "headerTitle": "Add PBIs to epic",
+      "subtitle": "Select Product Backlog Items to link to {{code}} ({{name}}).",
+      "searchPlaceholder": "Search backlog PBIs by title or key...",
+      "allTab": "All {{count}}",
+      "selectAll": "Select all visible PBIs",
+      "colKey": "Key",
+      "colSummary": "Summary",
+      "colType": "Type",
+      "colPoints": "Points",
+      "emptyAvailable": "All active project PBIs are already linked to this epic.",
+      "emptySearch": "No backlog PBIs match your search or type filter.",
+      "selectedSummary": "{{count}} PBIs selected • {{points}} Story points total",
+      "clearSelection": "Clear selection",
+      "totalLinked": "Total PBIs: {{count}} PBIs linked",
+      "submit": "Add to epic ({{count}})",
+      "successTitle": "PBIs linked to epic",
+      "successDescription": "Added {{count}} PBI(s) to {{code}}."
     }
   }
 }

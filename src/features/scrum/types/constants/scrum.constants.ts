@@ -35,4 +35,8 @@ export const SCRUM_QUERY_KEYS = {
   projectPbis: (projectId: string | undefined, query?: BacklogQuery) =>
     ["projects", projectId, "pbis", query] as const,
   pbiDetail: (pbiId: string | undefined) => ["pbis", pbiId] as const,
+  epicsRoot: ["epics"] as const,
+  projectEpics: (projectId: string | undefined) =>
+    ["projects", projectId, "epics"] as const,
+  epicDetail: (epicId: string | undefined) => ["epics", epicId] as const,
 };
