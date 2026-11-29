@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { HashIcon } from "lucide-react";
+import { MarkdownEditor } from "@/components/common";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
   deriveProjectKey,
@@ -74,16 +75,15 @@ export const CreateProjectFields = ({
                 {t("projects.create.descriptionLabel")}
               </FieldLabel>
 
-              <textarea
+              <MarkdownEditor
                 id={field.name}
-                name={field.name}
                 value={field.state.value}
+                onChange={(value) => field.handleChange(value)}
                 onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.value)}
                 placeholder={t("projects.create.descriptionPlaceholder")}
-                aria-label={t("projects.create.descriptionLabel")}
-                rows={3}
-                className="min-h-[76px] w-full resize-none bg-transparent text-sm leading-relaxed text-foreground-subtle outline-none placeholder:text-muted-foreground/50"
+                ariaLabel={t("projects.create.descriptionLabel")}
+                className="min-h-[76px] max-h-36 w-full overflow-y-auto bg-transparent pr-1 text-sm leading-relaxed text-foreground-subtle"
+                editorClassName="min-h-[76px]"
               />
 
               {isInvalid && (

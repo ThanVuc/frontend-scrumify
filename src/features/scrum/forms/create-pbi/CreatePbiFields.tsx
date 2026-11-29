@@ -6,6 +6,7 @@ import {
   LayersIcon,
   SignalHighIcon,
 } from "lucide-react";
+import { MarkdownEditor } from "@/components/common";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -78,16 +79,15 @@ export const CreatePbiFields = ({ form, project }: CreatePbiFieldsProps) => {
                 {t("pbi.create.descriptionLabel")}
               </FieldLabel>
 
-              <textarea
+              <MarkdownEditor
                 id={field.name}
-                name={field.name}
                 value={field.state.value}
+                onChange={(value) => field.handleChange(value)}
                 onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.value)}
                 placeholder={t("pbi.create.descriptionPlaceholder")}
-                aria-label={t("pbi.create.descriptionLabel")}
-                rows={4}
-                className="min-h-[92px] w-full resize-none bg-transparent text-sm leading-relaxed text-foreground-subtle outline-none placeholder:text-muted-foreground/50"
+                ariaLabel={t("pbi.create.descriptionLabel")}
+                className="min-h-[92px] max-h-40 w-full overflow-y-auto bg-transparent pr-1 text-sm leading-relaxed text-foreground-subtle"
+                editorClassName="min-h-[92px]"
               />
 
               {isInvalid && (

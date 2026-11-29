@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PencilIcon, SettingsIcon, UserPlusIcon } from "lucide-react";
+import { MarkdownContent } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import type { ProjectDetailResponse } from "../../../types";
 
@@ -38,9 +39,10 @@ export const ProjectOverviewHeader = ({
         </div>
 
         {project.description && (
-          <p className="mt-1 max-w-2xl text-[13px] text-muted-foreground">
-            {project.description}
-          </p>
+          <MarkdownContent
+            content={project.description}
+            className="mt-1 max-h-20 max-w-2xl overflow-y-auto pr-1 text-[13px] text-muted-foreground"
+          />
         )}
       </div>
 

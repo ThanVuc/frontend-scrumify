@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2Icon } from "lucide-react";
+import { MarkdownContent, MarkdownEditor } from "@/components/common";
 import type { PbiResponse, UpdatePbiRequest } from "../../../types";
 
 type PbiInlineContentProps = {
@@ -24,6 +25,7 @@ export const PbiInlineContent = ({
   const [descriptionDraft, setDescriptionDraft] = useState(
     pbi.description ?? "",
   );
+  const descriptionDraftRef = useRef(pbi.description ?? "");
   const descriptionCancelledRef = useRef(false);
 
   const startEditingTitle = () => {
@@ -50,8 +52,10 @@ export const PbiInlineContent = ({
   };
 
   const startEditingDescription = () => {
+    const initial = pbi.description ?? "";
     descriptionCancelledRef.current = false;
-    setDescriptionDraft(pbi.description ?? "");
+    descriptionDraftRef.current = initial;
+    setDescriptionDraft(initial);
     setIsEditingDescription(true);
   };
 
@@ -63,13 +67,14 @@ export const PbiInlineContent = ({
     }
 
     const current = pbi.description ?? "";
+    const nextDescription = descriptionDraftRef.current;
     setIsEditingDescription(false);
 
-    if (descriptionDraft === current) {
+    if (nextDescription === current) {
       return;
     }
 
-    await onUpdate({ description: descriptionDraft });
+    await onUpdate({ description: nextDescription });
   };
 
   return (
@@ -117,50 +122,53 @@ export const PbiInlineContent = ({
 
       {isEditingDescription ? (
         <div className="space-y-1.5">
-          <textarea
+          <MarkdownEditor
             autoFocus
-            rows={5}
             value={descriptionDraft}
-            onChange={(event) => setDescriptionDraft(event.target.value)}
+            onChange={(nextValue) => {
+              descriptionDraftRef.current = nextValue;
+              setDescriptionDraft(nextValue);
+            }}
             onBlur={commitDescription}
-            onKeyDown={(event) => {
-              if (
-                event.key === "Enter" &&
-                (event.ctrlKey || event.metaKey)
-              ) {
-                event.preventDefault();
-                event.currentTarget.blur();
-              } else if (event.key === "Escape") {
-                event.preventDefault();
-                descriptionCancelledRef.current = true;
-                setIsEditingDescription(false);
-              }
+            onSubmitShortcut={commitDescription}
+            onCancel={() => {
+              descriptionCancelledRef.current = true;
+              setIsEditingDescription(false);
             }}
             placeholder={t("pbi.detail.descriptionPlaceholder")}
-            aria-label={t("pbi.create.descriptionLabel")}
-            className="min-h-[120px] w-full resize-y rounded-lg border border-border bg-surface-inset px-3 py-2.5 text-sm leading-relaxed text-foreground-secondary outline-none placeholder:text-muted-foreground/60 focus:border-foreground/25"
+            ariaLabel={t("pbi.create.descriptionLabel")}
+            className="min-h-[120px] max-h-64 w-full overflow-y-auto rounded-lg border border-border bg-surface-inset px-3 py-2.5 text-sm leading-relaxed text-foreground-secondary focus-within:border-foreground/25"
+            editorClassName="min-h-[96px]"
           />
           <p className="text-[11px] text-muted-foreground">
             {t("pbi.detail.descriptionEditHint")}
           </p>
         </div>
       ) : (
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           onClick={startEditingDescription}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              startEditingDescription();
+            }
+          }}
           title={t("pbi.detail.clickToEdit")}
-          className="-mx-2.5 block w-full cursor-text rounded-lg px-2.5 py-2 text-left text-sm leading-relaxed transition-colors hover:bg-white/[0.04]"
+          className="-mx-2.5 block max-h-64 w-full cursor-text overflow-y-auto rounded-lg px-2.5 py-2 text-left text-sm leading-relaxed transition-colors hover:bg-white/[0.04]"
         >
           {pbi.description ? (
-            <span className="whitespace-pre-wrap text-foreground-secondary">
-              {pbi.description}
-            </span>
+            <MarkdownContent
+              content={pbi.description}
+              className="text-foreground-secondary"
+            />
           ) : (
             <span className="text-muted-foreground/70">
               {t("pbi.detail.descriptionPlaceholder")}
             </span>
           )}
-        </button>
+        </div>
       )}
     </div>
   );
