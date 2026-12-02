@@ -3,15 +3,22 @@ import type {
   CreateEpicRequest,
   EpicDetailResponse,
   EpicListResponse,
+  EpicQuery,
   EpicResponse,
   UpdateEpicRequest,
 } from "../types";
 
 export const listProjectEpics = async (
   projectId: string,
+  query: EpicQuery = {},
 ): Promise<EpicListResponse> => {
   const response = await apiClient(
     `/projects/${encodeURIComponent(projectId)}/epics`,
+    {
+      query: {
+        search: query.search?.trim() || undefined,
+      },
+    },
   );
   return response.json();
 };

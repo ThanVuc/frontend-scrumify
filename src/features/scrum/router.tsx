@@ -8,6 +8,8 @@ import {
   ProjectOverviewPage,
   ProjectsPage,
   ScrumLayout,
+  TaskDetailPage,
+  TaskListPage,
 } from "./pages";
 
 export const scrumRoutes: RouteObject[] = [
@@ -47,7 +49,11 @@ export const scrumRoutes: RouteObject[] = [
       },
       {
         path: "tasks",
-        element: null,
+        element: <TaskListPage />,
+      },
+      {
+        path: "tasks/:taskId",
+        element: <TaskDetailPage />,
       },
       {
         path: "epics",

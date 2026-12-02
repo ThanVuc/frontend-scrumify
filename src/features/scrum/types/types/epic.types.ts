@@ -5,6 +5,10 @@ import type { PbiStatus, UserSummary } from "./pbi.types";
 export type CreateEpicRequest = z.infer<typeof createEpicSchema>;
 export type UpdateEpicRequest = z.infer<typeof updateEpicSchema>;
 
+export interface EpicQuery {
+  search?: string;
+}
+
 export interface EpicItemStatistic {
   completionCount: number;
   inProgressCount: number;

@@ -42,7 +42,7 @@ export const getProjectSectionTitleKey = (
   if (pathname.startsWith(`${basePath}/pbis`)) {
     return "projectNav.allPbis" as const;
   }
-  if (pathname === `${basePath}/tasks`) {
+  if (pathname.startsWith(`${basePath}/tasks`)) {
     return "projectNav.allTasks" as const;
   }
   if (pathname.startsWith(`${basePath}/epics`)) {
@@ -64,6 +64,7 @@ type ProjectSidebarProps = {
   hasActiveSprint?: boolean;
   onSelectItem: (path: string) => void;
   onBackToProjects: () => void;
+  onNewTask: () => void;
 };
 
 export const ProjectSidebar = ({
@@ -72,6 +73,7 @@ export const ProjectSidebar = ({
   hasActiveSprint,
   onSelectItem,
   onBackToProjects,
+  onNewTask,
 }: ProjectSidebarProps) => {
   const { t } = useTranslation();
   const { state, isMobile } = useSidebar();
@@ -149,6 +151,7 @@ export const ProjectSidebar = ({
                 type="button"
                 variant="ghost"
                 size="icon-sm"
+                onClick={onNewTask}
                 aria-label={t("common.new")}
                 title={`${t("common.new")} (C)`}
                 className="size-8 rounded-lg border border-border bg-white/[0.06] text-foreground hover:bg-white/[0.1]"
@@ -240,6 +243,7 @@ export const ProjectSidebar = ({
             <div className="px-1 pb-3">
               <button
                 type="button"
+                onClick={onNewTask}
                 className="flex w-full items-center justify-between rounded-lg border border-border bg-white/[0.03] px-3 py-2 text-[13px] font-medium text-foreground transition-colors hover:bg-white/[0.06]"
               >
                 <span className="flex items-center gap-2">
@@ -298,7 +302,9 @@ export const ProjectSidebar = ({
                       <SidebarMenuSub className="mt-1 border-border py-0.5">
                         {backlogItems.map((item) => {
                           const Icon = item.icon;
-                          const isActive = activePath === item.path;
+                          const isActive =
+                            activePath === item.path ||
+                            activePath.startsWith(`${item.path}/`);
 
                           return (
                             <SidebarMenuSubItem key={item.path}>

@@ -1,6 +1,12 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  Outlet,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import { LanguageSwitcher } from "@/components/common";
 import {
   Breadcrumb,
@@ -20,19 +26,45 @@ import {
   getProjectSectionTitleKey,
   ProjectSidebar,
 } from "../components/project/ProjectSidebar";
-import { useProjectDetail } from "../hooks";
+import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
+import { TaskCodeBadge } from "../components/task/TaskMetadataBadges";
+import {
+  useEpicDetail,
+  usePbiDetail,
+  useProjectDetail,
+  useTaskDetail,
+} from "../hooks";
 
 export const ProjectLayout = () => {
   const { t } = useTranslation();
-  const { id } = useParams<{ id: string }>();
+  const { id, pbiId, taskId, epicId } = useParams<{
+    id: string;
+    pbiId?: string;
+    taskId?: string;
+    epicId?: string;
+  }>();
   const location = useLocation();
   const navigate = useNavigate();
 
   const projectId = id ?? "";
+  const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
   const { data: project } = useProjectDetail(id);
+  const { data: pbiDetail } = usePbiDetail(pbiId);
+  const { data: taskDetail } = useTaskDetail(id, taskId);
+  const { data: epicDetail } = useEpicDetail(epicId);
+
   const activeSection = t(
     getProjectSectionTitleKey(location.pathname, projectId),
   );
+
+  const isDetailRoute = Boolean(pbiId || taskId || epicId);
+  const sectionPath = pbiId
+    ? `/projects/${projectId}/pbis`
+    : taskId
+      ? `/projects/${projectId}/tasks`
+      : epicId
+        ? `/projects/${projectId}/epics`
+        : `/projects/${projectId}`;
 
   return (
     <SidebarProvider
@@ -45,6 +77,7 @@ export const ProjectLayout = () => {
         hasActiveSprint={Boolean(project?.activeSprint)}
         onSelectItem={(path) => navigate(path)}
         onBackToProjects={() => navigate("/projects")}
+        onNewTask={() => setIsCreateTaskOpen(true)}
       />
       <SidebarInset>
         <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-4">
@@ -65,8 +98,74 @@ export const ProjectLayout = () => {
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>{activeSection}</BreadcrumbPage>
+                {isDetailRoute ? (
+                  <BreadcrumbLink render={<Link to={sectionPath} />}>
+                    {activeSection}
+                  </BreadcrumbLink>
+                ) : (
+                  <BreadcrumbPage>{activeSection}</BreadcrumbPage>
+                )}
               </BreadcrumbItem>
+
+              {pbiId && (
+                <>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>
+                      {pbiDetail?.pbi.code ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-xs font-medium text-foreground">
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full bg-info"
+                          />
+                          {pbiDetail.pbi.code}
+                        </span>
+                      ) : (
+                        "..."
+                      )}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                </>
+              )}
+
+              {taskId && (
+                <>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>
+                      {taskDetail?.task.code ? (
+                        <TaskCodeBadge
+                          code={taskDetail.task.code}
+                          isDebt={taskDetail.task.isDebt}
+                        />
+                      ) : (
+                        "..."
+                      )}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                </>
+              )}
+
+              {epicId && (
+                <>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>
+                      {epicDetail?.code ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-xs font-medium text-foreground">
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full bg-info"
+                          />
+                          {epicDetail.code}
+                        </span>
+                      ) : (
+                        "..."
+                      )}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                </>
+              )}
             </BreadcrumbList>
           </Breadcrumb>
           <div className="ml-auto">
@@ -77,6 +176,14 @@ export const ProjectLayout = () => {
           <Outlet />
         </main>
       </SidebarInset>
+
+      {project && (
+        <CreateTaskDialog
+          open={isCreateTaskOpen}
+          onOpenChange={setIsCreateTaskOpen}
+          project={project}
+        />
+      )}
     </SidebarProvider>
   );
 };

@@ -1,14 +1,22 @@
 import { useTranslation } from "react-i18next";
 import { PlusIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import type { PbiTaskItem } from "../../../types";
+import { TaskCodeBadge } from "../../task/TaskMetadataBadges";
 import { PbiStatusBadge, PbiStatusIcon } from "../PbiMetadataBadges";
 
 type PbiTasksSectionProps = {
+  projectId: string;
   tasks: PbiTaskItem[];
+  onAddTask: () => void;
 };
 
-export const PbiTasksSection = ({ tasks }: PbiTasksSectionProps) => {
+export const PbiTasksSection = ({
+  projectId,
+  tasks,
+  onAddTask,
+}: PbiTasksSectionProps) => {
   const { t } = useTranslation();
 
   return (
@@ -27,8 +35,8 @@ export const PbiTasksSection = ({ tasks }: PbiTasksSectionProps) => {
           type="button"
           variant="ghost"
           size="sm"
-          disabled
-          className="gap-1 text-xs text-muted-foreground disabled:opacity-40"
+          onClick={onAddTask}
+          className="gap-1 text-xs text-foreground-secondary hover:bg-white/[0.06] hover:text-foreground"
         >
           <PlusIcon className="size-3.5" />
           {t("pbi.detail.addTask")}
@@ -42,11 +50,15 @@ export const PbiTasksSection = ({ tasks }: PbiTasksSectionProps) => {
       ) : (
         <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
           {tasks.map((task) => (
-            <div
+            <Link
               key={task.id}
-              className="flex items-center justify-between gap-3 px-4 py-3"
+              to={`/projects/${projectId}/tasks/${task.id}`}
+              className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-surface-elevated"
             >
               <div className="flex min-w-0 items-center gap-2.5">
+                {task.code && (
+                  <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
+                )}
                 <PbiStatusIcon status={task.status} className="shrink-0" />
                 <span className="truncate text-sm text-foreground">
                   {task.title}
@@ -61,7 +73,7 @@ export const PbiTasksSection = ({ tasks }: PbiTasksSectionProps) => {
                   </span>
                 )}
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

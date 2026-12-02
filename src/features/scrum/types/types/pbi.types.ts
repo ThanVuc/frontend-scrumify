@@ -6,6 +6,7 @@ import type {
   pbiTypeSchema,
   updatePbiSchema,
 } from "../schema/pbi.schema";
+import type { CommentResponse } from "./comment.types";
 
 export type PbiType = z.infer<typeof pbiTypeSchema>;
 export type PbiStatus = z.infer<typeof pbiStatusSchema>;
@@ -40,6 +41,7 @@ export interface PbiResponse {
   code: string;
   backlogId: string;
   epicId: string | null;
+  sprintId?: string | null;
   epic?: EpicSummary | null;
   sprint?: SprintSummary | null;
   title: string;
@@ -62,8 +64,10 @@ export interface BacklogResponse {
 
 export interface PbiTaskItem {
   id: string;
+  code?: string;
   title: string;
   status: string;
+  isDebt?: boolean;
   priority?: string | number;
   assignee?: { id: string; name: string } | null;
   assigneeId?: string | null;
@@ -73,4 +77,5 @@ export interface PbiTaskItem {
 export interface PbiDetailResponse {
   pbi: PbiResponse;
   tasks: PbiTaskItem[];
+  comments?: CommentResponse[];
 }

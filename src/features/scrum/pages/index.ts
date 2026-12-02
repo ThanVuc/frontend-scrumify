@@ -6,3 +6,5 @@ export { ProjectLayout } from "./projectLayout";
 export { ProjectOverviewPage } from "./projectOverviewPage";
 export { ProjectsPage } from "./projectsPage";
 export { ScrumLayout } from "./scrumLayout";
+export { TaskDetailPage } from "./taskDetailPage";
+export { TaskListPage } from "./taskListPage";

@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LayersIcon, PlusIcon } from "lucide-react";
+import { LayersIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ApiErrorState } from "@/components/common";
+import { ApiErrorState, EmptySearchState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,7 +10,6 @@ import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { ApiError } from "@/shared/types/error";
 import { CreateEpicDialog } from "../components/epic/CreateEpicDialog";
 import { EpicListRow } from "../components/epic/EpicListRow";
-import { EpicStatsCards } from "../components/epic/EpicStatsCards";
 import { useProjectDetail, useProjectEpics } from "../hooks";
 
 export const EpicListPage = () => {
@@ -19,7 +18,28 @@ export const EpicListPage = () => {
   const navigate = useNavigate();
   const projectId = id ?? "";
 
+  const [searchInput, setSearchInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  const handleSearchChange = (value: string) => {
+    setSearchInput(value);
+    if (searchTimerRef.current) {
+      clearTimeout(searchTimerRef.current);
+    }
+    searchTimerRef.current = setTimeout(() => {
+      setDebouncedSearch(value);
+    }, 500);
+  };
+
+  const handleClearSearch = () => {
+    if (searchTimerRef.current) {
+      clearTimeout(searchTimerRef.current);
+    }
+    setSearchInput("");
+    setDebouncedSearch("");
+  };
 
   const { data: project } = useProjectDetail(id);
   const {
@@ -28,14 +48,11 @@ export const EpicListPage = () => {
     isError,
     error,
     refetch,
-  } = useProjectEpics(id);
+  } = useProjectEpics(id, {
+    search: debouncedSearch || undefined,
+  });
 
   const epics = epicList?.items ?? [];
-  const statistic = epicList?.statistic ?? {
-    totalEpics: 0,
-    totalPBIs: 0,
-    overallCompletion: 0,
-  };
 
   const errorCode =
     error instanceof ApiError
@@ -63,28 +80,18 @@ export const EpicListPage = () => {
           className="inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
         >
           <PlusIcon className="size-3.5" />
-          {t("epic.list.newEpic")}
+          {t("common.new")}
         </Button>
       </div>
 
       {isLoading && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {[0, 1, 2].map((index) => (
-              <Skeleton
-                key={index}
-                className="h-[74px] rounded-xl bg-white/[0.06]"
-              />
-            ))}
-          </div>
-          <div className="space-y-2.5">
-            {[0, 1, 2].map((index) => (
-              <Skeleton
-                key={index}
-                className="h-16 rounded-xl bg-white/[0.06]"
-              />
-            ))}
-          </div>
+        <div className="space-y-2.5">
+          {[0, 1, 2].map((index) => (
+            <Skeleton
+              key={index}
+              className="h-16 rounded-xl bg-white/[0.06]"
+            />
+          ))}
         </div>
       )}
 
@@ -98,9 +105,40 @@ export const EpicListPage = () => {
 
       {!isLoading && !isError && (
         <>
-          <EpicStatsCards statistic={statistic} />
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {searchInput.trim() && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                onClick={handleClearSearch}
+                className="gap-1 text-xs text-muted-foreground hover:text-foreground"
+              >
+                <XIcon className="size-3" />
+                {t("epic.list.clearSearch")}
+              </Button>
+            )}
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5 focus-within:border-foreground/20">
+              <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(event) => handleSearchChange(event.target.value)}
+                placeholder={t("epic.list.searchPlaceholder")}
+                aria-label={t("epic.list.searchPlaceholder")}
+                className="w-44 bg-transparent text-xs text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:w-56"
+              />
+            </div>
+          </div>
 
-          {epics.length === 0 ? (
+          {epics.length === 0 && debouncedSearch.trim() ? (
+            <EmptySearchState
+              title={t("epic.list.emptySearchTitle")}
+              query={debouncedSearch}
+              clearLabel={t("epic.list.clearSearch")}
+              onClear={handleClearSearch}
+            />
+          ) : epics.length === 0 ? (
             <Card className="rounded-xl border border-dashed border-border bg-surface py-0 shadow-none ring-0">
               <CardContent className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
                 <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-white/[0.04]">

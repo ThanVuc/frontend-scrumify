@@ -5,6 +5,11 @@
     "backToProjects": "Back to Projects",
     "new": "New",
     "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "code": "Code",
+    "copyCode": "Click to copy code",
+    "copiedCode": "Copied {{code}}",
     "close": "Close",
     "language": "Language",
     "emptySearch": {
@@ -140,7 +145,7 @@
   },
   "pbi": {
     "status": {
-      "TODO": "Todo",
+      "TODO": "To Do",
       "INPROGRESS": "In Progress",
       "INREVIEW": "In Review",
       "DONE": "Done"
@@ -241,7 +246,10 @@
       "rowStats": "{{completed}} done • {{inProgress}} active",
       "loadErrorTitle": "Unable to load epics",
       "emptyTitle": "No epics yet",
-      "emptyDescription": "Create your first Epic to group related Product Backlog Items into initiatives."
+      "emptyDescription": "Create your first Epic to group related Product Backlog Items into initiatives.",
+      "searchPlaceholder": "Search epics by name or code...",
+      "emptySearchTitle": "No epics match your search",
+      "clearSearch": "Clear search"
     },
     "create": {
       "headerTitle": "New epic",
@@ -299,6 +307,125 @@
       "submit": "Add to epic ({{count}})",
       "successTitle": "PBIs linked to epic",
       "successDescription": "Added {{count}} PBI(s) to {{code}}."
+    }
+  },
+  "comment": {
+    "title": "Activity & Comments",
+    "oldestFirst": "Oldest first",
+    "newestFirst": "Newest first",
+    "empty": "No comments yet. Start the discussion below.",
+    "edited": "edited",
+    "edit": "Edit comment",
+    "delete": "Delete comment",
+    "placeholder": "Leave a comment...",
+    "shortcutHint": "Ctrl/Cmd + Enter to submit",
+    "submit": "Comment",
+    "errorTitle": "Comment action failed",
+    "createError": "Unable to post comment. Please try again.",
+    "updateError": "Unable to update comment. Please try again.",
+    "deleteError": "Unable to delete comment. Please try again.",
+    "validation": {
+      "contentRequired": "Comment cannot be empty."
+    }
+  },
+  "task": {
+    "kind": {
+      "debt": "Debt task",
+      "subtask": "Sub-task"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "status": "Status",
+      "assignee": "Assignee",
+      "unassigned": "Unassigned",
+      "estimate": "Estimate",
+      "priority": "Priority",
+      "debt": "Debt",
+      "parentPbi": "PBI",
+      "selectPbi": "Select PBI",
+      "sprint": "Sprint",
+      "startDate": "Start date",
+      "dueDate": "Due date"
+    },
+    "filters": {
+      "all": "All",
+      "debt": "Debt",
+      "task": "Task",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "priority": "Priority",
+      "allPriorities": "All priorities"
+    },
+    "list": {
+      "title": "All Tasks",
+      "subtitle": "Comprehensive view of all sprint tasks and debt tasks across project PBIs.",
+      "newTask": "New Task",
+      "loadErrorTitle": "Failed to load tasks",
+      "emptyFilteredTitle": "No tasks match your filters",
+      "emptyFilteredDescription": "Try adjusting or clearing your task filters.",
+      "clearFilters": "Clear filters",
+      "searchPlaceholder": "Search tasks by title or code...",
+      "emptyTitle": "No tasks yet",
+      "emptyDescription": "Create a task to break down a PBI into actionable work."
+    },
+    "create": {
+      "headerTitle": "New task",
+      "titlePlaceholder": "Task title...",
+      "descriptionPlaceholder": "Add description (Markdown supported)...",
+      "noPbis": "No PBIs in this project yet.",
+      "createMore": "Create more",
+      "submit": "Create task",
+      "submitting": "Creating...",
+      "errorTitle": "Failed to create task",
+      "successTitle": "Task created",
+      "successDescription": "Created {{code}}: {{title}}"
+    },
+    "detail": {
+      "propertiesTitle": "Properties",
+      "hoursUnit": "h",
+      "clickToEditTitle": "Click to edit title",
+      "emptyDescription": "No description yet. Click to add one...",
+      "openPbi": "Open PBI",
+      "archive": "Archive",
+      "archivedTitle": "Task archived",
+      "archivedDescription": "Archived {{code}}.",
+      "updateErrorTitle": "Failed to update task",
+      "updateError": "Unable to save changes. Please try again.",
+      "loadErrorTitle": "Failed to load task",
+      "backToTasks": "Back to All Tasks"
+    },
+    "checklist": {
+      "title": "Checklist & Implementation Steps",
+      "progress": "{{completed}}/{{total}} completed",
+      "addPlaceholder": "+ Add checklist item...",
+      "editHint": "Press Enter or click outside to save · Esc to cancel",
+      "addHint": "Press Enter to add item · Esc to clear",
+      "delete": "Delete checklist item",
+      "errorTitle": "Checklist action failed",
+      "error": "Unable to update checklist. Please try again."
+    },
+    "worklog": {
+      "title": "Work Log",
+      "log": "Log",
+      "hours": "Hours",
+      "descriptionPlaceholder": "What did you work on?",
+      "loggedPercent": "{{hours}}h logged ({{percent}}%)",
+      "remaining": "{{hours}}h left",
+      "memberFallback": "Member",
+      "delete": "Delete worklog",
+      "errorTitle": "Worklog action failed",
+      "error": "Unable to save worklog. Please try again."
+    },
+    "validation": {
+      "titleRequired": "Task title is required.",
+      "titleMax": "Task title must be at most 256 characters.",
+      "pbiRequired": "Parent PBI is required.",
+      "estimateNonNegative": "Estimate must be 0 or greater.",
+      "checklistNameRequired": "Checklist item name is required.",
+      "checklistNameMax": "Checklist item name must be at most 256 characters.",
+      "assigneeRequired": "Assignee is required.",
+      "timeHoursPositive": "Hours must be greater than 0."
     }
   }
 }

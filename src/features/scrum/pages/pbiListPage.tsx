@@ -41,7 +41,7 @@ export const PbiListPage = () => {
     }
     searchTimerRef.current = setTimeout(() => {
       setDebouncedSearch(value);
-    }, 250);
+    }, 500);
   };
 
   const { data: project } = useProjectDetail(id);

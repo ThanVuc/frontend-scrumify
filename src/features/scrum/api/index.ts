@@ -1,4 +1,12 @@
 export {
+  createPbiComment,
+  createTaskComment,
+  deleteComment,
+  listPbiComments,
+  listTaskComments,
+  updateComment,
+} from "./comment.api";
+export {
   createEpic,
   getEpicDetail,
   listProjectEpics,
@@ -12,3 +20,15 @@ export {
   updatePbi,
 } from "./pbi.api";
 export { createProject, getProjectDetail, listProjects } from "./project.api";
+export {
+  createChecklist,
+  createTask,
+  createWorklog,
+  deleteChecklist,
+  deleteWorklog,
+  getTaskDetail,
+  listProjectTasks,
+  updateChecklist,
+  updateTask,
+  updateWorklog,
+} from "./task.api";

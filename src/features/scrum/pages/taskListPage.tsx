@@ -1,0 +1,194 @@
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { CheckSquareIcon, PlusIcon } from "lucide-react";
+import { useParams } from "react-router-dom";
+import { ApiErrorState, EmptySearchState } from "@/components/common";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CLIENT_ERROR_CODE } from "@/shared/constants";
+import { ApiError } from "@/shared/types/error";
+import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
+import { TaskFilterBar } from "../components/task/TaskFilterBar";
+import { TaskListRow } from "../components/task/TaskListRow";
+import { useProjectDetail, useProjectTasks } from "../hooks";
+import {
+  TASK_KIND_FILTER,
+  type PbiPriority,
+  type TaskKindFilter,
+  type TaskQuery,
+  type TaskStatus,
+} from "../types";
+
+export const TaskListPage = () => {
+  const { t } = useTranslation();
+  const { id } = useParams<{ id: string }>();
+
+  const [kind, setKind] = useState<TaskKindFilter>(TASK_KIND_FILTER.ALL);
+  const [status, setStatus] = useState<TaskStatus | undefined>(undefined);
+  const [priority, setPriority] = useState<PbiPriority | undefined>(undefined);
+  const [searchInput, setSearchInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+
+  const handleSearchChange = (value: string) => {
+    setSearchInput(value);
+    if (searchTimerRef.current) {
+      clearTimeout(searchTimerRef.current);
+    }
+    searchTimerRef.current = setTimeout(() => {
+      setDebouncedSearch(value);
+    }, 500);
+  };
+
+  const query: TaskQuery = {
+    ...(kind === TASK_KIND_FILTER.DEBT
+      ? { isDebt: true }
+      : kind === TASK_KIND_FILTER.TASK
+        ? { isDebt: false }
+        : {}),
+    ...(status ? { status } : {}),
+    ...(priority ? { priority } : {}),
+    ...(debouncedSearch.trim() ? { search: debouncedSearch.trim() } : {}),
+  };
+
+  const hasActiveFilters =
+    kind !== TASK_KIND_FILTER.ALL ||
+    Boolean(status) ||
+    Boolean(priority) ||
+    Boolean(debouncedSearch.trim());
+
+  const { data: project } = useProjectDetail(id);
+  const {
+    data: taskList,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useProjectTasks(id, query);
+
+  const tasks = taskList?.items ?? [];
+
+  const errorCode =
+    error instanceof ApiError
+      ? error.code
+      : error instanceof TypeError
+        ? CLIENT_ERROR_CODE.NETWORK_ERROR
+        : CLIENT_ERROR_CODE.UNKNOWN_ERROR;
+
+  const clearFilters = () => {
+    setKind(TASK_KIND_FILTER.ALL);
+    setStatus(undefined);
+    setPriority(undefined);
+    if (searchTimerRef.current) {
+      clearTimeout(searchTimerRef.current);
+    }
+    setSearchInput("");
+    setDebouncedSearch("");
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">
+              {t("task.list.title")}
+            </h1>
+            <span className="rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+              {tasks.length}
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {t("task.list.subtitle")}
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          disabled={!project}
+          onClick={() => setIsCreateOpen(true)}
+          className="inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
+        >
+          <PlusIcon className="size-3.5" />
+          {t("common.new")}
+        </Button>
+      </div>
+
+      <TaskFilterBar
+        kind={kind}
+        status={status}
+        priority={priority}
+        search={searchInput}
+        onKindChange={setKind}
+        onStatusChange={setStatus}
+        onPriorityChange={setPriority}
+        onSearchChange={handleSearchChange}
+        onClearAll={clearFilters}
+      />
+
+      {isLoading ? (
+        <div className="space-y-2.5">
+          {Array.from({ length: 5 }).map((_, idx) => (
+            <Skeleton
+              key={idx}
+              className="h-16 w-full rounded-xl bg-white/[0.05]"
+            />
+          ))}
+        </div>
+      ) : isError ? (
+        <ApiErrorState
+          title={t("task.list.loadErrorTitle")}
+          errorCode={errorCode}
+          onRetry={() => refetch()}
+        />
+      ) : tasks.length === 0 && hasActiveFilters ? (
+        <EmptySearchState
+          title={t("task.list.emptyFilteredTitle")}
+          query={debouncedSearch}
+          description={t("task.list.emptyFilteredDescription")}
+          clearLabel={t("task.list.clearFilters")}
+          onClear={clearFilters}
+        />
+      ) : tasks.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-surface px-6 py-14 text-center">
+          <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-elevated text-muted-foreground">
+            <CheckSquareIcon className="size-5" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-foreground">
+              {t("task.list.emptyTitle")}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {t("task.list.emptyDescription")}
+            </p>
+          </div>
+          {project && (
+            <Button
+              type="button"
+              onClick={() => setIsCreateOpen(true)}
+              className="mt-1 inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover"
+            >
+              <PlusIcon className="size-3.5" />
+              {t("common.new")}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {tasks.map((task) => (
+            <TaskListRow key={task.id} projectId={id ?? ""} task={task} />
+          ))}
+        </div>
+      )}
+
+      {project && (
+        <CreateTaskDialog
+          open={isCreateOpen}
+          onOpenChange={setIsCreateOpen}
+          project={project}
+        />
+      )}
+    </div>
+  );
+};

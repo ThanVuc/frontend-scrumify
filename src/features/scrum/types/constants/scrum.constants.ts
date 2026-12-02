@@ -1,10 +1,25 @@
+import type { EpicQuery } from "../types/epic.types";
 import type { BacklogQuery } from "../types/pbi.types";
+import type { TaskQuery } from "../types/task.types";
 
 export const PBI_STATUS = {
   TODO: "TODO",
   INPROGRESS: "INPROGRESS",
   INREVIEW: "INREVIEW",
   DONE: "DONE",
+} as const;
+
+export const TASK_STATUS = {
+  TODO: "TODO",
+  INPROGRESS: "INPROGRESS",
+  INREVIEW: "INREVIEW",
+  DONE: "DONE",
+} as const;
+
+export const TASK_KIND_FILTER = {
+  ALL: "ALL",
+  DEBT: "DEBT",
+  TASK: "TASK",
 } as const;
 
 export const PBI_TYPE = {
@@ -36,7 +51,15 @@ export const SCRUM_QUERY_KEYS = {
     ["projects", projectId, "pbis", query] as const,
   pbiDetail: (pbiId: string | undefined) => ["pbis", pbiId] as const,
   epicsRoot: ["epics"] as const,
-  projectEpics: (projectId: string | undefined) =>
-    ["projects", projectId, "epics"] as const,
+  projectEpics: (projectId: string | undefined, query?: EpicQuery) =>
+    query
+      ? (["projects", projectId, "epics", query] as const)
+      : (["projects", projectId, "epics"] as const),
   epicDetail: (epicId: string | undefined) => ["epics", epicId] as const,
+  projectTasksRoot: (projectId: string | undefined) =>
+    ["projects", projectId, "tasks"] as const,
+  projectTasks: (projectId: string | undefined, query?: TaskQuery) =>
+    ["projects", projectId, "tasks", query] as const,
+  taskDetail: (projectId: string | undefined, taskId: string | undefined) =>
+    ["projects", projectId, "tasks", taskId] as const,
 };

@@ -5,6 +5,11 @@
     "backToProjects": "Quay lại Dự án",
     "new": "Tạo mới",
     "cancel": "Hủy",
+    "save": "Lưu",
+    "edit": "Chỉnh sửa",
+    "code": "Mã",
+    "copyCode": "Nhấn để sao chép mã",
+    "copiedCode": "Đã sao chép {{code}}",
     "close": "Đóng",
     "language": "Ngôn ngữ",
     "emptySearch": {
@@ -241,7 +246,10 @@
       "rowStats": "{{completed}} xong • {{inProgress}} đang làm",
       "loadErrorTitle": "Không thể tải danh sách Epic",
       "emptyTitle": "Chưa có Epic nào",
-      "emptyDescription": "Tạo Epic đầu tiên để nhóm các mục Product Backlog liên quan thành một sáng kiến."
+      "emptyDescription": "Tạo Epic đầu tiên để nhóm các mục Product Backlog liên quan thành một sáng kiến.",
+      "searchPlaceholder": "Tìm epic theo tên hoặc mã...",
+      "emptySearchTitle": "Không tìm thấy epic phù hợp",
+      "clearSearch": "Xóa tìm kiếm"
     },
     "create": {
       "headerTitle": "Tạo Epic mới",
@@ -299,6 +307,125 @@
       "submit": "Thêm vào Epic ({{count}})",
       "successTitle": "Đã liên kết PBI với Epic",
       "successDescription": "Đã thêm {{count}} PBI vào {{code}}."
+    }
+  },
+  "comment": {
+    "title": "Hoạt động & Bình luận",
+    "oldestFirst": "Cũ nhất trước",
+    "newestFirst": "Mới nhất trước",
+    "empty": "Chưa có bình luận nào. Hãy bắt đầu trao đổi bên dưới.",
+    "edited": "đã chỉnh sửa",
+    "edit": "Chỉnh sửa bình luận",
+    "delete": "Xóa bình luận",
+    "placeholder": "Viết bình luận...",
+    "shortcutHint": "Ctrl/Cmd + Enter để gửi",
+    "submit": "Bình luận",
+    "errorTitle": "Thao tác bình luận thất bại",
+    "createError": "Không thể gửi bình luận. Vui lòng thử lại.",
+    "updateError": "Không thể cập nhật bình luận. Vui lòng thử lại.",
+    "deleteError": "Không thể xóa bình luận. Vui lòng thử lại.",
+    "validation": {
+      "contentRequired": "Nội dung bình luận không được để trống."
+    }
+  },
+  "task": {
+    "kind": {
+      "debt": "Task nợ kỹ thuật",
+      "subtask": "Task con"
+    },
+    "fields": {
+      "title": "Tiêu đề",
+      "description": "Mô tả",
+      "status": "Trạng thái",
+      "assignee": "Người thực hiện",
+      "unassigned": "Chưa phân công",
+      "estimate": "Ước tính",
+      "priority": "Độ ưu tiên",
+      "debt": "Nợ kỹ thuật",
+      "parentPbi": "PBI",
+      "selectPbi": "Chọn PBI",
+      "sprint": "Sprint",
+      "startDate": "Ngày bắt đầu",
+      "dueDate": "Ngày hết hạn"
+    },
+    "filters": {
+      "all": "Tất cả",
+      "debt": "Debt",
+      "task": "Task",
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "priority": "Độ ưu tiên",
+      "allPriorities": "Tất cả độ ưu tiên"
+    },
+    "list": {
+      "title": "Tất cả Task",
+      "subtitle": "Tổng hợp tất cả các task sprint và task nợ kỹ thuật thuộc các PBI của dự án.",
+      "newTask": "Tạo Task",
+      "loadErrorTitle": "Không thể tải danh sách task",
+      "emptyFilteredTitle": "Không có task nào khớp bộ lọc",
+      "emptyFilteredDescription": "Thử điều chỉnh hoặc xóa bộ lọc task.",
+      "clearFilters": "Xóa bộ lọc",
+      "searchPlaceholder": "Tìm task theo tiêu đề hoặc mã...",
+      "emptyTitle": "Chưa có task nào",
+      "emptyDescription": "Tạo task mới để chia nhỏ PBI thành công việc cụ thể."
+    },
+    "create": {
+      "headerTitle": "Task mới",
+      "titlePlaceholder": "Tiêu đề task...",
+      "descriptionPlaceholder": "Thêm mô tả (hỗ trợ Markdown)...",
+      "noPbis": "Dự án chưa có PBI nào.",
+      "createMore": "Tạo thêm",
+      "submit": "Tạo task",
+      "submitting": "Đang tạo...",
+      "errorTitle": "Tạo task thất bại",
+      "successTitle": "Đã tạo task",
+      "successDescription": "Đã tạo {{code}}: {{title}}"
+    },
+    "detail": {
+      "propertiesTitle": "Thuộc tính",
+      "hoursUnit": "h",
+      "clickToEditTitle": "Nhấn để sửa tiêu đề",
+      "emptyDescription": "Chưa có mô tả. Nhấn để thêm...",
+      "openPbi": "Mở PBI",
+      "archive": "Lưu trữ",
+      "archivedTitle": "Đã lưu trữ task",
+      "archivedDescription": "Đã lưu trữ {{code}}.",
+      "updateErrorTitle": "Cập nhật task thất bại",
+      "updateError": "Không thể lưu thay đổi. Vui lòng thử lại.",
+      "loadErrorTitle": "Không thể tải task",
+      "backToTasks": "Quay lại danh sách Task"
+    },
+    "checklist": {
+      "title": "Checklist & Các bước thực hiện",
+      "progress": "{{completed}}/{{total}} hoàn thành",
+      "addPlaceholder": "+ Thêm mục checklist...",
+      "editHint": "Nhấn Enter hoặc nhấp ra ngoài để lưu · Esc để hủy",
+      "addHint": "Nhấn Enter để thêm mục · Esc để xóa",
+      "delete": "Xóa mục checklist",
+      "errorTitle": "Thao tác checklist thất bại",
+      "error": "Không thể cập nhật checklist. Vui lòng thử lại."
+    },
+    "worklog": {
+      "title": "Nhật ký công việc",
+      "log": "Ghi nhận",
+      "hours": "Giờ",
+      "descriptionPlaceholder": "Bạn đã làm gì?",
+      "loggedPercent": "Đã ghi {{hours}}h ({{percent}}%)",
+      "remaining": "Còn {{hours}}h",
+      "memberFallback": "Thành viên",
+      "delete": "Xóa nhật ký",
+      "errorTitle": "Thao tác nhật ký thất bại",
+      "error": "Không thể lưu nhật ký. Vui lòng thử lại."
+    },
+    "validation": {
+      "titleRequired": "Tiêu đề task là bắt buộc.",
+      "titleMax": "Tiêu đề task tối đa 256 ký tự.",
+      "pbiRequired": "PBI cha là bắt buộc.",
+      "estimateNonNegative": "Thời gian ước tính phải từ 0 trở lên.",
+      "checklistNameRequired": "Tên mục checklist là bắt buộc.",
+      "checklistNameMax": "Tên mục checklist tối đa 256 ký tự.",
+      "assigneeRequired": "Người thực hiện là bắt buộc.",
+      "timeHoursPositive": "Số giờ phải lớn hơn 0."
     }
   }
 }

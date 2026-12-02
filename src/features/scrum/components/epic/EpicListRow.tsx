@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ChevronRightIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { EpicListItem } from "../../types";
+import { ScrumProgressBar } from "../ScrumProgressBar";
 
 type EpicListRowProps = {
   epic: EpicListItem;
@@ -51,12 +52,7 @@ export const EpicListRow = ({ epic, onSelect }: EpicListRowProps) => {
                 {completionPct}%
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle">
-              <div
-                className="h-full rounded-full bg-accent transition-all"
-                style={{ width: `${completionPct}%` }}
-              />
-            </div>
+            <ScrumProgressBar value={completionPct} />
           </div>
 
           <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />

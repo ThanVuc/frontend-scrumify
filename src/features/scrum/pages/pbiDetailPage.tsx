@@ -1,19 +1,16 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  ArchiveIcon,
-  ArrowLeftIcon,
-  ChevronRightIcon,
-} from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { ApiErrorState } from "@/components/common";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { ApiError } from "@/shared/types/error";
+import { ScrumCommentsSection } from "../components/comment/ScrumCommentsSection";
 import { PbiInlineContent } from "../components/pbi/detail/PbiInlineContent";
 import { PbiPropertiesPanel } from "../components/pbi/detail/PbiPropertiesPanel";
 import { PbiTasksSection } from "../components/pbi/detail/PbiTasksSection";
+import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
 import { usePbiDetail, useProjectDetail, useUpdatePbi } from "../hooks";
 import type { UpdatePbiRequest } from "../types";
 
@@ -24,6 +21,7 @@ export const PbiDetailPage = () => {
 
   const projectId = id ?? "";
   const backlogPath = `/projects/${projectId}/pbis`;
+  const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
 
   const { data: project } = useProjectDetail(id);
   const {
@@ -124,36 +122,7 @@ export const PbiDetailPage = () => {
   const { pbi, tasks } = detail;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Link
-            to={backlogPath}
-            className="inline-flex items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeftIcon className="size-3.5" />
-            <span>{t("projectNav.productBacklog")}</span>
-          </Link>
-          <ChevronRightIcon className="size-3.5" />
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono font-medium text-foreground">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-info" />
-            {pbi.code}
-          </span>
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={updatePbiMutation.isPending}
-          onClick={handleArchive}
-          className="h-auto gap-1.5 rounded-full border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive hover:bg-destructive/20 hover:text-destructive"
-        >
-          <ArchiveIcon className="size-3.5" />
-          {t("pbi.detail.archive")}
-        </Button>
-      </div>
-
+    <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <div className="min-w-0 flex-1 space-y-6">
           <PbiInlineContent
@@ -163,7 +132,16 @@ export const PbiDetailPage = () => {
             onUpdate={handleUpdate}
           />
 
-          <PbiTasksSection tasks={tasks} />
+          <PbiTasksSection
+            projectId={projectId}
+            tasks={tasks}
+            onAddTask={() => setIsCreateTaskOpen(true)}
+          />
+
+          <ScrumCommentsSection
+            comments={detail.comments ?? []}
+            target={{ type: "pbi", pbiId: pbi.id }}
+          />
         </div>
 
         <PbiPropertiesPanel
@@ -172,8 +150,18 @@ export const PbiDetailPage = () => {
           project={project}
           isUpdating={updatePbiMutation.isPending}
           onUpdate={handleUpdate}
+          onArchive={handleArchive}
         />
       </div>
+
+      {project && (
+        <CreateTaskDialog
+          open={isCreateTaskOpen}
+          onOpenChange={setIsCreateTaskOpen}
+          project={project}
+          defaultPbiId={pbi.id}
+        />
+      )}
     </div>
   );
 };

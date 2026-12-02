@@ -1,14 +1,16 @@
 import { useTranslation } from "react-i18next";
 import {
+  ArchiveIcon,
   ClockIcon,
   GaugeIcon,
-  LayersIcon,
   ListChecksIcon,
   RefreshCwIcon,
   UserIcon,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PBI_STATUS, type EpicDetailResponse } from "../../../types";
 import { normalizePbiStatus } from "../../pbi/PbiMetadataBadges";
+import { ScrumCodePropertyRow } from "../../ScrumCodePropertyRow";
 
 const formatShortDate = (value: string, locale: string): string => {
   const parsed = new Date(value);
@@ -26,9 +28,15 @@ const formatShortDate = (value: string, locale: string): string => {
 
 type EpicPropertiesPanelProps = {
   epic: EpicDetailResponse;
+  isArchiving?: boolean;
+  onArchive: () => void;
 };
 
-export const EpicPropertiesPanel = ({ epic }: EpicPropertiesPanelProps) => {
+export const EpicPropertiesPanel = ({
+  epic,
+  isArchiving = false,
+  onArchive,
+}: EpicPropertiesPanelProps) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
 
@@ -67,15 +75,7 @@ export const EpicPropertiesPanel = ({ epic }: EpicPropertiesPanelProps) => {
       </h2>
 
       <div className="space-y-3 text-xs">
-        <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-muted-foreground">
-            <LayersIcon className="size-3.5" />
-            {t("epic.detail.identifier")}
-          </span>
-          <span className="rounded-md border border-border bg-surface-elevated px-2.5 py-0.5 font-mono font-medium text-foreground">
-            {epic.code}
-          </span>
-        </div>
+        <ScrumCodePropertyRow code={epic.code} />
 
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-muted-foreground">
@@ -181,6 +181,20 @@ export const EpicPropertiesPanel = ({ epic }: EpicPropertiesPanelProps) => {
             {formatShortDate(epic.updatedAt, locale)}
           </span>
         </div>
+      </div>
+
+      <div className="border-t border-border pt-3">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={isArchiving}
+          onClick={onArchive}
+          className="h-auto w-full justify-center gap-1.5 rounded-lg border-destructive/30 bg-destructive/10 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/20 hover:text-destructive"
+        >
+          <ArchiveIcon className="size-3.5" />
+          <span>{t("epic.detail.archive")}</span>
+        </Button>
       </div>
     </aside>
   );

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  ArchiveIcon,
   ArrowUpRightIcon,
   CalendarIcon,
   ChevronDownIcon,
@@ -13,6 +14,7 @@ import {
   UserIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useProjectEpics } from "../../../hooks";
+import { ScrumCodePropertyRow } from "../../ScrumCodePropertyRow";
 import type {
   EpicSummary,
   PbiResponse,
@@ -57,6 +60,7 @@ type PbiPropertiesPanelProps = {
   project?: ProjectDetailResponse;
   isUpdating: boolean;
   onUpdate: (data: UpdatePbiRequest) => Promise<void>;
+  onArchive: () => void;
 };
 
 export const PbiPropertiesPanel = ({
@@ -64,6 +68,7 @@ export const PbiPropertiesPanel = ({
   project,
   isUpdating,
   onUpdate,
+  onArchive,
 }: PbiPropertiesPanelProps) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
@@ -138,6 +143,8 @@ export const PbiPropertiesPanel = ({
       </h2>
 
       <div className="space-y-3 text-xs">
+        <ScrumCodePropertyRow code={pbi.code} />
+
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-muted-foreground">
             <TagIcon className="size-3.5" />
@@ -321,7 +328,7 @@ export const PbiPropertiesPanel = ({
             >
               <DropdownMenuItem
                 onClick={() => {
-                  if (pbi.sprint) {
+                  if (pbi.sprint || pbi.sprintId) {
                     onUpdate({ sprintId: null });
                   }
                 }}
@@ -333,7 +340,7 @@ export const PbiPropertiesPanel = ({
                 <DropdownMenuItem
                   key={sprint.id}
                   onClick={() => {
-                    if (pbi.sprint?.id !== sprint.id) {
+                    if ((pbi.sprint?.id ?? pbi.sprintId) !== sprint.id) {
                       onUpdate({ sprintId: sprint.id });
                     }
                   }}
@@ -475,6 +482,20 @@ export const PbiPropertiesPanel = ({
             {formatShortDate(pbi.updatedAt, locale)}
           </span>
         </div>
+      </div>
+
+      <div className="border-t border-border pt-3">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={isUpdating}
+          onClick={onArchive}
+          className="h-auto w-full justify-center gap-1.5 rounded-lg border-destructive/30 bg-destructive/10 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/20 hover:text-destructive"
+        >
+          <ArchiveIcon className="size-3.5" />
+          <span>{t("pbi.detail.archive")}</span>
+        </Button>
       </div>
     </aside>
   );

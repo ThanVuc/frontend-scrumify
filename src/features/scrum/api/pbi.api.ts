@@ -45,7 +45,7 @@ export const createPbi = async (
     priority: data.priority,
     ...(data.storyPoints !== null ? { storyPoints: data.storyPoints } : {}),
     epicId: data.epicId ?? null,
-    sprintId: data.sprintId ?? null,
+    ...(data.sprintId ? { sprintId: data.sprintId } : {}),
   };
 
   const response = await apiClient(
