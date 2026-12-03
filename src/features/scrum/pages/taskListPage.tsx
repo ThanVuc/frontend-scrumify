@@ -106,9 +106,10 @@ export const TaskListPage = () => {
 
         <Button
           type="button"
+          variant="outline"
           disabled={!project}
           onClick={() => setIsCreateOpen(true)}
-          className="inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
+          className="h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground disabled:opacity-40"
         >
           <PlusIcon className="size-3.5" />
           {t("common.new")}
@@ -166,8 +167,9 @@ export const TaskListPage = () => {
           {project && (
             <Button
               type="button"
+              variant="outline"
               onClick={() => setIsCreateOpen(true)}
-              className="mt-1 inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover"
+              className="mt-1 h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
             >
               <PlusIcon className="size-3.5" />
               {t("common.new")}

@@ -346,7 +346,9 @@
       "selectPbi": "Chọn PBI",
       "sprint": "Sprint",
       "startDate": "Ngày bắt đầu",
-      "dueDate": "Ngày hết hạn"
+      "dueDate": "Ngày hết hạn",
+      "selectDate": "Chọn ngày",
+      "clearDate": "Xóa"
     },
     "filters": {
       "all": "Tất cả",

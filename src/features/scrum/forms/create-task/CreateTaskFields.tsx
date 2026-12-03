@@ -219,7 +219,7 @@ export const CreateTaskFields = ({ form, project }: CreateTaskFieldsProps) => {
                 }}
                 placeholder="0"
                 aria-label={t("task.fields.estimate")}
-                className="w-10 bg-transparent font-mono text-xs text-foreground outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className="w-8 bg-transparent text-center font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/60 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <span className="text-muted-foreground">
                 {t("task.detail.hoursUnit")}

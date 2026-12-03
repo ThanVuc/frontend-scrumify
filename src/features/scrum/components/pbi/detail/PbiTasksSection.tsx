@@ -33,10 +33,10 @@ export const PbiTasksSection = ({
 
         <Button
           type="button"
-          variant="ghost"
+          variant="outline"
           size="sm"
           onClick={onAddTask}
-          className="gap-1 text-xs text-foreground-secondary hover:bg-white/[0.06] hover:text-foreground"
+          className="h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3 py-1 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
         >
           <PlusIcon className="size-3.5" />
           {t("pbi.detail.addTask")}

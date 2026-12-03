@@ -346,7 +346,9 @@
       "selectPbi": "Select PBI",
       "sprint": "Sprint",
       "startDate": "Start date",
-      "dueDate": "Due date"
+      "dueDate": "Due date",
+      "selectDate": "Pick a date",
+      "clearDate": "Clear"
     },
     "filters": {
       "all": "All",

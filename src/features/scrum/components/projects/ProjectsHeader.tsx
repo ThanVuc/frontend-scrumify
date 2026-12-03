@@ -67,8 +67,10 @@ export const ProjectsHeader = ({
 
       <div className="flex shrink-0 items-center gap-2.5">
         <Button
+          type="button"
+          variant="outline"
           onClick={onCreateClick}
-          className="inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover"
+          className="h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
         >
           <PlusIcon className="size-3.5" />
           {t("projects.newProject")}

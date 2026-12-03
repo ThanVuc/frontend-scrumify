@@ -100,8 +100,9 @@ export const ProjectsPage = () => {
                 </div>
                 <Button
                   type="button"
+                  variant="outline"
                   onClick={() => setIsCreateOpen(true)}
-                  className="mt-1 inline-flex h-auto items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover"
+                  className="mt-1 h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
                 >
                   <PlusIcon className="size-3.5" />
                   {t("projects.newProject")}

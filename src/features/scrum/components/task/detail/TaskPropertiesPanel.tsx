@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -418,16 +419,15 @@ export const TaskPropertiesPanel = ({
             <CalendarIcon className="size-3.5" />
             {t("task.fields.startDate")}
           </span>
-          <input
-            type="date"
+          <DatePicker
+            value={task.startDate ?? null}
             disabled={isUpdating}
-            value={task.startDate ?? ""}
-            onChange={(event) => {
-              const next = event.target.value || null;
-              onUpdate({ startDate: next });
-            }}
-            aria-label={t("task.fields.startDate")}
-            className="rounded-md border border-border bg-surface-elevated px-2 py-1 font-mono text-[11px] text-foreground-secondary outline-none transition-colors hover:bg-white/[0.08] focus:border-accent/60 disabled:opacity-50 [color-scheme:dark]"
+            onChange={(next) => onUpdate({ startDate: next })}
+            placeholder={t("task.fields.selectDate")}
+            clearLabel={t("task.fields.clearDate")}
+            ariaLabel={t("task.fields.startDate")}
+            locale={locale}
+            align="end"
           />
         </div>
 
@@ -436,16 +436,15 @@ export const TaskPropertiesPanel = ({
             <CalendarIcon className="size-3.5" />
             {t("task.fields.dueDate")}
           </span>
-          <input
-            type="date"
+          <DatePicker
+            value={task.dueDate ?? null}
             disabled={isUpdating}
-            value={task.dueDate ?? ""}
-            onChange={(event) => {
-              const next = event.target.value || null;
-              onUpdate({ dueDate: next });
-            }}
-            aria-label={t("task.fields.dueDate")}
-            className="rounded-md border border-border bg-surface-elevated px-2 py-1 font-mono text-[11px] text-foreground-secondary outline-none transition-colors hover:bg-white/[0.08] focus:border-accent/60 disabled:opacity-50 [color-scheme:dark]"
+            onChange={(next) => onUpdate({ dueDate: next })}
+            placeholder={t("task.fields.selectDate")}
+            clearLabel={t("task.fields.clearDate")}
+            ariaLabel={t("task.fields.dueDate")}
+            locale={locale}
+            align="end"
           />
         </div>
       </div>
