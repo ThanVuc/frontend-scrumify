@@ -1,5 +1,6 @@
 import type { EpicQuery } from "../types/epic.types";
 import type { BacklogQuery } from "../types/pbi.types";
+import type { SprintQuery } from "../types/sprint.types";
 import type { TaskQuery } from "../types/task.types";
 
 export const PBI_STATUS = {
@@ -41,6 +42,17 @@ export const PROJECT_STAT_ICON = {
   CONTRIBUTORS: "contributors",
 } as const;
 
+export const SPRINT_STATUS = {
+  PLANNED: "PLANNED",
+  ACTIVE: "ACTIVE",
+  COMPLETED: "COMPLETED",
+} as const;
+
+export const SPRINT_STATUS_ACTION = {
+  START: "START",
+  COMPLETE: "COMPLETE",
+} as const;
+
 export const SCRUM_QUERY_KEYS = {
   projects: ["projects"] as const,
   projectDetail: (projectId: string | undefined) =>
@@ -62,4 +74,12 @@ export const SCRUM_QUERY_KEYS = {
     ["projects", projectId, "tasks", query] as const,
   taskDetail: (projectId: string | undefined, taskId: string | undefined) =>
     ["projects", projectId, "tasks", taskId] as const,
+  projectSprintsRoot: (projectId: string | undefined) =>
+    ["projects", projectId, "sprints"] as const,
+  projectSprints: (projectId: string | undefined, query?: SprintQuery) =>
+    query
+      ? (["projects", projectId, "sprints", query] as const)
+      : (["projects", projectId, "sprints"] as const),
+  sprintDetail: (projectId: string | undefined, sprintId: string | undefined) =>
+    ["projects", projectId, "sprints", sprintId] as const,
 };

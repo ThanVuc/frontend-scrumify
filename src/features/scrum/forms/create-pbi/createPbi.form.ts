@@ -12,11 +12,13 @@ import {
 
 type UseCreatePbiFormOptions = {
   projectId: string;
+  defaultSprintId?: string;
   onClose: () => void;
 };
 
 export const useCreatePbiForm = ({
   projectId,
+  defaultSprintId,
   onClose,
 }: UseCreatePbiFormOptions) => {
   const { t } = useTranslation();
@@ -31,7 +33,7 @@ export const useCreatePbiForm = ({
       priority: PBI_PRIORITY.MEDIUM,
       storyPoints: null,
       epicId: null,
-      sprintId: null,
+      sprintId: defaultSprintId ?? null,
     } as CreatePbiRequest,
 
     validators: {

@@ -429,5 +429,141 @@
       "assigneeRequired": "Người thực hiện là bắt buộc.",
       "timeHoursPositive": "Số giờ phải lớn hơn 0."
     }
+  },
+  "sprint": {
+    "status": {
+      "ACTIVE": "Đang chạy",
+      "PLANNED": "Đã lên kế hoạch",
+      "COMPLETED": "Hoàn thành"
+    },
+    "fields": {
+      "startDate": "Ngày bắt đầu",
+      "endDate": "Ngày kết thúc"
+    },
+    "list": {
+      "title": "Tất cả Sprint",
+      "subtitle": "Quản lý và theo dõi các sprint, mục tiêu chu kỳ và vận tốc dự án.",
+      "newSprint": "Sprint mới",
+      "filterAll": "Tất cả",
+      "searchPlaceholder": "Tìm sprint...",
+      "loadErrorTitle": "Không thể tải danh sách sprint",
+      "emptySearchTitle": "Không tìm thấy sprint phù hợp",
+      "emptyTitle": "Chưa có sprint nào",
+      "emptyDescription": "Tạo sprint đầu tiên để lập kế hoạch backlog và theo dõi vận tốc.",
+      "pbisCount": "{{count}} PBI",
+      "spCount": "{{count}} SP",
+      "spPlanned": "{{count}} SP đã lên kế hoạch",
+      "notStarted": "Chưa bắt đầu",
+      "resolvedSummary": "{{resolved}} / {{total}} SP hoàn tất ({{percent}}%)",
+      "completedSummary": "Hoàn thành {{percent}}% ({{total}} SP)",
+      "stats": {
+        "activeVelocity": "Vận tốc hiện tại",
+        "spInProgress": "SP đang thực hiện",
+        "sprintPace": "Nhịp độ Sprint",
+        "daysLeft": "còn {{count}} ngày",
+        "completedPbis": "PBI đã hoàn thành",
+        "acrossCycles": "qua các chu kỳ",
+        "avgCommitment": "Cam kết trung bình",
+        "spPerSprint": "SP / sprint"
+      }
+    },
+    "actions": {
+      "updateSprint": "Cập nhật sprint",
+      "startSprint": "Bắt đầu sprint",
+      "completeSprint": "Hoàn thành sprint",
+      "viewSummary": "Xem tổng kết",
+      "activeSprintExistsHint": "Hãy hoàn thành sprint đang chạy trước khi bắt đầu sprint khác."
+    },
+    "statusToast": {
+      "startedTitle": "Đã bắt đầu sprint",
+      "startedDescription": "{{name}} hiện là sprint đang chạy.",
+      "completedTitle": "Đã hoàn thành sprint",
+      "completedDescription": "Đã hoàn thành sprint {{name}}.",
+      "errorTitle": "Cập nhật trạng thái sprint thất bại",
+      "errorDescription": "Không thể cập nhật trạng thái sprint. Vui lòng thử lại."
+    },
+    "create": {
+      "headerTitle": "Sprint mới",
+      "namePlaceholder": "Tên sprint...",
+      "goalPlaceholder": "Mục tiêu sprint (tùy chọn)...",
+      "cycleParameters": "Thông số chu kỳ",
+      "durationWeeks": "{{count}} tuần",
+      "durationCustom": "Tùy chỉnh",
+      "createMore": "Tạo thêm",
+      "submit": "Tạo sprint",
+      "submitting": "Đang tạo...",
+      "successTitle": "Đã tạo sprint",
+      "successDescription": "Đã tạo sprint kế hoạch \"{{name}}\".",
+      "errorTitle": "Tạo sprint thất bại"
+    },
+    "update": {
+      "headerTitle": "Cập nhật sprint",
+      "submit": "Cập nhật sprint",
+      "submitting": "Đang cập nhật...",
+      "successTitle": "Đã cập nhật sprint",
+      "successDescription": "Đã cập nhật sprint \"{{name}}\".",
+      "errorTitle": "Cập nhật sprint thất bại",
+      "datesLockedHint": "Ngày bắt đầu và kết thúc chỉ có thể thay đổi khi sprint đang ở trạng thái kế hoạch."
+    },
+    "addPbis": {
+      "headerTitle": "Thêm PBI vào sprint",
+      "subtitle": "Chọn các mục Product Backlog để đưa vào {{name}}.",
+      "subtitleWithDates": "Chọn các mục Product Backlog để đưa vào {{name}} ({{dates}}).",
+      "searchPlaceholder": "Tìm PBI trong backlog theo tiêu đề hoặc mã...",
+      "emptyAvailable": "Tất cả PBI đang hoạt động trong backlog đã nằm trong sprint này.",
+      "submit": "Thêm vào sprint ({{count}})",
+      "successTitle": "Đã thêm PBI vào sprint",
+      "successDescription": "Đã thêm {{count}} PBI vào {{name}}.",
+      "errorTitle": "Thêm PBI vào sprint thất bại",
+      "errorDescription": "Không thể thêm các PBI đã chọn vào sprint."
+    },
+    "board": {
+      "noActiveTitle": "Không có sprint đang chạy",
+      "noActiveDescription": "Bắt đầu một sprint đã lên kế hoạch để xem và quản lý task trên bảng sprint.",
+      "goToAllSprints": "Đi tới Tất cả Sprint",
+      "dayProgress": "Ngày {{current}} / {{total}}",
+      "newTask": "Task mới",
+      "newTaskSubtitle": "Tạo task thuộc một PBI",
+      "newPbi": "PBI mới",
+      "newPbiSubtitle": "Tạo mục backlog trong sprint này",
+      "newEpic": "Epic mới",
+      "newEpicSubtitle": "Nhóm các PBI liên quan vào một epic",
+      "addPbis": "Thêm PBI vào sprint",
+      "addPbisSubtitle": "Chọn mục backlog cho sprint này",
+      "filterAssignee": "Người thực hiện",
+      "allAssignees": "Tất cả người thực hiện",
+      "filterPbis": "PBI",
+      "allPbis": "Tất cả PBI",
+      "noSprintPbis": "Chưa có PBI nào được gán vào sprint này.",
+      "noSprintPbisForTask": "Hãy gán ít nhất một PBI vào sprint này trước khi tạo task.",
+      "emptyColumn": "Không có task",
+      "emptyByStatus": {
+        "TODO": {
+          "title": "Không có task cần làm",
+          "description": "Các task chờ bắt đầu sẽ hiển thị tại đây"
+        },
+        "INPROGRESS": {
+          "title": "Không có task đang làm",
+          "description": "Các task đang thực hiện sẽ hiển thị tại đây"
+        },
+        "INREVIEW": {
+          "title": "Không có task chờ duyệt",
+          "description": "Các task sẵn sàng duyệt sẽ hiển thị tại đây"
+        },
+        "DONE": {
+          "title": "Không có task hoàn thành",
+          "description": "Các task đã hoàn thành trong sprint sẽ hiển thị tại đây"
+        }
+      },
+      "openFullTask": "Mở trang chi tiết task",
+      "hierarchy": "Phân cấp",
+      "collapseHeader": "Thu gọn tiêu đề sprint",
+      "expandHeader": "Mở rộng tiêu đề sprint"
+    },
+    "validation": {
+      "nameRequired": "Tên sprint là bắt buộc.",
+      "nameMax": "Tên sprint tối đa 128 ký tự.",
+      "endDateBeforeStart": "Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu."
+    }
   }
 }

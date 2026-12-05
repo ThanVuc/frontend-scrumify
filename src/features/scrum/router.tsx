@@ -1,5 +1,6 @@
 import type { RouteObject } from "react-router-dom";
 import {
+  ActiveSprintPage,
   EpicDetailPage,
   EpicListPage,
   PbiDetailPage,
@@ -8,6 +9,7 @@ import {
   ProjectOverviewPage,
   ProjectsPage,
   ScrumLayout,
+  SprintListPage,
   TaskDetailPage,
   TaskListPage,
 } from "./pages";
@@ -65,11 +67,11 @@ export const scrumRoutes: RouteObject[] = [
       },
       {
         path: "sprints/active",
-        element: null,
+        element: <ActiveSprintPage />,
       },
       {
         path: "sprints",
-        element: null,
+        element: <SprintListPage />,
       },
     ],
   },

@@ -85,7 +85,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
     : t("projects.card.noActiveSprint");
 
   const openProject = () => {
-    navigate(`/projects/${project.id}`);
+    navigate(`/projects/${project.id}/sprints/active`);
   };
 
   return (

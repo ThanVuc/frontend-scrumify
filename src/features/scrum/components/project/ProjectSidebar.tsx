@@ -127,8 +127,8 @@ export const ProjectSidebar = ({
       path: basePath,
       icon: LayoutGridIcon,
     },
-    ...backlogItems,
     ...sprintItems,
+    ...backlogItems,
   ];
 
   return (
@@ -284,27 +284,25 @@ export const ProjectSidebar = ({
 
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      tooltip={t("projectNav.productBacklog")}
-                      onClick={() => setIsBacklogOpen((prev) => !prev)}
+                      tooltip={t("projectNav.sprints")}
+                      onClick={() => setIsSprintsOpen((prev) => !prev)}
                       className="rounded-lg text-[13px] font-medium text-foreground-secondary transition-colors hover:bg-white/[0.04] hover:text-foreground"
                     >
-                      <SlidersHorizontalIcon className="size-4 text-muted-foreground" />
-                      <span>{t("projectNav.productBacklog")}</span>
+                      <CalendarIcon className="size-4 text-muted-foreground" />
+                      <span>{t("projectNav.sprints")}</span>
                       <ChevronDownIcon
                         className={cn(
                           "ml-auto size-4 text-muted-foreground transition-transform duration-200",
-                          !isBacklogOpen && "-rotate-90",
+                          !isSprintsOpen && "-rotate-90",
                         )}
                       />
                     </SidebarMenuButton>
 
-                    {isBacklogOpen && (
+                    {isSprintsOpen && (
                       <SidebarMenuSub className="mt-1 border-border py-0.5">
-                        {backlogItems.map((item) => {
+                        {sprintItems.map((item) => {
                           const Icon = item.icon;
-                          const isActive =
-                            activePath === item.path ||
-                            activePath.startsWith(`${item.path}/`);
+                          const isActive = activePath === item.path;
 
                           return (
                             <SidebarMenuSubItem key={item.path}>
@@ -333,25 +331,27 @@ export const ProjectSidebar = ({
 
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      tooltip={t("projectNav.sprints")}
-                      onClick={() => setIsSprintsOpen((prev) => !prev)}
+                      tooltip={t("projectNav.productBacklog")}
+                      onClick={() => setIsBacklogOpen((prev) => !prev)}
                       className="rounded-lg text-[13px] font-medium text-foreground-secondary transition-colors hover:bg-white/[0.04] hover:text-foreground"
                     >
-                      <CalendarIcon className="size-4 text-muted-foreground" />
-                      <span>{t("projectNav.sprints")}</span>
+                      <SlidersHorizontalIcon className="size-4 text-muted-foreground" />
+                      <span>{t("projectNav.productBacklog")}</span>
                       <ChevronDownIcon
                         className={cn(
                           "ml-auto size-4 text-muted-foreground transition-transform duration-200",
-                          !isSprintsOpen && "-rotate-90",
+                          !isBacklogOpen && "-rotate-90",
                         )}
                       />
                     </SidebarMenuButton>
 
-                    {isSprintsOpen && (
+                    {isBacklogOpen && (
                       <SidebarMenuSub className="mt-1 border-border py-0.5">
-                        {sprintItems.map((item) => {
+                        {backlogItems.map((item) => {
                           const Icon = item.icon;
-                          const isActive = activePath === item.path;
+                          const isActive =
+                            activePath === item.path ||
+                            activePath.startsWith(`${item.path}/`);
 
                           return (
                             <SidebarMenuSubItem key={item.path}>

@@ -7,6 +7,8 @@ type CreateTaskDialogProps = {
   onOpenChange: (open: boolean) => void;
   project: ProjectDetailResponse;
   defaultPbiId?: string;
+  sprintId?: string;
+  onAddPbisToSprint?: () => void;
 };
 
 export const CreateTaskDialog = ({
@@ -14,6 +16,8 @@ export const CreateTaskDialog = ({
   onOpenChange,
   project,
   defaultPbiId,
+  sprintId,
+  onAddPbisToSprint,
 }: CreateTaskDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -25,6 +29,8 @@ export const CreateTaskDialog = ({
           <CreateTaskForm
             project={project}
             defaultPbiId={defaultPbiId}
+            sprintId={sprintId}
+            onAddPbisToSprint={onAddPbisToSprint}
             onClose={() => onOpenChange(false)}
           />
         )}

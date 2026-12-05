@@ -1,3 +1,4 @@
+export { ActiveSprintPage } from "./activeSprintPage";
 export { EpicDetailPage } from "./epicDetailPage";
 export { EpicListPage } from "./epicListPage";
 export { PbiDetailPage } from "./pbiDetailPage";
@@ -6,5 +7,6 @@ export { ProjectLayout } from "./projectLayout";
 export { ProjectOverviewPage } from "./projectOverviewPage";
 export { ProjectsPage } from "./projectsPage";
 export { ScrumLayout } from "./scrumLayout";
+export { SprintListPage } from "./sprintListPage";
 export { TaskDetailPage } from "./taskDetailPage";
 export { TaskListPage } from "./taskListPage";

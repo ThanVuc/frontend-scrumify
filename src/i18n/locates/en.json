@@ -429,5 +429,141 @@
       "assigneeRequired": "Assignee is required.",
       "timeHoursPositive": "Hours must be greater than 0."
     }
+  },
+  "sprint": {
+    "status": {
+      "ACTIVE": "Active",
+      "PLANNED": "Planned",
+      "COMPLETED": "Completed"
+    },
+    "fields": {
+      "startDate": "Start date",
+      "endDate": "End date"
+    },
+    "list": {
+      "title": "All Sprints",
+      "subtitle": "Manage and review project sprints, cadence goals, and velocity.",
+      "newSprint": "New Sprint",
+      "filterAll": "All",
+      "searchPlaceholder": "Filter sprints...",
+      "loadErrorTitle": "Failed to load sprints",
+      "emptySearchTitle": "No matching sprints",
+      "emptyTitle": "No sprints yet",
+      "emptyDescription": "Create your first sprint to plan backlog items and track velocity.",
+      "pbisCount": "{{count}} PBIs",
+      "spCount": "{{count}} SP",
+      "spPlanned": "{{count}} SP Planned",
+      "notStarted": "Not started",
+      "resolvedSummary": "{{resolved}} / {{total}} SP resolved ({{percent}}%)",
+      "completedSummary": "{{percent}}% Completed ({{total}} SP)",
+      "stats": {
+        "activeVelocity": "Active Velocity",
+        "spInProgress": "SP in progress",
+        "sprintPace": "Sprint Pace",
+        "daysLeft": "{{count}} days left",
+        "completedPbis": "Completed PBIs",
+        "acrossCycles": "across cycles",
+        "avgCommitment": "Avg Commitment",
+        "spPerSprint": "SP / sprint"
+      }
+    },
+    "actions": {
+      "updateSprint": "Update sprint",
+      "startSprint": "Start sprint",
+      "completeSprint": "Complete sprint",
+      "viewSummary": "View summary",
+      "activeSprintExistsHint": "Complete the current active sprint before starting another."
+    },
+    "statusToast": {
+      "startedTitle": "Sprint started",
+      "startedDescription": "{{name}} is now the active sprint.",
+      "completedTitle": "Sprint completed",
+      "completedDescription": "{{name}} has been completed.",
+      "errorTitle": "Failed to update sprint status",
+      "errorDescription": "Unable to update sprint status. Please try again."
+    },
+    "create": {
+      "headerTitle": "New sprint",
+      "namePlaceholder": "Sprint name...",
+      "goalPlaceholder": "Sprint goal (optional)...",
+      "cycleParameters": "Cycle parameters",
+      "durationWeeks": "{{count}} weeks",
+      "durationCustom": "Custom",
+      "createMore": "Create more",
+      "submit": "Create sprint",
+      "submitting": "Creating...",
+      "successTitle": "Sprint created",
+      "successDescription": "Created planned sprint \"{{name}}\".",
+      "errorTitle": "Failed to create sprint"
+    },
+    "update": {
+      "headerTitle": "Update sprint",
+      "submit": "Update sprint",
+      "submitting": "Updating...",
+      "successTitle": "Sprint updated",
+      "successDescription": "Updated sprint \"{{name}}\".",
+      "errorTitle": "Failed to update sprint",
+      "datesLockedHint": "Start and end dates can only be changed while a sprint is planned."
+    },
+    "addPbis": {
+      "headerTitle": "Add PBIs to sprint",
+      "subtitle": "Select Product Backlog Items to commit to {{name}}.",
+      "subtitleWithDates": "Select Product Backlog Items to commit to {{name}} ({{dates}}).",
+      "searchPlaceholder": "Search backlog PBIs by title or key...",
+      "emptyAvailable": "All active backlog PBIs are already in this sprint.",
+      "submit": "Add to sprint ({{count}})",
+      "successTitle": "PBIs added to sprint",
+      "successDescription": "Added {{count}} PBI(s) to {{name}}.",
+      "errorTitle": "Failed to add PBIs to sprint",
+      "errorDescription": "Unable to add selected PBIs to this sprint."
+    },
+    "board": {
+      "noActiveTitle": "No active sprint",
+      "noActiveDescription": "Start a planned sprint to view and manage tasks on the active sprint board.",
+      "goToAllSprints": "Go to All Sprints",
+      "dayProgress": "Day {{current}} of {{total}}",
+      "newTask": "New task",
+      "newTaskSubtitle": "Create a task under a PBI",
+      "newPbi": "New PBI",
+      "newPbiSubtitle": "Create a backlog item in this sprint",
+      "newEpic": "New epic",
+      "newEpicSubtitle": "Group related PBIs into an epic",
+      "addPbis": "Add PBIs to sprint",
+      "addPbisSubtitle": "Select backlog items for this sprint",
+      "filterAssignee": "Assignee",
+      "allAssignees": "All assignees",
+      "filterPbis": "PBIs",
+      "allPbis": "All PBIs",
+      "noSprintPbis": "No PBIs assigned to this sprint yet.",
+      "noSprintPbisForTask": "Assign at least one PBI to this sprint before creating a sprint task.",
+      "emptyColumn": "No tasks",
+      "emptyByStatus": {
+        "TODO": {
+          "title": "No tasks to do",
+          "description": "Tasks waiting to be started will appear here"
+        },
+        "INPROGRESS": {
+          "title": "No tasks in progress",
+          "description": "Tasks actively being worked on will appear here"
+        },
+        "INREVIEW": {
+          "title": "No tasks to review",
+          "description": "Tasks ready for review will appear here"
+        },
+        "DONE": {
+          "title": "No completed tasks",
+          "description": "Finished tasks in this sprint will appear here"
+        }
+      },
+      "openFullTask": "Open full task page",
+      "hierarchy": "Hierarchy",
+      "collapseHeader": "Collapse sprint header",
+      "expandHeader": "Expand sprint header"
+    },
+    "validation": {
+      "nameRequired": "Sprint name is required.",
+      "nameMax": "Sprint name must be at most 128 characters.",
+      "endDateBeforeStart": "End date must be on or after start date."
+    }
   }
 }

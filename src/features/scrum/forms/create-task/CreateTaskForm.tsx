@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { CheckSquareIcon, CircleAlertIcon } from "lucide-react";
+import { CheckSquareIcon, CircleAlertIcon, PlusIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { ApiError } from "@/shared/types/error";
 import { ScrumModalHeader } from "../../components/ScrumModalHeader";
@@ -13,16 +14,29 @@ import { CreateTaskFields } from "./CreateTaskFields";
 type CreateTaskFormProps = {
   project: ProjectDetailResponse;
   defaultPbiId?: string;
+  sprintId?: string;
+  onAddPbisToSprint?: () => void;
   onClose: () => void;
 };
 
 export const CreateTaskForm = ({
   project,
   defaultPbiId,
+  sprintId,
+  onAddPbisToSprint,
   onClose,
 }: CreateTaskFormProps) => {
   const { t } = useTranslation();
-  const { data: backlog } = useProjectPbis(project.id);
+  const { data: backlog, isLoading: isPbisLoading } = useProjectPbis(
+    project.id,
+  );
+  const allPbis = backlog?.pbis ?? [];
+  const availablePbis = sprintId
+    ? allPbis.filter(
+        (item) => (item.sprint?.id ?? item.sprintId) === sprintId,
+      )
+    : allPbis;
+
   const { form, createTaskMutation, createMore, setCreateMore } =
     useCreateTaskForm({
       projectId: project.id,
@@ -44,6 +58,9 @@ export const CreateTaskForm = ({
       ? createTaskMutation.error.message
       : null;
 
+  const showEmptySprintBanner =
+    Boolean(sprintId) && !isPbisLoading && availablePbis.length === 0;
+
   return (
     <form
       onSubmit={(event) => {
@@ -54,7 +71,7 @@ export const CreateTaskForm = ({
     >
       <form.Subscribe selector={(state) => state.values.pbiId}>
         {(pbiId) => {
-          const selectedPbi = backlog?.pbis.find((item) => item.id === pbiId);
+          const selectedPbi = availablePbis.find((item) => item.id === pbiId);
           return (
             <ScrumModalHeader
               icon={<CheckSquareIcon className="size-3.5 text-info" />}
@@ -87,7 +104,43 @@ export const CreateTaskForm = ({
         </div>
       )}
 
-      <CreateTaskFields form={form} project={project} />
+      {showEmptySprintBanner && (
+        <div className="px-6 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3 text-xs">
+            <p className="text-foreground-secondary">
+              {t("sprint.board.noSprintPbisForTask")}
+            </p>
+            {onAddPbisToSprint && (
+              <Button
+                type="button"
+                size="xs"
+                onClick={() => {
+                  onClose();
+                  onAddPbisToSprint();
+                }}
+                className="gap-1.5 rounded-md bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground hover:bg-accent-hover"
+              >
+                <PlusIcon className="size-3.5" />
+                <span>{t("sprint.board.addPbis")}</span>
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <CreateTaskFields
+        form={form}
+        project={project}
+        sprintId={sprintId}
+        onAddPbisToSprint={
+          onAddPbisToSprint
+            ? () => {
+                onClose();
+                onAddPbisToSprint();
+              }
+            : undefined
+        }
+      />
 
       <CreateTaskActions
         form={form}

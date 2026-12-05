@@ -11,14 +11,20 @@ import { CreatePbiFields } from "./CreatePbiFields";
 
 type CreatePbiFormProps = {
   project: ProjectDetailResponse;
+  defaultSprintId?: string;
   onClose: () => void;
 };
 
-export const CreatePbiForm = ({ project, onClose }: CreatePbiFormProps) => {
+export const CreatePbiForm = ({
+  project,
+  defaultSprintId,
+  onClose,
+}: CreatePbiFormProps) => {
   const { t } = useTranslation();
   const { form, createPbiMutation, createMore, setCreateMore } =
     useCreatePbiForm({
       projectId: project.id,
+      defaultSprintId,
       onClose,
     });
 

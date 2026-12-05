@@ -21,6 +21,14 @@ export {
 } from "./pbi.api";
 export { createProject, getProjectDetail, listProjects } from "./project.api";
 export {
+  addPbisToSprint,
+  createSprint,
+  getSprintDetail,
+  listProjectSprints,
+  updateSprint,
+  updateSprintStatus,
+} from "./sprint.api";
+export {
   createChecklist,
   createTask,
   createWorklog,

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ArrowUpRightIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ProjectDetailResponse } from "../../../types";
 
@@ -113,9 +115,25 @@ export const ProjectOverviewStats = ({
           className="rounded-xl border border-border bg-surface py-0 shadow-none ring-0"
         >
           <CardContent className="flex flex-col gap-1.5 p-4">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              {card.label}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                {card.label}
+              </span>
+              {card.id === "active-sprint" && (
+                <Link
+                  to={
+                    project.activeSprint
+                      ? `/projects/${project.id}/sprints/active`
+                      : `/projects/${project.id}/sprints`
+                  }
+                  title={t("pbi.detail.openSprint")}
+                  aria-label={t("pbi.detail.openSprint")}
+                  className="inline-flex size-6 items-center justify-center rounded-md bg-accent text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                >
+                  <ArrowUpRightIcon className="size-3.5" />
+                </Link>
+              )}
+            </div>
             <span className="truncate text-lg font-semibold tracking-tight text-foreground">
               {card.value}
             </span>
