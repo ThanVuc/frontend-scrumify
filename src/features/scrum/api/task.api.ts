@@ -29,6 +29,7 @@ export const listProjectTasks = async (
         assigneeId: query.assigneeId || undefined,
         sprintId: query.sprintId || undefined,
         search: query.search?.trim() || undefined,
+        sort: query.sort || undefined,
       },
     },
   );

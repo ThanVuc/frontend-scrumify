@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
+import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
 import { CreateEpicDialog } from "../components/epic/CreateEpicDialog";
 import { EpicListRow } from "../components/epic/EpicListRow";
@@ -18,8 +19,9 @@ export const EpicListPage = () => {
   const navigate = useNavigate();
   const projectId = id ?? "";
 
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { getParam, setParams } = useUrlFilters();
+  const debouncedSearch = getParam("search") ?? "";
+  const [searchInput, setSearchInput] = useState(debouncedSearch);
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
@@ -29,7 +31,7 @@ export const EpicListPage = () => {
       clearTimeout(searchTimerRef.current);
     }
     searchTimerRef.current = setTimeout(() => {
-      setDebouncedSearch(value);
+      setParams({ search: value.trim() || undefined });
     }, 500);
   };
 
@@ -38,7 +40,7 @@ export const EpicListPage = () => {
       clearTimeout(searchTimerRef.current);
     }
     setSearchInput("");
-    setDebouncedSearch("");
+    setParams({ search: undefined });
   };
 
   const { data: project } = useProjectDetail(id);

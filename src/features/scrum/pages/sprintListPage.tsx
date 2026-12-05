@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
+import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
 import { CreateSprintDialog } from "../components/sprint/CreateSprintDialog";
 import { SprintListRow } from "../components/sprint/SprintListRow";
@@ -42,9 +43,12 @@ export const SprintListPage = () => {
   const { id } = useParams<{ id: string }>();
   const projectId = id ?? "";
 
-  const [statusFilter, setStatusFilter] = useState<SprintStatus | "ALL">("ALL");
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { getParam, getEnumParam, setParams } = useUrlFilters();
+
+  const statusFilter =
+    getEnumParam("status", SPRINT_STATUS_OPTIONS) ?? "ALL";
+  const debouncedSearch = getParam("search") ?? "";
+  const [searchInput, setSearchInput] = useState(debouncedSearch);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingSprint, setEditingSprint] = useState<SprintResponse | null>(
     null,
@@ -65,8 +69,8 @@ export const SprintListPage = () => {
       window.clearTimeout(debounceRef.current);
     }
     debounceRef.current = window.setTimeout(() => {
-      setDebouncedSearch(value);
-    }, 300);
+      setParams({ search: value.trim() || undefined });
+    }, 500);
   };
 
   const handleClearSearch = () => {
@@ -74,8 +78,7 @@ export const SprintListPage = () => {
       window.clearTimeout(debounceRef.current);
     }
     setSearchInput("");
-    setDebouncedSearch("");
-    setStatusFilter("ALL");
+    setParams({ search: undefined, status: undefined });
   };
 
   const { data: project } = useProjectDetail(id);
@@ -219,7 +222,7 @@ export const SprintListPage = () => {
             <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-surface p-1">
               <button
                 type="button"
-                onClick={() => setStatusFilter("ALL")}
+                onClick={() => setParams({ status: undefined })}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
                   statusFilter === "ALL"
@@ -236,7 +239,7 @@ export const SprintListPage = () => {
                 <button
                   key={option}
                   type="button"
-                  onClick={() => setStatusFilter(option)}
+                  onClick={() => setParams({ status: option })}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
                     statusFilter === option

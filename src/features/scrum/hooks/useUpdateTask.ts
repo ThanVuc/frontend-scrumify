@@ -18,21 +18,27 @@ export const useUpdateTask = (projectId: string | undefined) => {
       }
       return updateTask(projectId, taskId, data);
     },
-    onSuccess: (updated, { taskId, data }) => {
+    onSuccess: async (updated, { taskId, data }) => {
+      const invalidations: Promise<void>[] = [];
       if (projectId) {
-        queryClient.invalidateQueries({
-          queryKey: SCRUM_QUERY_KEYS.taskDetail(projectId, taskId),
-        });
-        queryClient.invalidateQueries({
-          queryKey: SCRUM_QUERY_KEYS.projectTasksRoot(projectId),
-        });
+        invalidations.push(
+          queryClient.invalidateQueries({
+            queryKey: SCRUM_QUERY_KEYS.taskDetail(projectId, taskId),
+          }),
+          queryClient.invalidateQueries({
+            queryKey: SCRUM_QUERY_KEYS.projectTasksRoot(projectId),
+          }),
+        );
       }
       const affectedPbiId = data.pbiId ?? updated.pbi?.id;
       if (affectedPbiId) {
-        queryClient.invalidateQueries({
-          queryKey: SCRUM_QUERY_KEYS.pbiDetail(affectedPbiId),
-        });
+        invalidations.push(
+          queryClient.invalidateQueries({
+            queryKey: SCRUM_QUERY_KEYS.pbiDetail(affectedPbiId),
+          }),
+        );
       }
+      await Promise.all(invalidations);
     },
   });
 };

@@ -98,6 +98,7 @@ export type {
   TaskListResponse,
   TaskQuery,
   TaskResponse,
+  TaskSort,
   TaskStatus,
   UpdateChecklistRequest,
   UpdateTaskRequest,

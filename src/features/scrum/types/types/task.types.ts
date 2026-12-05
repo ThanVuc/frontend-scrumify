@@ -43,6 +43,8 @@ export interface TaskResponse {
   archivedAt?: string | null;
 }
 
+export type TaskSort = "position" | "-position" | "updatedAt" | "-updatedAt";
+
 export interface TaskQuery {
   pbiId?: string;
   isDebt?: boolean;
@@ -51,6 +53,7 @@ export interface TaskQuery {
   assigneeId?: string;
   sprintId?: string;
   search?: string;
+  sort?: TaskSort;
 }
 
 export interface TaskListResponse {
@@ -105,5 +108,6 @@ export interface UpdateTaskRequest {
   dueDate?: string | null;
   priority?: PbiPriority;
   estimatedTimeHour?: number | null;
+  moveBelowTaskId?: string | null;
   archived?: boolean;
 }

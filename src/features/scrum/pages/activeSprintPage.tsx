@@ -29,9 +29,11 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { useAuth } from "@/shared/hooks/useAuth";
+import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
 import { CreateEpicDialog } from "../components/epic/CreateEpicDialog";
 import { CreatePbiDialog } from "../components/pbi/CreatePbiDialog";
@@ -41,7 +43,10 @@ import {
   getSprintDayProgress,
   normalizeSprintStatus,
 } from "../components/sprint/SprintMetadata";
-import { SprintKanbanBoard } from "../components/sprint/board/SprintKanbanBoard";
+import {
+  SprintKanbanBoard,
+  type MoveSprintTaskPayload,
+} from "../components/sprint/board/SprintKanbanBoard";
 import { SprintTaskQuickPreviewSheet } from "../components/sprint/board/SprintTaskQuickPreviewSheet";
 import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
 import {
@@ -50,6 +55,7 @@ import {
   useProjectPbis,
   useProjectSprints,
   useProjectTasks,
+  useUpdateTask,
 } from "../hooks";
 import { SPRINT_STATUS, type PbiResponse, type TaskResponse } from "../types";
 
@@ -99,15 +105,17 @@ export const ActiveSprintPage = () => {
   const projectId = id ?? "";
   const { user: currentUser } = useAuth();
 
-  const [assigneeFilter, setAssigneeFilter] = useState<
-    string | null | undefined
-  >(undefined);
+  const { getParam, setParams } = useUrlFilters();
+
+  const rawAssigneeParam = getParam("assignee");
   const assigneeId =
-    assigneeFilter === undefined
+    rawAssigneeParam === undefined
       ? currentUser?.id
-      : (assigneeFilter ?? undefined);
-  const [pbiId, setPbiId] = useState<string | undefined>();
-  const [epicId, setEpicId] = useState<string | undefined>();
+      : rawAssigneeParam === "all"
+        ? undefined
+        : rawAssigneeParam;
+  const pbiId = getParam("pbiId");
+  const epicId = getParam("epicId");
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
   const [isCreatePbiOpen, setIsCreatePbiOpen] = useState(false);
@@ -134,6 +142,8 @@ export const ActiveSprintPage = () => {
   const activeEndDate =
     activeSprint?.endDate ?? project?.activeSprint?.end ?? null;
 
+  const updateTaskMutation = useUpdateTask(id);
+
   const {
     data: tasksData,
     isLoading: isTasksLoading,
@@ -144,7 +154,31 @@ export const ActiveSprintPage = () => {
     sprintId: activeSprintId,
     assigneeId,
     pbiId,
+    sort: "position",
   });
+
+  const handleMoveTask = async ({
+    taskId,
+    status,
+    moveBelowTaskId,
+  }: MoveSprintTaskPayload) => {
+    try {
+      await updateTaskMutation.mutateAsync({
+        taskId,
+        data: { status, moveBelowTaskId },
+      });
+    } catch (err) {
+      const description =
+        err instanceof ApiError && err.message
+          ? err.message
+          : t("task.detail.updateError");
+      toast.add({
+        title: t("task.detail.updateErrorTitle"),
+        description,
+        type: "error",
+      });
+    }
+  };
 
   const pbis = backlog?.pbis ?? [];
   const epics = epicsData?.items ?? [];
@@ -410,7 +444,7 @@ export const ActiveSprintPage = () => {
             className="max-h-60 w-48 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-xl"
           >
             <DropdownMenuItem
-              onClick={() => setAssigneeFilter(null)}
+              onClick={() => setParams({ assignee: "all" })}
               className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
             >
               {t("sprint.board.allAssignees")}
@@ -418,7 +452,7 @@ export const ActiveSprintPage = () => {
             {members.map((member) => (
               <DropdownMenuItem
                 key={member.userId}
-                onClick={() => setAssigneeFilter(member.userId)}
+                onClick={() => setParams({ assignee: member.userId })}
                 className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
               >
                 {member.name}
@@ -459,7 +493,7 @@ export const ActiveSprintPage = () => {
             className="max-h-60 w-64 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-xl"
           >
             <DropdownMenuItem
-              onClick={() => setPbiId(undefined)}
+              onClick={() => setParams({ pbiId: undefined })}
               className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
             >
               {t("sprint.board.allPbis")}
@@ -482,7 +516,7 @@ export const ActiveSprintPage = () => {
               pbiFilterOptions.map((item) => (
                 <DropdownMenuItem
                   key={item.id}
-                  onClick={() => setPbiId(item.id)}
+                  onClick={() => setParams({ pbiId: item.id })}
                   className="gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
                 >
                   <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
@@ -525,7 +559,7 @@ export const ActiveSprintPage = () => {
             className="max-h-60 w-52 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-xl"
           >
             <DropdownMenuItem
-              onClick={() => setEpicId(undefined)}
+              onClick={() => setParams({ epicId: undefined })}
               className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
             >
               {t("pbi.list.allEpics")}
@@ -533,7 +567,7 @@ export const ActiveSprintPage = () => {
             {epics.map((item) => (
               <DropdownMenuItem
                 key={item.id}
-                onClick={() => setEpicId(item.id)}
+                onClick={() => setParams({ epicId: item.id })}
                 className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
               >
                 <span className="truncate">{item.name}</span>
@@ -548,9 +582,11 @@ export const ActiveSprintPage = () => {
             variant="ghost"
             size="xs"
             onClick={() => {
-              setAssigneeFilter(null);
-              setPbiId(undefined);
-              setEpicId(undefined);
+              setParams({
+                assignee: "all",
+                pbiId: undefined,
+                epicId: undefined,
+              });
             }}
             className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
           >
@@ -604,6 +640,7 @@ export const ActiveSprintPage = () => {
           epicNameByPbiId={epicNameByPbiId}
           selectedTaskId={selectedTaskId}
           onSelectTask={setSelectedTaskId}
+          onMoveTask={handleMoveTask}
         />
       )}
 

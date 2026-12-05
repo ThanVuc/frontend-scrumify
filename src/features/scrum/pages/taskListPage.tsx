@@ -6,28 +6,36 @@ import { ApiErrorState, EmptySearchState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
+import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
 import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
 import { TaskFilterBar } from "../components/task/TaskFilterBar";
 import { TaskListRow } from "../components/task/TaskListRow";
+import {
+  PBI_PRIORITY_OPTIONS,
+  TASK_STATUS_OPTIONS,
+} from "../components/task/TaskMetadataBadges";
 import { useProjectDetail, useProjectTasks } from "../hooks";
 import {
   TASK_KIND_FILTER,
-  type PbiPriority,
   type TaskKindFilter,
   type TaskQuery,
-  type TaskStatus,
 } from "../types";
+
+const TASK_KIND_OPTIONS: readonly TaskKindFilter[] =
+  Object.values(TASK_KIND_FILTER);
 
 export const TaskListPage = () => {
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
 
-  const [kind, setKind] = useState<TaskKindFilter>(TASK_KIND_FILTER.ALL);
-  const [status, setStatus] = useState<TaskStatus | undefined>(undefined);
-  const [priority, setPriority] = useState<PbiPriority | undefined>(undefined);
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { getParam, getEnumParam, setParams } = useUrlFilters();
+
+  const kind = getEnumParam("kind", TASK_KIND_OPTIONS) ?? TASK_KIND_FILTER.ALL;
+  const status = getEnumParam("status", TASK_STATUS_OPTIONS);
+  const priority = getEnumParam("priority", PBI_PRIORITY_OPTIONS);
+  const debouncedSearch = getParam("search") ?? "";
+  const [searchInput, setSearchInput] = useState(debouncedSearch);
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
@@ -37,7 +45,7 @@ export const TaskListPage = () => {
       clearTimeout(searchTimerRef.current);
     }
     searchTimerRef.current = setTimeout(() => {
-      setDebouncedSearch(value);
+      setParams({ search: value.trim() || undefined });
     }, 500);
   };
 
@@ -77,14 +85,16 @@ export const TaskListPage = () => {
         : CLIENT_ERROR_CODE.UNKNOWN_ERROR;
 
   const clearFilters = () => {
-    setKind(TASK_KIND_FILTER.ALL);
-    setStatus(undefined);
-    setPriority(undefined);
     if (searchTimerRef.current) {
       clearTimeout(searchTimerRef.current);
     }
     setSearchInput("");
-    setDebouncedSearch("");
+    setParams({
+      kind: undefined,
+      status: undefined,
+      priority: undefined,
+      search: undefined,
+    });
   };
 
   return (
@@ -121,9 +131,13 @@ export const TaskListPage = () => {
         status={status}
         priority={priority}
         search={searchInput}
-        onKindChange={setKind}
-        onStatusChange={setStatus}
-        onPriorityChange={setPriority}
+        onKindChange={(next) =>
+          setParams({
+            kind: next === TASK_KIND_FILTER.ALL ? undefined : next,
+          })
+        }
+        onStatusChange={(next) => setParams({ status: next })}
+        onPriorityChange={(next) => setParams({ priority: next })}
         onSearchChange={handleSearchChange}
         onClearAll={clearFilters}
       />

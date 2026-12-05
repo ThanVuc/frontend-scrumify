@@ -1,4 +1,7 @@
 import { useTranslation } from "react-i18next";
+import type { Plugins } from "@dnd-kit/abstract";
+import { OptimisticSortingPlugin } from "@dnd-kit/dom/sortable";
+import { useSortable } from "@dnd-kit/react/sortable";
 import {
   ArrowUpRightIcon,
   ClockIcon,
@@ -12,7 +15,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import type { PbiPriority, TaskResponse } from "../../../types";
+import type { PbiPriority, TaskResponse, TaskStatus } from "../../../types";
 import { normalizePbiPriority } from "../../task/TaskMetadataBadges";
 
 const CARD_PRIORITY_STYLE = {
@@ -46,6 +49,8 @@ type SprintKanbanCardProps = {
   task: TaskResponse;
   epicName?: string | null;
   isSelected?: boolean;
+  isDragging?: boolean;
+  isOverlay?: boolean;
   onSelect: (taskId: string) => void;
 };
 
@@ -54,6 +59,8 @@ export const SprintKanbanCard = ({
   task,
   epicName,
   isSelected = false,
+  isDragging = false,
+  isOverlay = false,
   onSelect,
 }: SprintKanbanCardProps) => {
   const { t } = useTranslation();
@@ -67,7 +74,11 @@ export const SprintKanbanCard = ({
     <div
       role="button"
       tabIndex={0}
-      onClick={() => onSelect(task.id)}
+      onClick={() => {
+        if (!isDragging) {
+          onSelect(task.id);
+        }
+      }}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -75,10 +86,14 @@ export const SprintKanbanCard = ({
         }
       }}
       className={cn(
-        "group flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-lg border bg-surface px-3 py-2.5 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:bg-surface-elevated/90",
-        isSelected
-          ? "border-accent/60 bg-surface-elevated/60 ring-1 ring-accent/25"
-          : "border-border/80 hover:border-foreground/20 hover:bg-surface-elevated/70",
+        "group flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-lg border bg-surface px-3 py-2.5 text-left transition-[background-color,border-color,box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:bg-surface-elevated/90",
+        isOverlay
+          ? "cursor-grabbing border-accent/60 bg-surface-elevated shadow-xl ring-1 ring-accent/30"
+          : isDragging
+            ? "border-dashed border-accent/40 opacity-35"
+            : isSelected
+              ? "border-accent/60 bg-surface-elevated/60 ring-1 ring-accent/25"
+              : "border-border/80 hover:border-foreground/20 hover:bg-surface-elevated/70",
       )}
     >
       <div className="flex items-center justify-between gap-2">
@@ -183,6 +198,51 @@ export const SprintKanbanCard = ({
           </span>
         )}
       </div>
+    </div>
+  );
+};
+
+type SortableSprintKanbanCardProps = {
+  projectId: string;
+  task: TaskResponse;
+  index: number;
+  columnStatus: TaskStatus;
+  epicName?: string | null;
+  isSelected?: boolean;
+  onSelect: (taskId: string) => void;
+};
+
+const WITHOUT_DOM_OPTIMISTIC_SORTING = (defaults: Plugins) =>
+  defaults.filter((plugin) => plugin !== OptimisticSortingPlugin);
+
+export const SortableSprintKanbanCard = ({
+  projectId,
+  task,
+  index,
+  columnStatus,
+  epicName,
+  isSelected,
+  onSelect,
+}: SortableSprintKanbanCardProps) => {
+  const { ref, isDragging } = useSortable({
+    id: task.id,
+    index,
+    type: "item",
+    accept: "item",
+    group: columnStatus,
+    plugins: WITHOUT_DOM_OPTIMISTIC_SORTING,
+  });
+
+  return (
+    <div ref={ref} className="touch-none">
+      <SprintKanbanCard
+        projectId={projectId}
+        task={task}
+        epicName={epicName}
+        isSelected={isSelected}
+        isDragging={isDragging}
+        onSelect={onSelect}
+      />
     </div>
   );
 };

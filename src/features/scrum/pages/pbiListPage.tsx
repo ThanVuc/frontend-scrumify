@@ -8,17 +8,22 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
+import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
 import { CreatePbiDialog } from "../components/pbi/CreatePbiDialog";
 import { PbiFilterBar } from "../components/pbi/PbiFilterBar";
 import { PbiListRow } from "../components/pbi/PbiListRow";
+import {
+  PBI_STATUS_OPTIONS,
+  PBI_TYPE_OPTIONS,
+} from "../components/pbi/PbiMetadataBadges";
 import {
   useProjectDetail,
   useProjectEpics,
   useProjectPbis,
   useUpdatePbi,
 } from "../hooks";
-import type { EpicSummary, PbiStatus, PbiType } from "../types";
+import type { EpicSummary } from "../types";
 
 export const PbiListPage = () => {
   const { t } = useTranslation();
@@ -26,11 +31,13 @@ export const PbiListPage = () => {
   const navigate = useNavigate();
   const projectId = id ?? "";
 
-  const [statusFilter, setStatusFilter] = useState<PbiStatus | undefined>();
-  const [typeFilter, setTypeFilter] = useState<PbiType | undefined>();
-  const [epicFilter, setEpicFilter] = useState<string | undefined>();
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const { getParam, getEnumParam, setParams } = useUrlFilters();
+
+  const statusFilter = getEnumParam("status", PBI_STATUS_OPTIONS);
+  const typeFilter = getEnumParam("type", PBI_TYPE_OPTIONS);
+  const epicFilter = getParam("epicId");
+  const debouncedSearch = getParam("search") ?? "";
+  const [searchInput, setSearchInput] = useState(debouncedSearch);
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
@@ -40,7 +47,7 @@ export const PbiListPage = () => {
       clearTimeout(searchTimerRef.current);
     }
     searchTimerRef.current = setTimeout(() => {
-      setDebouncedSearch(value);
+      setParams({ search: value.trim() || undefined });
     }, 500);
   };
 
@@ -104,14 +111,16 @@ export const PbiListPage = () => {
   };
 
   const handleClearFilters = () => {
-    setStatusFilter(undefined);
-    setTypeFilter(undefined);
-    setEpicFilter(undefined);
     if (searchTimerRef.current) {
       clearTimeout(searchTimerRef.current);
     }
     setSearchInput("");
-    setDebouncedSearch("");
+    setParams({
+      status: undefined,
+      type: undefined,
+      epicId: undefined,
+      search: undefined,
+    });
   };
 
   return (
@@ -151,9 +160,9 @@ export const PbiListPage = () => {
         epicId={epicFilter}
         search={searchInput}
         epics={availableEpics}
-        onStatusChange={setStatusFilter}
-        onTypeChange={setTypeFilter}
-        onEpicChange={setEpicFilter}
+        onStatusChange={(next) => setParams({ status: next })}
+        onTypeChange={(next) => setParams({ type: next })}
+        onEpicChange={(next) => setParams({ epicId: next })}
         onSearchChange={handleSearchChange}
         onClearAll={handleClearFilters}
       />
