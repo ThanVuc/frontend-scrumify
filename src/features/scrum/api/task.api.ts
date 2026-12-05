@@ -30,6 +30,10 @@ export const listProjectTasks = async (
         sprintId: query.sprintId || undefined,
         search: query.search?.trim() || undefined,
         sort: query.sort || undefined,
+        page: query.page ?? undefined,
+        size: query.size ?? undefined,
+        pageIgnore:
+          typeof query.pageIgnore === "boolean" ? query.pageIgnore : undefined,
       },
     },
   );

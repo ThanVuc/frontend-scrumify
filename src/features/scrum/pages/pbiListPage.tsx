@@ -1,8 +1,12 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ListChecksIcon, PlusIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ApiErrorState, EmptySearchState } from "@/components/common";
+import {
+  ApiErrorState,
+  EmptySearchState,
+  InfiniteScrollSentinel,
+} from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,9 +22,9 @@ import {
   PBI_TYPE_OPTIONS,
 } from "../components/pbi/PbiMetadataBadges";
 import {
+  useInfiniteProjectPbis,
   useProjectDetail,
   useProjectEpics,
-  useProjectPbis,
   useUpdatePbi,
 } from "../hooks";
 import type { EpicSummary } from "../types";
@@ -54,12 +58,16 @@ export const PbiListPage = () => {
   const { data: project } = useProjectDetail(id);
   const { data: epicList } = useProjectEpics(id);
   const {
-    data: backlog,
+    data: backlogPages,
     isLoading,
     isError,
     error,
     refetch,
-  } = useProjectPbis(id, {
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+  } = useInfiniteProjectPbis(id, {
     status: statusFilter,
     type: typeFilter,
     epicId: epicFilter,
@@ -68,7 +76,22 @@ export const PbiListPage = () => {
 
   const updatePbiMutation = useUpdatePbi(id);
 
-  const pbis = backlog?.pbis ?? [];
+  const pbis = useMemo(() => {
+    const seen = new Set<string>();
+    const items = [];
+    for (const page of backlogPages?.pages ?? []) {
+      for (const pbi of page.pbis) {
+        if (!seen.has(pbi.id)) {
+          seen.add(pbi.id);
+          items.push(pbi);
+        }
+      }
+    }
+    return items;
+  }, [backlogPages]);
+
+  const totalCount =
+    backlogPages?.pages[0]?.pagination?.total ?? pbis.length;
   const epicMap = new Map<string, EpicSummary>();
   for (const epic of epicList?.items ?? []) {
     epicMap.set(epic.id, { id: epic.id, name: epic.name });
@@ -133,7 +156,7 @@ export const PbiListPage = () => {
             </h1>
             {!isLoading && (
               <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
-                {pbis.length}
+                {totalCount}
               </span>
             )}
           </div>
@@ -239,6 +262,19 @@ export const PbiListPage = () => {
                   }
                 />
               ))}
+              <InfiniteScrollSentinel
+                hasNextPage={Boolean(hasNextPage)}
+                isFetchingNextPage={isFetchingNextPage}
+                isFetchNextPageError={isFetchNextPageError}
+                onLoadMore={() => {
+                  void fetchNextPage();
+                }}
+                onRetry={() => {
+                  void fetchNextPage();
+                }}
+                loadingLabel={t("common.loadingMore")}
+                retryLabel={t("common.retry")}
+              />
             </div>
           )}
         </>

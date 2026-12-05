@@ -2,6 +2,7 @@
   "common": {
     "appName": "Scrumify",
     "retry": "Retry",
+    "loadingMore": "Loading more...",
     "backToProjects": "Back to Projects",
     "new": "New",
     "cancel": "Cancel",

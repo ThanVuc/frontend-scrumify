@@ -6,9 +6,16 @@ export const useProjectTasks = (
   projectId: string | undefined,
   query: TaskQuery = {},
 ) => {
+  const effectiveQuery: TaskQuery =
+    query.page === undefined &&
+    query.size === undefined &&
+    query.pageIgnore === undefined
+      ? { ...query, pageIgnore: true }
+      : query;
+
   return useQuery({
-    queryKey: SCRUM_QUERY_KEYS.projectTasks(projectId, query),
-    queryFn: () => listProjectTasks(projectId!, query),
+    queryKey: SCRUM_QUERY_KEYS.projectTasks(projectId, effectiveQuery),
+    queryFn: () => listProjectTasks(projectId!, effectiveQuery),
     enabled: Boolean(projectId),
   });
 };

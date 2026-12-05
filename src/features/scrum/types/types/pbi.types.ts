@@ -14,11 +14,21 @@ export type PbiPriority = z.infer<typeof pbiPrioritySchema>;
 export type CreatePbiRequest = z.infer<typeof createPbiSchema>;
 export type UpdatePbiRequest = z.infer<typeof updatePbiSchema>;
 
+export interface PaginationMeta {
+  page: number;
+  size: number;
+  total: number;
+  totalPages: number;
+}
+
 export interface BacklogQuery {
   status?: PbiStatus;
   type?: PbiType;
   epicId?: string;
   search?: string;
+  page?: number;
+  size?: number;
+  pageIgnore?: boolean;
 }
 
 export interface EpicSummary {
@@ -60,6 +70,7 @@ export interface BacklogResponse {
   id: string;
   projectId: string;
   pbis: PbiResponse[];
+  pagination?: PaginationMeta | null;
 }
 
 export interface PbiTaskItem {

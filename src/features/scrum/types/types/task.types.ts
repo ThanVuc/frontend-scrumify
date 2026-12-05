@@ -7,7 +7,12 @@ import type {
   taskStatusSchema,
 } from "../schema/task.schema";
 import type { CommentResponse } from "./comment.types";
-import type { PbiPriority, SprintSummary, UserSummary } from "./pbi.types";
+import type {
+  PaginationMeta,
+  PbiPriority,
+  SprintSummary,
+  UserSummary,
+} from "./pbi.types";
 
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
 export type TaskKindFilter =
@@ -54,10 +59,14 @@ export interface TaskQuery {
   sprintId?: string;
   search?: string;
   sort?: TaskSort;
+  page?: number;
+  size?: number;
+  pageIgnore?: boolean;
 }
 
 export interface TaskListResponse {
   items: TaskResponse[];
+  pagination?: PaginationMeta | null;
 }
 
 export interface ChecklistResponse {

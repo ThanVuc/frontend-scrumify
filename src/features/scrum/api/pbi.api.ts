@@ -20,6 +20,10 @@ export const listProjectPbis = async (
         type: query.type || undefined,
         epicId: query.epicId || undefined,
         search: query.search?.trim() || undefined,
+        page: query.page ?? undefined,
+        size: query.size ?? undefined,
+        pageIgnore:
+          typeof query.pageIgnore === "boolean" ? query.pageIgnore : undefined,
       },
     },
   );

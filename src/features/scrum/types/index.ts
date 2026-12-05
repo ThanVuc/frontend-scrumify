@@ -1,4 +1,5 @@
 export {
+  DEFAULT_BACKLOG_PAGE_SIZE,
   PBI_PRIORITY,
   PBI_STATUS,
   PBI_TYPE,
@@ -63,6 +64,7 @@ export type {
   BacklogResponse,
   CreatePbiRequest,
   EpicSummary,
+  PaginationMeta,
   PbiDetailResponse,
   PbiPriority,
   PbiResponse,

@@ -2,6 +2,7 @@
   "common": {
     "appName": "Scrumify",
     "retry": "Thử lại",
+    "loadingMore": "Đang tải thêm...",
     "backToProjects": "Quay lại Dự án",
     "new": "Tạo mới",
     "cancel": "Hủy",

@@ -1,5 +1,6 @@
 export { ApiErrorState } from "./apiErrorState";
 export { EmptySearchState } from "./emptySearchState";
+export { InfiniteScrollSentinel } from "./infiniteScrollSentinel";
 export { H1 } from "./typography";
 export { FieldError } from "./tanstackError";
 export { LanguageSwitcher } from "./languageSwitcher";

@@ -1,8 +1,12 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CheckSquareIcon, PlusIcon } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { ApiErrorState, EmptySearchState } from "@/components/common";
+import {
+  ApiErrorState,
+  EmptySearchState,
+  InfiniteScrollSentinel,
+} from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
@@ -15,7 +19,7 @@ import {
   PBI_PRIORITY_OPTIONS,
   TASK_STATUS_OPTIONS,
 } from "../components/task/TaskMetadataBadges";
-import { useProjectDetail, useProjectTasks } from "../hooks";
+import { useInfiniteProjectTasks, useProjectDetail } from "../hooks";
 import {
   TASK_KIND_FILTER,
   type TaskKindFilter,
@@ -68,14 +72,33 @@ export const TaskListPage = () => {
 
   const { data: project } = useProjectDetail(id);
   const {
-    data: taskList,
+    data: taskPages,
     isLoading,
     isError,
     error,
     refetch,
-  } = useProjectTasks(id, query);
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+  } = useInfiniteProjectTasks(id, query);
 
-  const tasks = taskList?.items ?? [];
+  const tasks = useMemo(() => {
+    const seen = new Set<string>();
+    const items = [];
+    for (const page of taskPages?.pages ?? []) {
+      for (const task of page.items) {
+        if (!seen.has(task.id)) {
+          seen.add(task.id);
+          items.push(task);
+        }
+      }
+    }
+    return items;
+  }, [taskPages]);
+
+  const totalCount =
+    taskPages?.pages[0]?.pagination?.total ?? tasks.length;
 
   const errorCode =
     error instanceof ApiError
@@ -105,9 +128,11 @@ export const TaskListPage = () => {
             <h1 className="text-xl font-semibold tracking-tight text-foreground">
               {t("task.list.title")}
             </h1>
-            <span className="rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
-              {tasks.length}
-            </span>
+            {!isLoading && (
+              <span className="rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+                {totalCount}
+              </span>
+            )}
           </div>
           <p className="text-xs text-muted-foreground">
             {t("task.list.subtitle")}
@@ -195,6 +220,19 @@ export const TaskListPage = () => {
           {tasks.map((task) => (
             <TaskListRow key={task.id} projectId={id ?? ""} task={task} />
           ))}
+          <InfiniteScrollSentinel
+            hasNextPage={Boolean(hasNextPage)}
+            isFetchingNextPage={isFetchingNextPage}
+            isFetchNextPageError={isFetchNextPageError}
+            onLoadMore={() => {
+              void fetchNextPage();
+            }}
+            onRetry={() => {
+              void fetchNextPage();
+            }}
+            loadingLabel={t("common.loadingMore")}
+            retryLabel={t("common.retry")}
+          />
         </div>
       )}
 
