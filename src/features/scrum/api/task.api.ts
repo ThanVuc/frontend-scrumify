@@ -140,6 +140,7 @@ export const createWorklog = async (
       body: {
         assigneeId: data.assigneeId,
         timeHours: data.timeHours,
+        logDate: data.logDate,
         ...(trimmedDescription ? { description: trimmedDescription } : {}),
       },
     },

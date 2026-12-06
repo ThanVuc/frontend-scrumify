@@ -412,6 +412,7 @@
       "title": "Nhật ký công việc",
       "log": "Ghi nhận",
       "hours": "Giờ",
+      "logDate": "Ngày làm việc",
       "descriptionPlaceholder": "Bạn đã làm gì?",
       "loggedPercent": "Đã ghi {{hours}}h ({{percent}}%)",
       "remaining": "Còn {{hours}}h",
@@ -428,7 +429,8 @@
       "checklistNameRequired": "Tên mục checklist là bắt buộc.",
       "checklistNameMax": "Tên mục checklist tối đa 256 ký tự.",
       "assigneeRequired": "Người thực hiện là bắt buộc.",
-      "timeHoursPositive": "Số giờ phải lớn hơn 0."
+      "timeHoursPositive": "Số giờ phải lớn hơn 0.",
+      "logDateRequired": "Ngày làm việc là bắt buộc."
     }
   },
   "sprint": {

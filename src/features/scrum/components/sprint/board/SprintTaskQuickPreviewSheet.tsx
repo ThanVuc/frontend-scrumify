@@ -631,7 +631,6 @@ export const SprintTaskQuickPreviewSheet = ({
                 taskId={task.id}
                 worklogs={worklogs}
                 estimatedTimeHour={task.estimatedTimeHour}
-                defaultAssigneeId={task.assignee?.id ?? null}
                 members={members}
               />
 

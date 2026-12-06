@@ -88,6 +88,7 @@ export interface WorklogResponse {
   taskId: string;
   assigneeId: string;
   timeHours: number;
+  logDate: string;
   description: string | null;
   createdAt: string;
   updatedAt: string;
@@ -96,6 +97,7 @@ export interface WorklogResponse {
 export interface UpdateWorklogRequest {
   assigneeId?: string;
   timeHours?: number;
+  logDate?: string;
   description?: string;
 }
 

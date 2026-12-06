@@ -39,5 +39,8 @@ export const createChecklistSchema = z.object({
 export const createWorklogSchema = z.object({
   assigneeId: z.string().min(1, "task.validation.assigneeRequired"),
   timeHours: z.number().gt(0, "task.validation.timeHoursPositive"),
+  logDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "task.validation.logDateRequired"),
   description: z.string().optional(),
 });

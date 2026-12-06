@@ -1,19 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { format, isValid, parse } from "date-fns";
 import {
-  ChevronDownIcon,
   ClockIcon,
   Loader2Icon,
   PencilIcon,
   PlusIcon,
   Trash2Icon,
 } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DatePicker } from "@/components/ui/date-picker";
 import { toast } from "@/components/ui/toast";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { ApiError } from "@/shared/types/error";
@@ -21,9 +16,16 @@ import { useTaskWorklogs } from "../../../hooks";
 import type { MemberDetail, WorklogResponse } from "../../../types";
 import { ScrumProgressBar } from "../../ScrumProgressBar";
 
+const ISO_DATE_FORMAT = "yyyy-MM-dd";
+
+const getTodayIsoDate = (): string => format(new Date(), ISO_DATE_FORMAT);
+
 const formatShortDate = (value: string, locale: string): string => {
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
+  const isoMatch = /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const parsed = isoMatch
+    ? parse(value, ISO_DATE_FORMAT, new Date())
+    : new Date(value);
+  if (!isValid(parsed)) {
     return value;
   }
 
@@ -38,7 +40,6 @@ type TaskWorklogSectionProps = {
   taskId: string;
   worklogs: WorklogResponse[];
   estimatedTimeHour?: number | null;
-  defaultAssigneeId?: string | null;
   members: MemberDetail[];
 };
 
@@ -47,7 +48,6 @@ export const TaskWorklogSection = ({
   taskId,
   worklogs,
   estimatedTimeHour,
-  defaultAssigneeId,
   members,
 }: TaskWorklogSectionProps) => {
   const { t, i18n } = useTranslation();
@@ -58,16 +58,16 @@ export const TaskWorklogSection = ({
     taskId,
   );
 
-  const fallbackAssigneeId =
-    defaultAssigneeId ?? currentUser?.id ?? members[0]?.userId ?? "";
+  const currentUserId = currentUser?.id ?? "";
 
   const [isAdding, setIsAdding] = useState(false);
-  const [assigneeId, setAssigneeId] = useState(fallbackAssigneeId);
   const [hoursDraft, setHoursDraft] = useState("1");
+  const [logDateDraft, setLogDateDraft] = useState(getTodayIsoDate);
   const [descDraft, setDescDraft] = useState("");
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editHoursDraft, setEditHoursDraft] = useState("");
+  const [editLogDateDraft, setEditLogDateDraft] = useState("");
   const [editDescDraft, setEditDescDraft] = useState("");
 
   const totalLogged = worklogs.reduce((sum, item) => sum + item.timeHours, 0);
@@ -84,20 +84,23 @@ export const TaskWorklogSection = ({
   };
 
   const handleOpenAdd = () => {
-    setAssigneeId(fallbackAssigneeId);
     setHoursDraft("1");
+    setLogDateDraft(getTodayIsoDate());
     setDescDraft("");
     setIsAdding(true);
   };
 
   const handleCreate = async () => {
     const hours = Number.parseFloat(hoursDraft);
-    if (!assigneeId || Number.isNaN(hours) || hours <= 0) return;
+    if (!currentUserId || !logDateDraft || Number.isNaN(hours) || hours <= 0) {
+      return;
+    }
 
     try {
       await createMutation.mutateAsync({
-        assigneeId,
+        assigneeId: currentUserId,
         timeHours: hours,
+        logDate: logDateDraft,
         description: descDraft.trim() || undefined,
       });
       setIsAdding(false);
@@ -118,18 +121,20 @@ export const TaskWorklogSection = ({
   const handleStartEdit = (worklog: WorklogResponse) => {
     setEditingId(worklog.id);
     setEditHoursDraft(String(worklog.timeHours));
+    setEditLogDateDraft(worklog.logDate || getTodayIsoDate());
     setEditDescDraft(worklog.description ?? "");
   };
 
   const handleSaveEdit = async (worklogId: string) => {
     const hours = Number.parseFloat(editHoursDraft);
-    if (Number.isNaN(hours) || hours <= 0) return;
+    if (!editLogDateDraft || Number.isNaN(hours) || hours <= 0) return;
 
     try {
       await updateMutation.mutateAsync({
         worklogId,
         data: {
           timeHours: hours,
+          logDate: editLogDateDraft,
           description: editDescDraft.trim(),
         },
       });
@@ -206,45 +211,16 @@ export const TaskWorklogSection = ({
       {isAdding && (
         <div className="space-y-2 rounded-lg border border-border bg-surface p-2.5">
           <div className="flex items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <button
-                    type="button"
-                    aria-label={t("task.fields.assignee")}
-                    className="inline-flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
-                  />
-                }
-              >
-                <span className="flex min-w-0 items-center gap-1.5">
-                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[9px] font-semibold text-foreground">
-                    {resolveMemberName(assigneeId)[0]?.toUpperCase() ?? "?"}
-                  </span>
-                  <span className="truncate">
-                    {resolveMemberName(assigneeId)}
-                  </span>
-                </span>
-                <ChevronDownIcon className="size-3 shrink-0 text-muted-foreground" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="max-h-56 w-48 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-xl"
-              >
-                {members.map((member) => (
-                  <DropdownMenuItem
-                    key={member.userId}
-                    onClick={() => setAssigneeId(member.userId)}
-                    className="gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
-                  >
-                    <span className="flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[9px] font-semibold text-foreground">
-                      {member.name[0]?.toUpperCase() ?? "?"}
-                    </span>
-                    <span className="truncate">{member.name}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
+            <DatePicker
+              value={logDateDraft}
+              onChange={(next) => setLogDateDraft(next ?? "")}
+              placeholder={t("task.fields.selectDate")}
+              clearLabel={t("task.fields.clearDate")}
+              ariaLabel={t("task.worklog.logDate")}
+              locale={locale}
+              align="start"
+              className="min-w-0 flex-1"
+            />
             <div className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-surface-elevated px-2.5 py-1 focus-within:border-foreground/25 focus-within:bg-surface-inset">
               <input
                 type="number"
@@ -280,7 +256,8 @@ export const TaskWorklogSection = ({
               type="button"
               disabled={
                 createMutation.isPending ||
-                !assigneeId ||
+                !currentUserId ||
+                !logDateDraft ||
                 !(Number.parseFloat(hoursDraft) > 0)
               }
               onClick={handleCreate}
@@ -307,21 +284,33 @@ export const TaskWorklogSection = ({
                   key={entry.id}
                   className="space-y-1.5 rounded-lg border border-border bg-surface p-2"
                 >
-                  <div className="inline-flex items-center gap-1 rounded-md border border-border bg-surface-elevated px-2.5 py-1 focus-within:border-foreground/25 focus-within:bg-surface-inset">
-                    <input
-                      type="number"
-                      min="0.1"
-                      step="0.5"
-                      value={editHoursDraft}
-                      onChange={(event) =>
-                        setEditHoursDraft(event.target.value)
-                      }
-                      aria-label={t("task.worklog.hours")}
-                      className="w-12 bg-transparent text-center font-mono text-xs text-foreground outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  <div className="flex items-center gap-2">
+                    <DatePicker
+                      value={editLogDateDraft}
+                      onChange={(next) => setEditLogDateDraft(next ?? "")}
+                      placeholder={t("task.fields.selectDate")}
+                      clearLabel={t("task.fields.clearDate")}
+                      ariaLabel={t("task.worklog.logDate")}
+                      locale={locale}
+                      align="start"
+                      className="min-w-0 flex-1"
                     />
-                    <span className="text-[11px] text-muted-foreground">
-                      {t("task.detail.hoursUnit")}
-                    </span>
+                    <div className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-surface-elevated px-2.5 py-1 focus-within:border-foreground/25 focus-within:bg-surface-inset">
+                      <input
+                        type="number"
+                        min="0.1"
+                        step="0.5"
+                        value={editHoursDraft}
+                        onChange={(event) =>
+                          setEditHoursDraft(event.target.value)
+                        }
+                        aria-label={t("task.worklog.hours")}
+                        className="w-10 bg-transparent text-center font-mono text-xs text-foreground outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      />
+                      <span className="text-[11px] text-muted-foreground">
+                        {t("task.detail.hoursUnit")}
+                      </span>
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -342,6 +331,7 @@ export const TaskWorklogSection = ({
                       type="button"
                       disabled={
                         updateMutation.isPending ||
+                        !editLogDateDraft ||
                         !(Number.parseFloat(editHoursDraft) > 0)
                       }
                       onClick={() => handleSaveEdit(entry.id)}
@@ -374,7 +364,7 @@ export const TaskWorklogSection = ({
                       {entry.timeHours}h
                     </span>
                     <span className="text-[10px] text-muted-foreground">
-                      {formatShortDate(entry.createdAt, locale)}
+                      {formatShortDate(entry.logDate || entry.createdAt, locale)}
                     </span>
                     <button
                       type="button"

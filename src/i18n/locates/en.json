@@ -412,6 +412,7 @@
       "title": "Work Log",
       "log": "Log",
       "hours": "Hours",
+      "logDate": "Work date",
       "descriptionPlaceholder": "What did you work on?",
       "loggedPercent": "{{hours}}h logged ({{percent}}%)",
       "remaining": "{{hours}}h left",
@@ -428,7 +429,8 @@
       "checklistNameRequired": "Checklist item name is required.",
       "checklistNameMax": "Checklist item name must be at most 256 characters.",
       "assigneeRequired": "Assignee is required.",
-      "timeHoursPositive": "Hours must be greater than 0."
+      "timeHoursPositive": "Hours must be greater than 0.",
+      "logDateRequired": "Work date is required."
     }
   },
   "sprint": {
