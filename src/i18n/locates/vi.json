@@ -568,5 +568,70 @@
       "nameMax": "Tên sprint tối đa 128 ký tự.",
       "endDateBeforeStart": "Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu."
     }
+  },
+  "dailyCheckin": {
+    "header": {
+      "eyebrow": "Check-in hằng ngày",
+      "yesterdayDate": "Hôm qua · {{date}}",
+      "title": "Chào ngày mới!",
+      "subtitle": "Hãy dành chút thời gian rà soát công việc hôm qua và cập nhật các task trước khi bắt đầu hôm nay."
+    },
+    "tasks": {
+      "title": "Task được giao",
+      "loggedCount": "{{count}} đã ghi nhận",
+      "totalHours": "Tổng {{hours}}h",
+      "partialReminder": "Đã có ít nhất một nhật ký công việc cho hôm qua. Các task chưa ghi nhận vẫn hiển thị để bạn theo dõi."
+    },
+    "task": {
+      "notLogged": "Chưa ghi nhận"
+    },
+    "form": {
+      "status": "Trạng thái",
+      "timeSpent": "Thời gian",
+      "workDate": "Ngày làm việc",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Bạn đã làm gì?",
+      "clear": "Xóa",
+      "saveUpdate": "Lưu cập nhật"
+    },
+    "reason": {
+      "title": "Chưa có nhật ký công việc hôm qua",
+      "subtitle": "Bạn chưa kịp ghi nhận công việc? Hãy chọn lý do trước khi hoàn tất check-in.",
+      "otherLabel": "Vui lòng nêu rõ lý do",
+      "otherPlaceholder": "VD: Tham gia họp lập kế hoạch sprint / nghỉ phép",
+      "options": {
+        "DAY_OFF": "Nghỉ phép",
+        "MEETINGS": "Họp / Công việc ngoài task",
+        "BLOCKED": "Bị chặn",
+        "NO_PROGRESS": "Chưa có tiến triển",
+        "OTHER": "Khác"
+      }
+    },
+    "empty": {
+      "title": "Không có task nào được giao",
+      "description": "Bạn không có task nào được giao từ hôm qua để rà soát. Xác nhận check-in để tiếp tục vào không gian làm việc."
+    },
+    "footer": {
+      "ready": "Sẵn sàng hoàn tất check-in",
+      "noReasonRequired": "Không cần nhập lý do",
+      "selectReasonHint": "Chọn lý do bên trên hoặc ghi nhận ít nhất một task để tiếp tục",
+      "enterOtherReason": "Nhập ghi chú ngắn cho mục \"Khác\" để tiếp tục",
+      "submit": "Tôi đã rà soát và cập nhật công việc"
+    },
+    "complete": {
+      "eyebrow": "Hoàn tất Check-in hằng ngày",
+      "title": "Bạn đã hoàn tất!",
+      "subtitle": "Công việc của bạn đã được rà soát và cập nhật. Chúc bạn một ngày làm việc hiệu quả.",
+      "badge": "Đã check-in",
+      "continue": "Tiếp tục vào không gian làm việc"
+    },
+    "errorTitle": "Hoàn tất check-in thất bại",
+    "validation": {
+      "timeHoursPositive": "Số giờ phải lớn hơn 0.",
+      "invalidDate": "Ngày làm việc không hợp lệ.",
+      "futureLogDate": "Ngày làm việc không thể sau hôm nay.",
+      "updateRequired": "Vui lòng cập nhật trạng thái hoặc nhập số giờ trước khi lưu.",
+      "customReasonRequired": "Vui lòng nhập ghi chú ngắn cho mục \"Khác\"."
+    }
   }
 }

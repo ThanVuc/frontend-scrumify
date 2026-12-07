@@ -568,5 +568,70 @@
       "nameMax": "Sprint name must be at most 128 characters.",
       "endDateBeforeStart": "End date must be on or after start date."
     }
+  },
+  "dailyCheckin": {
+    "header": {
+      "eyebrow": "Daily Check-in",
+      "yesterdayDate": "Yesterday · {{date}}",
+      "title": "Hi, new day!",
+      "subtitle": "Take a moment to review yesterday's work and update your tasks before starting today."
+    },
+    "tasks": {
+      "title": "Assigned tasks",
+      "loggedCount": "{{count}} logged",
+      "totalHours": "{{hours}}h total",
+      "partialReminder": "At least one WorkLog is recorded for yesterday. Unlogged tasks remain visible as a reminder."
+    },
+    "task": {
+      "notLogged": "Not logged"
+    },
+    "form": {
+      "status": "Status",
+      "timeSpent": "Time spent",
+      "workDate": "Work date",
+      "description": "Description",
+      "descriptionPlaceholder": "What did you work on?",
+      "clear": "Clear",
+      "saveUpdate": "Save update"
+    },
+    "reason": {
+      "title": "No work logged yesterday",
+      "subtitle": "Didn't get a chance to log your work? Select a reason before completing your check-in.",
+      "otherLabel": "Please specify a reason",
+      "otherPlaceholder": "e.g. Focused on exam prep / sprint planning workshop",
+      "options": {
+        "DAY_OFF": "Day off",
+        "MEETINGS": "Meetings / Non-task activities",
+        "BLOCKED": "Blocked",
+        "NO_PROGRESS": "No progress",
+        "OTHER": "Other"
+      }
+    },
+    "empty": {
+      "title": "No tasks assigned to you",
+      "description": "You have no assigned tasks from yesterday to review. Acknowledge your check-in to continue to your workspace."
+    },
+    "footer": {
+      "ready": "Ready to complete check-in",
+      "noReasonRequired": "No reason required",
+      "selectReasonHint": "Select a reason above or log at least one task to continue",
+      "enterOtherReason": "Enter a brief note for \"Other\" to continue",
+      "submit": "I've reviewed and updated my work"
+    },
+    "complete": {
+      "eyebrow": "Daily Check-in Complete",
+      "title": "You're all caught up!",
+      "subtitle": "Your work has been reviewed and updated. You're ready for a new day.",
+      "badge": "Checked in",
+      "continue": "Continue to workspace"
+    },
+    "errorTitle": "Failed to complete daily check-in",
+    "validation": {
+      "timeHoursPositive": "Hours must be greater than 0.",
+      "invalidDate": "Invalid work date.",
+      "futureLogDate": "Work date cannot be after today.",
+      "updateRequired": "Update status or enter hours before saving.",
+      "customReasonRequired": "Please enter a brief note for \"Other\"."
+    }
   }
 }
