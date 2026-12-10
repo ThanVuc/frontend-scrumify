@@ -15,13 +15,8 @@ import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { ApiError } from "@/shared/types/error";
 import { useProjectPbis, useUpdateEpic } from "../../hooks";
-import {
-  PBI_TYPE_OPTIONS,
-  PbiTypeBadge,
-  normalizePbiType,
-} from "../pbi/PbiMetadataBadges";
 import { ScrumModalHeader } from "../ScrumModalHeader";
-import type { EpicDetailResponse, PbiType } from "../../types";
+import type { EpicDetailResponse } from "../../types";
 
 type AddPbisToEpicDialogProps = {
   open: boolean;
@@ -37,10 +32,12 @@ type AddPbisToEpicBodyProps = {
 const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
-  const [typeFilter, setTypeFilter] = useState<PbiType | undefined>();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const { data: backlog, isLoading } = useProjectPbis(epic.projectId);
+  const { data: backlog, isLoading } = useProjectPbis(epic.projectId, {
+    unassignedEpic: true,
+    pageIgnore: true,
+  });
   const updateEpicMutation = useUpdateEpic(epic.projectId);
 
   const existingIds = epic.backlogItems.map((item) => item.id);
@@ -52,9 +49,6 @@ const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
 
   const normalizedSearch = search.trim().toLowerCase();
   const filteredPbis = availablePbis.filter((pbi) => {
-    if (typeFilter && normalizePbiType(pbi.type) !== typeFilter) {
-      return false;
-    }
     if (!normalizedSearch) {
       return true;
     }
@@ -141,52 +135,20 @@ const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
           {t("epic.addPbis.subtitle", { code: epic.code, name: epic.name })}
         </p>
 
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-1 items-center gap-2 rounded-lg border border-border bg-surface-inset px-3 py-1.5 focus-within:border-foreground/20">
-            <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            <input
-              type="text"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={t("epic.addPbis.searchPlaceholder")}
-              aria-label={t("epic.addPbis.searchPlaceholder")}
-              className="min-w-0 flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-surface-inset p-1">
-            <button
-              type="button"
-              onClick={() => setTypeFilter(undefined)}
-              className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-                !typeFilter
-                  ? "bg-surface-elevated text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t("epic.addPbis.allTab", { count: availablePbis.length })}
-            </button>
-            {PBI_TYPE_OPTIONS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setTypeFilter(option)}
-                className={cn(
-                  "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-                  typeFilter === option
-                    ? "bg-surface-elevated text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {t(`pbi.type.${option}`)}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-1 items-center gap-2 rounded-lg border border-border bg-surface-inset px-3 py-1.5 focus-within:border-foreground/20">
+          <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
+          <input
+            type="text"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t("epic.addPbis.searchPlaceholder")}
+            aria-label={t("epic.addPbis.searchPlaceholder")}
+            className="min-w-0 flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+          />
         </div>
 
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
-          <div className="grid grid-cols-[24px_84px_1fr_92px_56px] items-center gap-3 border-b border-border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="grid grid-cols-[24px_84px_1fr_56px] items-center gap-3 border-b border-border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             <button
               type="button"
               onClick={toggleSelectAllVisible}
@@ -202,7 +164,6 @@ const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
             </button>
             <span>{t("epic.addPbis.colKey")}</span>
             <span>{t("epic.addPbis.colSummary")}</span>
-            <span>{t("epic.addPbis.colType")}</span>
             <span className="text-right">{t("epic.addPbis.colPoints")}</span>
           </div>
 
@@ -230,7 +191,6 @@ const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
                   query={search}
                   onClear={() => {
                     setSearch("");
-                    setTypeFilter(undefined);
                   }}
                 />
               )
@@ -246,7 +206,7 @@ const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
                     type="button"
                     onClick={() => toggleSelect(pbi.id)}
                     className={cn(
-                      "grid w-full grid-cols-[24px_84px_1fr_92px_56px] items-center gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-surface-elevated",
+                      "grid w-full grid-cols-[24px_84px_1fr_56px] items-center gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-surface-elevated",
                       isSelected && "bg-accent/10",
                     )}
                   >
@@ -265,9 +225,6 @@ const AddPbisToEpicBody = ({ epic, onClose }: AddPbisToEpicBodyProps) => {
                     </span>
                     <span className="truncate font-medium text-foreground">
                       {pbi.title}
-                    </span>
-                    <span>
-                      <PbiTypeBadge type={pbi.type} />
                     </span>
                     <span className="text-right font-mono text-muted-foreground">
                       {pbi.storyPoints ?? "—"}

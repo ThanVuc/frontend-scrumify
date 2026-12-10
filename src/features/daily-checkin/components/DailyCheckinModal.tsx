@@ -42,6 +42,7 @@ const formatTargetDate = (value: string, locale: string): string => {
 
 type DailyCheckinModalProps = {
   open: boolean;
+  projectId?: string;
   data: DailyCheckinTodayResponse;
   isCompletedView: boolean;
   onCompleted: () => void;
@@ -50,6 +51,7 @@ type DailyCheckinModalProps = {
 
 export const DailyCheckinModal = ({
   open,
+  projectId,
   data,
   isCompletedView,
   onCompleted,
@@ -60,7 +62,11 @@ export const DailyCheckinModal = ({
   const { user } = useAuth();
   const completeMutation = useCompleteDailyCheckin();
 
-  const firstUnloggedTask = data.assignedTasks.find((task) => !task.hasWorklog);
+  const visibleTasks = projectId
+    ? data.assignedTasks.filter((task) => task.projectId === projectId)
+    : data.assignedTasks;
+
+  const firstUnloggedTask = visibleTasks.find((task) => !task.hasWorklog);
   const [expandedTaskId, setExpandedTaskId] = useState<string | null>(
     firstUnloggedTask?.id ?? null,
   );
@@ -78,7 +84,7 @@ export const DailyCheckinModal = ({
 
   let effectiveLoggedTasksCount = 0;
   let effectiveTotalLoggedHours = 0;
-  for (const task of data.assignedTasks) {
+  for (const task of visibleTasks) {
     const staged = stagedUpdates[task.id];
     const hours = task.loggedHours + (staged?.timeHours ?? 0);
     if (hours > 0 || task.hasWorklog) {
@@ -87,15 +93,23 @@ export const DailyCheckinModal = ({
     effectiveTotalLoggedHours += hours;
   }
 
-  const hasAssignedTasks = data.assignedTasks.length > 0;
+  let stagedTotalHours = 0;
+  for (const staged of Object.values(stagedUpdates)) {
+    stagedTotalHours += staged.timeHours ?? 0;
+  }
+
+  const hasVisibleTasks = visibleTasks.length > 0;
+  const hasAnyGlobalTasks = data.assignedTasks.length > 0;
   const hasAnyLoggedWork =
-    effectiveLoggedTasksCount > 0 || effectiveTotalLoggedHours > 0;
-  const needsReason = hasAssignedTasks && !hasAnyLoggedWork;
+    data.summary.totalLoggedHours > 0 ||
+    stagedTotalHours > 0 ||
+    data.assignedTasks.some((task) => task.hasWorklog);
+  const needsReason = hasAnyGlobalTasks && !hasAnyLoggedWork;
   const isOtherSelected = selectedReason === NO_WORKLOG_REASON.OTHER;
   const isReasonValid = Boolean(
     selectedReason && (!isOtherSelected || customReason.trim().length > 0),
   );
-  const canComplete = !hasAssignedTasks || hasAnyLoggedWork || isReasonValid;
+  const canComplete = !hasAnyGlobalTasks || hasAnyLoggedWork || isReasonValid;
 
   const handleStageUpdate = (
     taskId: string,
@@ -157,17 +171,17 @@ export const DailyCheckinModal = ({
       ? completeMutation.error.message
       : null;
 
-  const footerHint = !hasAssignedTasks
-    ? t("dailyCheckin.footer.noReasonRequired")
-    : hasAnyLoggedWork
+  const footerHint = !needsReason
+    ? hasAnyGlobalTasks
       ? t("dailyCheckin.footer.ready")
-      : isOtherSelected && !customReason.trim()
-        ? t("dailyCheckin.footer.enterOtherReason")
-        : !selectedReason
-          ? t("dailyCheckin.footer.selectReasonHint")
-          : t("dailyCheckin.footer.ready");
+      : t("dailyCheckin.footer.noReasonRequired")
+    : isOtherSelected && !customReason.trim()
+      ? t("dailyCheckin.footer.enterOtherReason")
+      : !selectedReason
+        ? t("dailyCheckin.footer.selectReasonHint")
+        : t("dailyCheckin.footer.ready");
 
-  const isReadyTone = !hasAssignedTasks || hasAnyLoggedWork || isReasonValid;
+  const isReadyTone = !hasAnyGlobalTasks || hasAnyLoggedWork || isReasonValid;
 
   return (
     <Dialog
@@ -239,20 +253,30 @@ export const DailyCheckinModal = ({
             )}
 
             <section className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {!hasAssignedTasks ? (
-                <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-6 py-10 text-center">
-                  <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-elevated text-muted-foreground">
-                    <ClipboardCheckIcon className="size-5" />
+              {!hasVisibleTasks ? (
+                <>
+                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-6 py-10 text-center">
+                    <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-elevated text-muted-foreground">
+                      <ClipboardCheckIcon className="size-5" />
+                    </div>
+                    <div className="flex max-w-sm flex-col gap-1">
+                      <h2 className="text-sm font-semibold text-foreground">
+                        {t("dailyCheckin.empty.title")}
+                      </h2>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        {t("dailyCheckin.empty.description")}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex max-w-sm flex-col gap-1">
-                    <h2 className="text-sm font-semibold text-foreground">
-                      {t("dailyCheckin.empty.title")}
-                    </h2>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      {t("dailyCheckin.empty.description")}
-                    </p>
-                  </div>
-                </div>
+                  {needsReason && (
+                    <DailyCheckinReasonSelector
+                      selectedReason={selectedReason}
+                      customReason={customReason}
+                      onSelectReason={setSelectedReason}
+                      onCustomReasonChange={setCustomReason}
+                    />
+                  )}
+                </>
               ) : (
                 <>
                   <div className="space-y-2">
@@ -262,7 +286,7 @@ export const DailyCheckinModal = ({
                           {t("dailyCheckin.tasks.title")}
                         </h2>
                         <span className="rounded bg-surface-elevated px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground tabular-nums">
-                          {data.assignedTasks.length}
+                          {visibleTasks.length}
                         </span>
                       </div>
 
@@ -288,7 +312,7 @@ export const DailyCheckinModal = ({
                     </div>
 
                     <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
-                      {data.assignedTasks.map((task) => (
+                      {visibleTasks.map((task) => (
                         <DailyCheckinTaskRow
                           key={task.id}
                           task={task}

@@ -5,6 +5,7 @@ import { toast } from "@/components/ui/toast";
 import { useCreateTask } from "../../hooks";
 import {
   PBI_PRIORITY,
+  TASK_WORK_TYPE,
   createTaskSchema,
   type CreateTaskRequest,
 } from "../../types";
@@ -28,6 +29,7 @@ export const useCreateTaskForm = ({
     title: "",
     description: "",
     pbiId: defaultPbiId ?? "",
+    workType: TASK_WORK_TYPE.DEVELOPMENT,
     isDebt: false,
     assigneeId: null,
     priority: PBI_PRIORITY.MEDIUM,
@@ -54,10 +56,21 @@ export const useCreateTaskForm = ({
           }),
           type: "success",
         });
-        formApi.reset({
-          ...defaultValues,
-          pbiId: defaultPbiId ?? value.pbiId,
-        });
+        formApi.reset(
+          createMore
+            ? {
+                ...defaultValues,
+                pbiId: value.pbiId,
+                workType: value.workType,
+                isDebt: value.isDebt,
+                assigneeId: value.assigneeId,
+                priority: value.priority,
+                estimatedTimeHour: value.estimatedTimeHour,
+                startDate: value.startDate,
+                dueDate: value.dueDate,
+              }
+            : defaultValues,
+        );
         createTaskMutation.reset();
 
         if (!createMore) {

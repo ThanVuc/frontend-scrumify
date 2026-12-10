@@ -1,6 +1,13 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DragDropProvider, DragOverlay, useDroppable } from "@dnd-kit/react";
+import { PointerActivationConstraints } from "@dnd-kit/dom";
+import {
+  DragDropProvider,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  useDroppable,
+} from "@dnd-kit/react";
 import { InboxIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { TaskResponse, TaskStatus } from "../../../types";
@@ -181,11 +188,29 @@ export const SprintKanbanBoard = ({
     index: number;
   } | null>(null);
   const [activeTask, setActiveTask] = useState<TaskResponse | null>(null);
+  const lastDragEndAtRef = useRef(0);
+
+  const sensors = [
+    PointerSensor.configure({
+      activationConstraints: [
+        new PointerActivationConstraints.Distance({ value: 6 }),
+      ],
+    }),
+    KeyboardSensor,
+  ];
+
+  const handleSelectTask = (taskId: string) => {
+    if (Date.now() - lastDragEndAtRef.current < 200) {
+      return;
+    }
+    onSelectTask(taskId);
+  };
 
   const columns = liveColumns ?? groupTasksByStatus(tasks);
 
   return (
     <DragDropProvider
+      sensors={sensors}
       onDragStart={(event) => {
         const sourceId = event.operation.source?.id;
         if (!sourceId) return;
@@ -263,6 +288,7 @@ export const SprintKanbanBoard = ({
         setLiveColumns(next);
       }}
       onDragEnd={async (event) => {
+        lastDragEndAtRef.current = Date.now();
         setActiveTask(null);
         const initial = initialPositionRef.current;
         const finalColumns = liveColumnsRef.current;
@@ -316,7 +342,7 @@ export const SprintKanbanBoard = ({
             columnTasks={columns[columnStatus]}
             epicNameByPbiId={epicNameByPbiId}
             selectedTaskId={selectedTaskId}
-            onSelectTask={onSelectTask}
+            onSelectTask={handleSelectTask}
           />
         ))}
       </div>

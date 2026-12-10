@@ -2,13 +2,13 @@ export {
   DEFAULT_BACKLOG_PAGE_SIZE,
   PBI_PRIORITY,
   PBI_STATUS,
-  PBI_TYPE,
   PROJECT_STAT_ICON,
   SCRUM_QUERY_KEYS,
   SPRINT_STATUS,
   SPRINT_STATUS_ACTION,
   TASK_KIND_FILTER,
   TASK_STATUS,
+  TASK_WORK_TYPE,
 } from "./constants/scrum.constants";
 export {
   commentContentSchema,
@@ -22,6 +22,7 @@ export {
   createTaskSchema,
   createWorklogSchema,
   taskStatusSchema,
+  taskWorkTypeSchema,
 } from "./schema/task.schema";
 export { createProjectSchema } from "./schema/createProject.schema";
 export {
@@ -32,7 +33,6 @@ export {
   createPbiSchema,
   pbiPrioritySchema,
   pbiStatusSchema,
-  pbiTypeSchema,
   updatePbiSchema,
 } from "./schema/pbi.schema";
 export type {
@@ -70,7 +70,6 @@ export type {
   PbiResponse,
   PbiStatus,
   PbiTaskItem,
-  PbiType,
   SprintSummary,
   UpdatePbiRequest,
   UserSummary,
@@ -102,6 +101,7 @@ export type {
   TaskResponse,
   TaskSort,
   TaskStatus,
+  TaskWorkType,
   UpdateChecklistRequest,
   UpdateTaskRequest,
   UpdateWorklogRequest,

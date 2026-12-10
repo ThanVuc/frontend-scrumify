@@ -14,7 +14,7 @@ import {
   TaskListPage,
 } from "./pages";
 
-export const scrumRoutes: RouteObject[] = [
+export const scrumRootRoutes: RouteObject[] = [
   {
     path: "/",
     element: <ScrumLayout />,
@@ -33,6 +33,9 @@ export const scrumRoutes: RouteObject[] = [
       },
     ],
   },
+];
+
+export const scrumProjectRoutes: RouteObject[] = [
   {
     path: "/projects/:id",
     element: <ProjectLayout />,
@@ -75,4 +78,9 @@ export const scrumRoutes: RouteObject[] = [
       },
     ],
   },
+];
+
+export const scrumRoutes: RouteObject[] = [
+  ...scrumRootRoutes,
+  ...scrumProjectRoutes,
 ];

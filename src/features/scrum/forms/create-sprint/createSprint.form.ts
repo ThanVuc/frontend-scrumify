@@ -43,7 +43,21 @@ export const useCreateSprintForm = ({
           }),
           type: "success",
         });
-        formApi.reset();
+        formApi.reset(
+          createMore
+            ? {
+                name: "",
+                goal: "",
+                startDate: value.startDate,
+                endDate: value.endDate,
+              }
+            : {
+                name: "",
+                goal: "",
+                startDate: defaultDates.startDate,
+                endDate: defaultDates.endDate,
+              },
+        );
         createSprintMutation.reset();
 
         if (!createMore) {

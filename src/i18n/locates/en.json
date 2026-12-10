@@ -338,6 +338,7 @@
       "title": "Title",
       "description": "Description",
       "status": "Status",
+      "workType": "Work type",
       "assignee": "Assignee",
       "unassigned": "Unassigned",
       "estimate": "Estimate",
@@ -351,10 +352,22 @@
       "selectDate": "Pick a date",
       "clearDate": "Clear"
     },
+    "workType": {
+      "DEVELOPMENT": "Development",
+      "BUG_FIX": "Bug Fix",
+      "TESTING": "Testing",
+      "DESIGN": "Design",
+      "RESEARCH": "Research",
+      "DOCUMENTATION": "Documentation",
+      "DEVOPS": "DevOps",
+      "OTHER": "Other"
+    },
     "filters": {
       "all": "All",
       "debt": "Debt",
       "task": "Task",
+      "workType": "Work type",
+      "allWorkTypes": "All work types",
       "status": "Status",
       "allStatuses": "All statuses",
       "priority": "Priority",

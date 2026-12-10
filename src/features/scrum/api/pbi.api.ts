@@ -17,8 +17,11 @@ export const listProjectPbis = async (
     {
       query: {
         status: query.status || undefined,
-        type: query.type || undefined,
         epicId: query.epicId || undefined,
+        unassignedEpic:
+          typeof query.unassignedEpic === "boolean"
+            ? query.unassignedEpic
+            : undefined,
         search: query.search?.trim() || undefined,
         page: query.page ?? undefined,
         size: query.size ?? undefined,
@@ -45,7 +48,6 @@ export const createPbi = async (
   const payload = {
     title: data.title.trim(),
     ...(trimmedDescription ? { description: trimmedDescription } : {}),
-    type: data.type,
     priority: data.priority,
     ...(data.storyPoints !== null ? { storyPoints: data.storyPoints } : {}),
     epicId: data.epicId ?? null,

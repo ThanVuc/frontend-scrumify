@@ -1,21 +1,23 @@
 import { useTranslation } from "react-i18next";
-import { PlusIcon } from "lucide-react";
+import { ArrowUpRightIcon, PlusIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import type { PbiTaskItem } from "../../../types";
-import { TaskCodeBadge } from "../../task/TaskMetadataBadges";
+import { TaskCodeBadge, TaskWorkTypeBadge } from "../../task/TaskMetadataBadges";
 import { PbiStatusBadge, PbiStatusIcon } from "../PbiMetadataBadges";
 
 type PbiTasksSectionProps = {
   projectId: string;
   tasks: PbiTaskItem[];
   onAddTask: () => void;
+  onSelectTask: (taskId: string) => void;
 };
 
 export const PbiTasksSection = ({
   projectId,
   tasks,
   onAddTask,
+  onSelectTask,
 }: PbiTasksSectionProps) => {
   const { t } = useTranslation();
 
@@ -50,15 +52,24 @@ export const PbiTasksSection = ({
       ) : (
         <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
           {tasks.map((task) => (
-            <Link
+            <div
               key={task.id}
-              to={`/projects/${projectId}/tasks/${task.id}`}
-              className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-surface-elevated"
+              role="button"
+              tabIndex={0}
+              onClick={() => onSelectTask(task.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelectTask(task.id);
+                }
+              }}
+              className="group flex cursor-pointer items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {task.code && (
                   <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
                 )}
+                {task.workType && <TaskWorkTypeBadge workType={task.workType} />}
                 <PbiStatusIcon status={task.status} className="shrink-0" />
                 <span className="truncate text-sm text-foreground">
                   {task.title}
@@ -72,8 +83,17 @@ export const PbiTasksSection = ({
                     {task.assignee.name}
                   </span>
                 )}
+                <Link
+                  to={`/projects/${projectId}/tasks/${task.id}`}
+                  onClick={(event) => event.stopPropagation()}
+                  title={t("sprint.board.openFullTask")}
+                  aria-label={t("sprint.board.openFullTask")}
+                  className="rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-white/[0.08] hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
+                >
+                  <ArrowUpRightIcon className="size-3.5" />
+                </Link>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}

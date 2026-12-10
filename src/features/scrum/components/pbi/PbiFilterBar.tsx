@@ -5,7 +5,6 @@ import {
   FilterIcon,
   LayersIcon,
   SearchIcon,
-  TagIcon,
   XIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,22 +14,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { EpicSummary, PbiStatus, PbiType } from "../../types";
-import {
-  PBI_STATUS_OPTIONS,
-  PBI_TYPE_OPTIONS,
-  PbiStatusIcon,
-  PbiTypeIcon,
-} from "./PbiMetadataBadges";
+import type { EpicSummary, PbiStatus } from "../../types";
+import { PBI_STATUS_OPTIONS, PbiStatusIcon } from "./PbiMetadataBadges";
 
 type PbiFilterBarProps = {
   status?: PbiStatus;
-  type?: PbiType;
   epicId?: string;
   search: string;
   epics: EpicSummary[];
   onStatusChange: (status: PbiStatus | undefined) => void;
-  onTypeChange: (type: PbiType | undefined) => void;
   onEpicChange: (epicId: string | undefined) => void;
   onSearchChange: (search: string) => void;
   onClearAll: () => void;
@@ -38,12 +30,10 @@ type PbiFilterBarProps = {
 
 export const PbiFilterBar = ({
   status,
-  type,
   epicId,
   search,
   epics,
   onStatusChange,
-  onTypeChange,
   onEpicChange,
   onSearchChange,
   onClearAll,
@@ -51,7 +41,7 @@ export const PbiFilterBar = ({
   const { t } = useTranslation();
 
   const selectedEpic = epics.find((epic) => epic.id === epicId);
-  const hasFilters = Boolean(status || type || epicId || search.trim());
+  const hasFilters = Boolean(status || epicId || search.trim());
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -96,44 +86,6 @@ export const PbiFilterBar = ({
               >
                 <PbiStatusIcon status={option} />
                 <span>{t(`pbi.status.${option}`)}</span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-surface-elevated hover:text-foreground"
-              />
-            }
-          >
-            <TagIcon className="size-3.5 text-muted-foreground" />
-            <span>
-              {type ? t(`pbi.type.${type}`) : t("pbi.list.filterType")}
-            </span>
-            <ChevronDownIcon className="size-3.5 text-muted-foreground" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="start"
-            className="w-40 rounded-xl border border-border bg-popover p-1 shadow-xl"
-          >
-            <DropdownMenuItem
-              onClick={() => onTypeChange(undefined)}
-              className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
-            >
-              {t("pbi.list.allTypes")}
-            </DropdownMenuItem>
-            {PBI_TYPE_OPTIONS.map((option) => (
-              <DropdownMenuItem
-                key={option}
-                onClick={() => onTypeChange(option)}
-                className="gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
-              >
-                <PbiTypeIcon type={option} />
-                <span>{t(`pbi.type.${option}`)}</span>
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TASK_STATUS } from "../constants/scrum.constants";
+import { TASK_STATUS, TASK_WORK_TYPE } from "../constants/scrum.constants";
 import { pbiPrioritySchema } from "./pbi.schema";
 
 export const taskStatusSchema = z.enum([
@@ -7,6 +7,17 @@ export const taskStatusSchema = z.enum([
   TASK_STATUS.INPROGRESS,
   TASK_STATUS.INREVIEW,
   TASK_STATUS.DONE,
+]);
+
+export const taskWorkTypeSchema = z.enum([
+  TASK_WORK_TYPE.DEVELOPMENT,
+  TASK_WORK_TYPE.BUG_FIX,
+  TASK_WORK_TYPE.TESTING,
+  TASK_WORK_TYPE.DESIGN,
+  TASK_WORK_TYPE.RESEARCH,
+  TASK_WORK_TYPE.DOCUMENTATION,
+  TASK_WORK_TYPE.DEVOPS,
+  TASK_WORK_TYPE.OTHER,
 ]);
 
 export const createTaskSchema = z.object({
@@ -17,6 +28,7 @@ export const createTaskSchema = z.object({
     .max(256, "task.validation.titleMax"),
   description: z.string(),
   pbiId: z.string().min(1, "task.validation.pbiRequired"),
+  workType: taskWorkTypeSchema,
   isDebt: z.boolean(),
   assigneeId: z.string().nullable(),
   priority: pbiPrioritySchema,

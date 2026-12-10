@@ -10,7 +10,6 @@ import {
   LayersIcon,
   RefreshCwIcon,
   SignalHighIcon,
-  TagIcon,
   UserIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -33,12 +32,9 @@ import type {
 import {
   PBI_PRIORITY_OPTIONS,
   PBI_STATUS_OPTIONS,
-  PBI_TYPE_OPTIONS,
   PbiStatusIcon,
-  PbiTypeIcon,
   normalizePbiPriority,
   normalizePbiStatus,
-  normalizePbiType,
 } from "../PbiMetadataBadges";
 
 const formatShortDate = (value: string, locale: string): string => {
@@ -79,7 +75,6 @@ export const PbiPropertiesPanel = ({
   );
   const pointsCancelledRef = useRef(false);
 
-  const normalizedType = normalizePbiType(pbi.type);
   const normalizedStatus = normalizePbiStatus(pbi.status);
   const normalizedPriority = normalizePbiPriority(pbi.priority);
 
@@ -144,47 +139,6 @@ export const PbiPropertiesPanel = ({
 
       <div className="space-y-3 text-xs">
         <ScrumCodePropertyRow code={pbi.code} />
-
-        <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-muted-foreground">
-            <TagIcon className="size-3.5" />
-            {t("pbi.fields.type")}
-          </span>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              disabled={isUpdating}
-              render={
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
-                />
-              }
-            >
-              <PbiTypeIcon type={normalizedType} />
-              <span>{t(`pbi.type.${normalizedType}`)}</span>
-              <ChevronDownIcon className="size-3 text-muted-foreground" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="w-40 rounded-xl border border-border bg-popover p-1 shadow-xl"
-            >
-              {PBI_TYPE_OPTIONS.map((option) => (
-                <DropdownMenuItem
-                  key={option}
-                  onClick={() => {
-                    if (option !== normalizedType) {
-                      onUpdate({ type: option });
-                    }
-                  }}
-                  className="gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
-                >
-                  <PbiTypeIcon type={option} />
-                  <span>{t(`pbi.type.${option}`)}</span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
 
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-muted-foreground">

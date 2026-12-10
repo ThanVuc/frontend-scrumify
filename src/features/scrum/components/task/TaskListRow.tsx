@@ -7,6 +7,7 @@ import {
   TaskCodeBadge,
   TaskStatusBadge,
   TaskStatusIcon,
+  TaskWorkTypeBadge,
 } from "./TaskMetadataBadges";
 
 const formatShortDate = (value: string, locale: string): string => {
@@ -37,7 +38,10 @@ export const TaskListRow = ({ projectId, task }: TaskListRowProps) => {
       className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-foreground/20 hover:bg-surface-elevated"
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
+        <div className="flex shrink-0 items-center gap-1.5">
+          <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
+          <TaskWorkTypeBadge workType={task.workType} />
+        </div>
         <TaskStatusIcon status={task.status} className="shrink-0" />
 
         <div className="min-w-0 flex-1">

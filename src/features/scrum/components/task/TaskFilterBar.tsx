@@ -4,6 +4,7 @@ import {
   FlagIcon,
   LayersIcon,
   SearchIcon,
+  TagIcon,
   XIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,19 +20,23 @@ import {
   type PbiPriority,
   type TaskKindFilter,
   type TaskStatus,
+  type TaskWorkType,
 } from "../../types";
 import {
   PBI_PRIORITY_OPTIONS,
   TASK_STATUS_OPTIONS,
+  TASK_WORK_TYPE_OPTIONS,
   TaskStatusIcon,
 } from "./TaskMetadataBadges";
 
 type TaskFilterBarProps = {
   kind: TaskKindFilter;
+  workType: TaskWorkType | undefined;
   status: TaskStatus | undefined;
   priority: PbiPriority | undefined;
   search: string;
   onKindChange: (kind: TaskKindFilter) => void;
+  onWorkTypeChange: (workType: TaskWorkType | undefined) => void;
   onStatusChange: (status: TaskStatus | undefined) => void;
   onPriorityChange: (priority: PbiPriority | undefined) => void;
   onSearchChange: (search: string) => void;
@@ -40,10 +45,12 @@ type TaskFilterBarProps = {
 
 export const TaskFilterBar = ({
   kind,
+  workType,
   status,
   priority,
   search,
   onKindChange,
+  onWorkTypeChange,
   onStatusChange,
   onPriorityChange,
   onSearchChange,
@@ -53,6 +60,7 @@ export const TaskFilterBar = ({
 
   const hasFilters =
     kind !== TASK_KIND_FILTER.ALL ||
+    Boolean(workType) ||
     Boolean(status) ||
     Boolean(priority) ||
     Boolean(search.trim());
@@ -141,6 +149,45 @@ export const TaskFilterBar = ({
               >
                 <TaskStatusIcon status={option} />
                 <span>{t(`pbi.status.${option}`)}</span>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-surface-elevated hover:text-foreground"
+              />
+            }
+          >
+            <TagIcon className="size-3.5 text-muted-foreground" />
+            <span>
+              {workType
+                ? t(`task.workType.${workType}`)
+                : t("task.filters.workType")}
+            </span>
+            <ChevronDownIcon className="size-3.5 text-muted-foreground" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="start"
+            className="w-44 rounded-xl border border-border bg-popover p-1 shadow-xl"
+          >
+            <DropdownMenuItem
+              onClick={() => onWorkTypeChange(undefined)}
+              className="rounded-lg px-2.5 py-1.5 text-xs text-muted-foreground focus:bg-white/[0.06] focus:text-foreground"
+            >
+              {t("task.filters.allWorkTypes")}
+            </DropdownMenuItem>
+            {TASK_WORK_TYPE_OPTIONS.map((option) => (
+              <DropdownMenuItem
+                key={option}
+                onClick={() => onWorkTypeChange(option)}
+                className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+              >
+                {t(`task.workType.${option}`)}
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>

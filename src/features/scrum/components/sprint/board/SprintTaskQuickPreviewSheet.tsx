@@ -9,6 +9,7 @@ import {
   ListChecksIcon,
   Loader2Icon,
   SignalHighIcon,
+  TagIcon,
   UserIcon,
   XIcon,
 } from "lucide-react";
@@ -40,10 +41,12 @@ import type {
 import {
   PBI_PRIORITY_OPTIONS,
   TASK_STATUS_OPTIONS,
+  TASK_WORK_TYPE_OPTIONS,
   TaskCodeBadge,
   TaskStatusIcon,
   normalizePbiPriority,
   normalizeTaskStatus,
+  normalizeTaskWorkType,
 } from "../../task/TaskMetadataBadges";
 import { TaskWorklogSection } from "../../task/detail/TaskWorklogSection";
 
@@ -429,6 +432,53 @@ export const SprintTaskQuickPreviewSheet = ({
                           >
                             <TaskStatusIcon status={option} />
                             <span>{t(`pbi.status.${option}`)}</span>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+
+                  <div className="space-y-1">
+                    <span className="block text-[11px] text-muted-foreground">
+                      {t("task.fields.workType")}
+                    </span>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger
+                        disabled={updateTaskMutation.isPending}
+                        render={
+                          <button
+                            type="button"
+                            className="flex w-full items-center justify-between gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1.5 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
+                          />
+                        }
+                      >
+                        <span className="inline-flex items-center gap-1.5 truncate">
+                          <TagIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                          <span className="truncate">
+                            {t(
+                              `task.workType.${normalizeTaskWorkType(task.workType)}`,
+                            )}
+                          </span>
+                        </span>
+                        <ChevronDownIcon className="size-3 shrink-0 text-muted-foreground" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="start"
+                        className="w-44 rounded-xl border border-border bg-popover p-1 shadow-xl"
+                      >
+                        {TASK_WORK_TYPE_OPTIONS.map((option) => (
+                          <DropdownMenuItem
+                            key={option}
+                            onClick={() => {
+                              if (
+                                option !== normalizeTaskWorkType(task.workType)
+                              ) {
+                                void handleUpdate({ workType: option });
+                              }
+                            }}
+                            className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+                          >
+                            {t(`task.workType.${option}`)}
                           </DropdownMenuItem>
                         ))}
                       </DropdownMenuContent>

@@ -7,6 +7,7 @@ import {
   ClockIcon,
   LayersIcon,
   ListChecksIcon,
+  TimerIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -16,7 +17,10 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { PbiPriority, TaskResponse, TaskStatus } from "../../../types";
-import { normalizePbiPriority } from "../../task/TaskMetadataBadges";
+import {
+  TaskWorkTypeBadge,
+  normalizePbiPriority,
+} from "../../task/TaskMetadataBadges";
 
 const CARD_PRIORITY_STYLE = {
   LOW: {
@@ -69,12 +73,17 @@ export const SprintKanbanCard = ({
 
   const hasEstimate =
     task.estimatedTimeHour !== null && task.estimatedTimeHour !== undefined;
+  const hasLoggedHours =
+    task.loggedHours !== null &&
+    task.loggedHours !== undefined &&
+    task.loggedHours > 0;
 
   return (
     <div
       role="button"
       tabIndex={0}
-      onClick={() => {
+      onClick={(event) => {
+        event.stopPropagation();
         if (!isDragging) {
           onSelect(task.id);
         }
@@ -97,10 +106,10 @@ export const SprintKanbanCard = ({
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1">
+        <div className="flex min-w-0 items-center gap-1.5">
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-tight",
+              "inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-medium tracking-tight",
               task.isDebt ? "text-destructive/90" : "text-muted-foreground",
             )}
           >
@@ -113,11 +122,15 @@ export const SprintKanbanCard = ({
             <span>{task.code}</span>
           </span>
 
+          <TaskWorkTypeBadge workType={task.workType} />
+
           <Tooltip>
             <TooltipTrigger
               render={
                 <Link
                   to={`/projects/${projectId}/tasks/${task.id}`}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onMouseDown={(event) => event.stopPropagation()}
                   onClick={(event) => event.stopPropagation()}
                   aria-label={t("sprint.board.openFullTask")}
                   className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity duration-150 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -168,19 +181,31 @@ export const SprintKanbanCard = ({
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-2 text-[11px]">
-        <span
-          className={cn(
-            "inline-flex items-center gap-1 font-mono",
-            hasEstimate ? "text-foreground-subtle" : "text-muted-foreground/55",
-          )}
-        >
-          <ClockIcon className="size-3 text-muted-foreground/60" />
-          <span>
-            {hasEstimate
-              ? `${task.estimatedTimeHour}${t("task.detail.hoursUnit")}`
-              : "—"}
+        <div className="flex items-center gap-2 font-mono">
+          <span
+            className={cn(
+              "inline-flex items-center gap-1",
+              hasEstimate ? "text-foreground-subtle" : "text-muted-foreground/55",
+            )}
+          >
+            <ClockIcon className="size-3 text-muted-foreground/60" />
+            <span>
+              {hasEstimate
+                ? `${task.estimatedTimeHour}${t("task.detail.hoursUnit")}`
+                : "—"}
+            </span>
           </span>
-        </span>
+
+          {hasLoggedHours && (
+            <span className="inline-flex items-center gap-1 rounded bg-indigo-400/10 px-1.5 py-0.5 text-[10.5px] font-medium text-indigo-300">
+              <TimerIcon className="size-2.5" />
+              <span>
+                {task.loggedHours}
+                {t("task.detail.hoursUnit")}
+              </span>
+            </span>
+          )}
+        </div>
 
         {task.assignee ? (
           <span className="inline-flex max-w-32 items-center gap-1.5 text-foreground-subtle">

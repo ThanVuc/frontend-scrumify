@@ -10,6 +10,7 @@ import {
   LayersIcon,
   RefreshCwIcon,
   SignalHighIcon,
+  TagIcon,
   UserIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -33,9 +34,11 @@ import type {
 import {
   PBI_PRIORITY_OPTIONS,
   TASK_STATUS_OPTIONS,
+  TASK_WORK_TYPE_OPTIONS,
   TaskStatusIcon,
   normalizePbiPriority,
   normalizeTaskStatus,
+  normalizeTaskWorkType,
 } from "../TaskMetadataBadges";
 import { TaskWorklogSection } from "./TaskWorklogSection";
 
@@ -85,6 +88,7 @@ export const TaskPropertiesPanel = ({
 
   const normalizedStatus = normalizeTaskStatus(task.status);
   const normalizedPriority = normalizePbiPriority(task.priority);
+  const normalizedWorkType = normalizeTaskWorkType(task.workType);
 
   const members = project?.members ?? [];
   const { data: backlog } = useProjectPbis(projectId);
@@ -169,6 +173,45 @@ export const TaskPropertiesPanel = ({
                 >
                   <TaskStatusIcon status={option} />
                   <span>{t(`pbi.status.${option}`)}</span>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 text-muted-foreground">
+            <TagIcon className="size-3.5" />
+            {t("task.fields.workType")}
+          </span>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              disabled={isUpdating}
+              render={
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
+                />
+              }
+            >
+              <span>{t(`task.workType.${normalizedWorkType}`)}</span>
+              <ChevronDownIcon className="size-3 text-muted-foreground" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="w-44 rounded-xl border border-border bg-popover p-1 shadow-xl"
+            >
+              {TASK_WORK_TYPE_OPTIONS.map((option) => (
+                <DropdownMenuItem
+                  key={option}
+                  onClick={() => {
+                    if (option !== normalizedWorkType) {
+                      onUpdate({ workType: option });
+                    }
+                  }}
+                  className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+                >
+                  {t(`task.workType.${option}`)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

@@ -5,6 +5,7 @@ import type {
   createTaskSchema,
   createWorklogSchema,
   taskStatusSchema,
+  taskWorkTypeSchema,
 } from "../schema/task.schema";
 import type { CommentResponse } from "./comment.types";
 import type {
@@ -15,6 +16,7 @@ import type {
 } from "./pbi.types";
 
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
+export type TaskWorkType = z.infer<typeof taskWorkTypeSchema>;
 export type TaskKindFilter =
   (typeof TASK_KIND_FILTER)[keyof typeof TASK_KIND_FILTER];
 
@@ -37,11 +39,13 @@ export interface TaskResponse {
   title: string;
   description: string | null;
   status: TaskStatus | string;
+  workType?: TaskWorkType | string;
   isDebt?: boolean;
   startDate?: string | null;
   dueDate?: string | null;
   priority: PbiPriority | string | number;
   estimatedTimeHour?: number | null;
+  loggedHours?: number | null;
   createdBy: UserSummary;
   createdAt: string;
   updatedAt: string;
@@ -53,6 +57,7 @@ export type TaskSort = "position" | "-position" | "updatedAt" | "-updatedAt";
 export interface TaskQuery {
   pbiId?: string;
   isDebt?: boolean;
+  workType?: TaskWorkType;
   status?: TaskStatus;
   priority?: PbiPriority;
   assigneeId?: string;
@@ -112,6 +117,7 @@ export interface UpdateTaskRequest {
   title?: string;
   description?: string;
   status?: TaskStatus;
+  workType?: TaskWorkType;
   pbiId?: string;
   isDebt?: boolean;
   assigneeId?: string | null;

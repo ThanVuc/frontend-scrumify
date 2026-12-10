@@ -6,6 +6,7 @@ import {
   LayersIcon,
   PlusIcon,
   SignalHighIcon,
+  TagIcon,
   UserIcon,
 } from "lucide-react";
 import { MarkdownEditor } from "@/components/common";
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { PBI_PRIORITY_OPTIONS } from "../../components/pbi/PbiMetadataBadges";
+import { TASK_WORK_TYPE_OPTIONS } from "../../components/task/TaskMetadataBadges";
 import { useProjectPbis } from "../../hooks";
 import type { ProjectDetailResponse } from "../../types";
 import type { CreateTaskFormInstance } from "./createTask.form";
@@ -173,6 +175,39 @@ export const CreateTaskFields = ({
           <CircleDashedIcon className="size-3.5" />
           <span>{t("pbi.status.TODO")}</span>
         </span>
+
+        <form.Field name="workType">
+          {(field) => (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
+                  />
+                }
+              >
+                <TagIcon className="size-3.5 text-muted-foreground" />
+                <span>{t(`task.workType.${field.state.value}`)}</span>
+                <ChevronDownIcon className="size-3 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="w-44 rounded-xl border border-border bg-popover p-1 shadow-xl"
+              >
+                {TASK_WORK_TYPE_OPTIONS.map((option) => (
+                  <DropdownMenuItem
+                    key={option}
+                    onClick={() => field.handleChange(option)}
+                    className="rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
+                  >
+                    {t(`task.workType.${option}`)}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </form.Field>
 
         <form.Field name="assigneeId">
           {(field) => {

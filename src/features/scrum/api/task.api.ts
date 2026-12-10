@@ -24,6 +24,7 @@ export const listProjectTasks = async (
       query: {
         pbiId: query.pbiId || undefined,
         isDebt: typeof query.isDebt === "boolean" ? query.isDebt : undefined,
+        workType: query.workType || undefined,
         status: query.status || undefined,
         priority: query.priority || undefined,
         assigneeId: query.assigneeId || undefined,
@@ -59,6 +60,7 @@ export const createTask = async (
     title: data.title.trim(),
     ...(trimmedDescription ? { description: trimmedDescription } : {}),
     pbiId: data.pbiId,
+    workType: data.workType,
     isDebt: data.isDebt,
     ...(data.assigneeId ? { assigneeId: data.assigneeId } : {}),
     ...(data.startDate ? { startDate: data.startDate } : {}),

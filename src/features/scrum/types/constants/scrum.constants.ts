@@ -23,10 +23,15 @@ export const TASK_KIND_FILTER = {
   TASK: "TASK",
 } as const;
 
-export const PBI_TYPE = {
-  FEATURE: "feature",
-  BUG: "bug",
-  TECHNICAL: "technical",
+export const TASK_WORK_TYPE = {
+  DEVELOPMENT: "DEVELOPMENT",
+  BUG_FIX: "BUG_FIX",
+  TESTING: "TESTING",
+  DESIGN: "DESIGN",
+  RESEARCH: "RESEARCH",
+  DOCUMENTATION: "DOCUMENTATION",
+  DEVOPS: "DEVOPS",
+  OTHER: "OTHER",
 } as const;
 
 export const PBI_PRIORITY = {

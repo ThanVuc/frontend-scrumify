@@ -17,10 +17,7 @@ import { ApiError } from "@/shared/types/error";
 import { CreatePbiDialog } from "../components/pbi/CreatePbiDialog";
 import { PbiFilterBar } from "../components/pbi/PbiFilterBar";
 import { PbiListRow } from "../components/pbi/PbiListRow";
-import {
-  PBI_STATUS_OPTIONS,
-  PBI_TYPE_OPTIONS,
-} from "../components/pbi/PbiMetadataBadges";
+import { PBI_STATUS_OPTIONS } from "../components/pbi/PbiMetadataBadges";
 import {
   useInfiniteProjectPbis,
   useProjectDetail,
@@ -38,7 +35,6 @@ export const PbiListPage = () => {
   const { getParam, getEnumParam, setParams } = useUrlFilters();
 
   const statusFilter = getEnumParam("status", PBI_STATUS_OPTIONS);
-  const typeFilter = getEnumParam("type", PBI_TYPE_OPTIONS);
   const epicFilter = getParam("epicId");
   const debouncedSearch = getParam("search") ?? "";
   const [searchInput, setSearchInput] = useState(debouncedSearch);
@@ -69,7 +65,6 @@ export const PbiListPage = () => {
     fetchNextPage,
   } = useInfiniteProjectPbis(id, {
     status: statusFilter,
-    type: typeFilter,
     epicId: epicFilter,
     search: debouncedSearch || undefined,
   });
@@ -140,7 +135,6 @@ export const PbiListPage = () => {
     setSearchInput("");
     setParams({
       status: undefined,
-      type: undefined,
       epicId: undefined,
       search: undefined,
     });
@@ -179,12 +173,10 @@ export const PbiListPage = () => {
 
       <PbiFilterBar
         status={statusFilter}
-        type={typeFilter}
         epicId={epicFilter}
         search={searchInput}
         epics={availableEpics}
         onStatusChange={(next) => setParams({ status: next })}
-        onTypeChange={(next) => setParams({ type: next })}
         onEpicChange={(next) => setParams({ epicId: next })}
         onSearchChange={handleSearchChange}
         onClearAll={handleClearFilters}
@@ -212,7 +204,7 @@ export const PbiListPage = () => {
       {!isLoading && !isError && (
         <>
           {pbis.length === 0 ? (
-            statusFilter || typeFilter || epicFilter || debouncedSearch.trim() ? (
+            statusFilter || epicFilter || debouncedSearch.trim() ? (
               <EmptySearchState
                 title={t("pbi.list.emptySearchTitle")}
                 query={debouncedSearch}

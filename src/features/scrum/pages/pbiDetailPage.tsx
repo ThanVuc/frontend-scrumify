@@ -10,6 +10,7 @@ import { ScrumCommentsSection } from "../components/comment/ScrumCommentsSection
 import { PbiInlineContent } from "../components/pbi/detail/PbiInlineContent";
 import { PbiPropertiesPanel } from "../components/pbi/detail/PbiPropertiesPanel";
 import { PbiTasksSection } from "../components/pbi/detail/PbiTasksSection";
+import { SprintTaskQuickPreviewSheet } from "../components/sprint/board/SprintTaskQuickPreviewSheet";
 import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
 import { usePbiDetail, useProjectDetail, useUpdatePbi } from "../hooks";
 import type { UpdatePbiRequest } from "../types";
@@ -22,6 +23,7 @@ export const PbiDetailPage = () => {
   const projectId = id ?? "";
   const backlogPath = `/projects/${projectId}/pbis`;
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
   const { data: project } = useProjectDetail(id);
   const {
@@ -136,6 +138,7 @@ export const PbiDetailPage = () => {
             projectId={projectId}
             tasks={tasks}
             onAddTask={() => setIsCreateTaskOpen(true)}
+            onSelectTask={setSelectedTaskId}
           />
 
           <ScrumCommentsSection
@@ -162,6 +165,17 @@ export const PbiDetailPage = () => {
           defaultPbiId={pbi.id}
         />
       )}
+
+      <SprintTaskQuickPreviewSheet
+        open={Boolean(selectedTaskId)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedTaskId(null);
+        }}
+        projectId={projectId}
+        taskId={selectedTaskId}
+        members={project?.members ?? []}
+        pbis={[pbi]}
+      />
     </div>
   );
 };

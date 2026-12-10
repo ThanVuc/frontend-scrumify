@@ -3,12 +3,11 @@ import type {
   createPbiSchema,
   pbiPrioritySchema,
   pbiStatusSchema,
-  pbiTypeSchema,
   updatePbiSchema,
 } from "../schema/pbi.schema";
 import type { CommentResponse } from "./comment.types";
+import type { TaskWorkType } from "./task.types";
 
-export type PbiType = z.infer<typeof pbiTypeSchema>;
 export type PbiStatus = z.infer<typeof pbiStatusSchema>;
 export type PbiPriority = z.infer<typeof pbiPrioritySchema>;
 export type CreatePbiRequest = z.infer<typeof createPbiSchema>;
@@ -23,8 +22,8 @@ export interface PaginationMeta {
 
 export interface BacklogQuery {
   status?: PbiStatus;
-  type?: PbiType;
   epicId?: string;
+  unassignedEpic?: boolean;
   search?: string;
   page?: number;
   size?: number;
@@ -56,7 +55,6 @@ export interface PbiResponse {
   sprint?: SprintSummary | null;
   title: string;
   description: string | null;
-  type: PbiType;
   status: PbiStatus | string;
   priority: PbiPriority | string;
   storyPoints: number | null;
@@ -78,6 +76,7 @@ export interface PbiTaskItem {
   code?: string;
   title: string;
   status: string;
+  workType?: TaskWorkType | string;
   isDebt?: boolean;
   priority?: string | number;
   assignee?: { id: string; name: string } | null;

@@ -1,7 +1,5 @@
 import { z } from "zod";
-import { PBI_PRIORITY, PBI_STATUS, PBI_TYPE } from "../constants/scrum.constants";
-
-export const pbiTypeSchema = z.enum(PBI_TYPE);
+import { PBI_PRIORITY, PBI_STATUS } from "../constants/scrum.constants";
 
 export const pbiStatusSchema = z.enum(PBI_STATUS);
 
@@ -14,7 +12,6 @@ export const createPbiSchema = z.object({
     .min(1, { error: "Title is required" })
     .max(256, { error: "Title must be at most 256 characters" }),
   description: z.string(),
-  type: pbiTypeSchema,
   priority: pbiPrioritySchema,
   storyPoints: z
     .number()
@@ -33,7 +30,6 @@ export const updatePbiSchema = z.object({
     .max(256, { error: "Title must be at most 256 characters" })
     .optional(),
   description: z.string().optional(),
-  type: pbiTypeSchema.optional(),
   priority: pbiPrioritySchema.optional(),
   storyPoints: z
     .number()

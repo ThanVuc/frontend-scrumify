@@ -7,7 +7,6 @@ import {
   PbiPriorityBadge,
   PbiStatusBadge,
   PbiStatusIcon,
-  PbiTypeBadge,
 } from "./PbiMetadataBadges";
 
 const formatShortDate = (value: string, locale: string): string => {
@@ -82,7 +81,6 @@ export const PbiListRow = ({
         <div className="flex shrink-0 flex-wrap items-center gap-2 sm:pl-3">
           <PbiStatusBadge status={pbi.status} />
           <PbiPriorityBadge priority={pbi.priority} />
-          <PbiTypeBadge type={pbi.type} />
           <span className="min-w-12 text-right font-mono text-xs text-muted-foreground">
             {formatShortDate(pbi.createdAt, locale)}
           </span>

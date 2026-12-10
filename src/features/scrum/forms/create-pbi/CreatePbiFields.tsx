@@ -16,8 +16,6 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
   PBI_PRIORITY_OPTIONS,
-  PBI_TYPE_OPTIONS,
-  PbiTypeIcon,
 } from "../../components/pbi/PbiMetadataBadges";
 import { useProjectEpics } from "../../hooks";
 import type { ProjectDetailResponse } from "../../types";
@@ -109,40 +107,6 @@ export const CreatePbiFields = ({ form, project }: CreatePbiFieldsProps) => {
           <CircleDashedIcon className="size-3.5 text-muted-foreground" />
           <span>{t("pbi.status.TODO")}</span>
         </span>
-
-        <form.Field
-          name="type"
-          children={(field) => (
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
-                  />
-                }
-              >
-                <PbiTypeIcon type={field.state.value} />
-                <span>{t(`pbi.type.${field.state.value}`)}</span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="w-40 rounded-xl border border-border bg-popover p-1 shadow-xl"
-              >
-                {PBI_TYPE_OPTIONS.map((option) => (
-                  <DropdownMenuItem
-                    key={option}
-                    onClick={() => field.handleChange(option)}
-                    className="gap-2 rounded-lg px-2.5 py-1.5 text-xs text-foreground-secondary focus:bg-white/[0.06] focus:text-foreground"
-                  >
-                    <PbiTypeIcon type={option} />
-                    <span>{t(`pbi.type.${option}`)}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-        />
 
         <form.Field
           name="priority"

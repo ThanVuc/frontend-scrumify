@@ -338,6 +338,7 @@
       "title": "Tiêu đề",
       "description": "Mô tả",
       "status": "Trạng thái",
+      "workType": "Loại công việc",
       "assignee": "Người thực hiện",
       "unassigned": "Chưa phân công",
       "estimate": "Ước tính",
@@ -351,10 +352,22 @@
       "selectDate": "Chọn ngày",
       "clearDate": "Xóa"
     },
+    "workType": {
+      "DEVELOPMENT": "Phát triển",
+      "BUG_FIX": "Sửa lỗi",
+      "TESTING": "Kiểm thử",
+      "DESIGN": "Thiết kế",
+      "RESEARCH": "Nghiên cứu",
+      "DOCUMENTATION": "Tài liệu",
+      "DEVOPS": "DevOps",
+      "OTHER": "Khác"
+    },
     "filters": {
       "all": "Tất cả",
       "debt": "Debt",
       "task": "Task",
+      "workType": "Loại công việc",
+      "allWorkTypes": "Tất cả loại công việc",
       "status": "Trạng thái",
       "allStatuses": "Tất cả trạng thái",
       "priority": "Độ ưu tiên",

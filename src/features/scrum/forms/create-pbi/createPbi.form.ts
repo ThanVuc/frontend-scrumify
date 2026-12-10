@@ -5,7 +5,6 @@ import { toast } from "@/components/ui/toast";
 import { useCreatePbi } from "../../hooks";
 import {
   PBI_PRIORITY,
-  PBI_TYPE,
   createPbiSchema,
   type CreatePbiRequest,
 } from "../../types";
@@ -25,16 +24,17 @@ export const useCreatePbiForm = ({
   const createPbiMutation = useCreatePbi(projectId);
   const [createMore, setCreateMore] = useState(false);
 
+  const defaultValues = {
+    title: "",
+    description: "",
+    priority: PBI_PRIORITY.MEDIUM,
+    storyPoints: null,
+    epicId: null,
+    sprintId: defaultSprintId ?? null,
+  } as CreatePbiRequest;
+
   const form = useForm({
-    defaultValues: {
-      title: "",
-      description: "",
-      type: PBI_TYPE.FEATURE,
-      priority: PBI_PRIORITY.MEDIUM,
-      storyPoints: null,
-      epicId: null,
-      sprintId: defaultSprintId ?? null,
-    } as CreatePbiRequest,
+    defaultValues,
 
     validators: {
       onSubmit: createPbiSchema,
@@ -51,7 +51,17 @@ export const useCreatePbiForm = ({
           }),
           type: "success",
         });
-        formApi.reset();
+        formApi.reset(
+          createMore
+            ? {
+                ...defaultValues,
+                priority: value.priority,
+                storyPoints: value.storyPoints,
+                epicId: value.epicId,
+                sprintId: value.sprintId,
+              }
+            : defaultValues,
+        );
         createPbiMutation.reset();
 
         if (!createMore) {

@@ -18,6 +18,7 @@ import { TaskListRow } from "../components/task/TaskListRow";
 import {
   PBI_PRIORITY_OPTIONS,
   TASK_STATUS_OPTIONS,
+  TASK_WORK_TYPE_OPTIONS,
 } from "../components/task/TaskMetadataBadges";
 import { useInfiniteProjectTasks, useProjectDetail } from "../hooks";
 import {
@@ -36,6 +37,7 @@ export const TaskListPage = () => {
   const { getParam, getEnumParam, setParams } = useUrlFilters();
 
   const kind = getEnumParam("kind", TASK_KIND_OPTIONS) ?? TASK_KIND_FILTER.ALL;
+  const workType = getEnumParam("workType", TASK_WORK_TYPE_OPTIONS);
   const status = getEnumParam("status", TASK_STATUS_OPTIONS);
   const priority = getEnumParam("priority", PBI_PRIORITY_OPTIONS);
   const debouncedSearch = getParam("search") ?? "";
@@ -59,6 +61,7 @@ export const TaskListPage = () => {
       : kind === TASK_KIND_FILTER.TASK
         ? { isDebt: false }
         : {}),
+    ...(workType ? { workType } : {}),
     ...(status ? { status } : {}),
     ...(priority ? { priority } : {}),
     ...(debouncedSearch.trim() ? { search: debouncedSearch.trim() } : {}),
@@ -66,6 +69,7 @@ export const TaskListPage = () => {
 
   const hasActiveFilters =
     kind !== TASK_KIND_FILTER.ALL ||
+    Boolean(workType) ||
     Boolean(status) ||
     Boolean(priority) ||
     Boolean(debouncedSearch.trim());
@@ -114,6 +118,7 @@ export const TaskListPage = () => {
     setSearchInput("");
     setParams({
       kind: undefined,
+      workType: undefined,
       status: undefined,
       priority: undefined,
       search: undefined,
@@ -153,6 +158,7 @@ export const TaskListPage = () => {
 
       <TaskFilterBar
         kind={kind}
+        workType={workType}
         status={status}
         priority={priority}
         search={searchInput}
@@ -161,6 +167,7 @@ export const TaskListPage = () => {
             kind: next === TASK_KIND_FILTER.ALL ? undefined : next,
           })
         }
+        onWorkTypeChange={(next) => setParams({ workType: next })}
         onStatusChange={(next) => setParams({ status: next })}
         onPriorityChange={(next) => setParams({ priority: next })}
         onSearchChange={handleSearchChange}
