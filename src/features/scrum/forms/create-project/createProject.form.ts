@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "@/components/ui/toast";
+import { useCreateMorePreference } from "@/shared/hooks/useCreateMorePreference";
 import { useCreateProject } from "../../hooks";
 import { createProjectSchema, type CreateProjectRequest } from "../../types";
 
@@ -40,7 +41,7 @@ export const useCreateProjectForm = ({
   const { t } = useTranslation();
   const createProjectMutation = useCreateProject();
   const [isPrefixEdited, setIsPrefixEdited] = useState(false);
-  const [createMore, setCreateMore] = useState(false);
+  const [createMore, setCreateMore] = useCreateMorePreference("project");
 
   const form = useForm({
     defaultValues: {

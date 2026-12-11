@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "@/components/ui/toast";
+import { useCreateMorePreference } from "@/shared/hooks/useCreateMorePreference";
 import { getDefaultSprintDates } from "../../components/sprint/SprintMetadata";
 import { useCreateSprint } from "../../hooks";
 import { createSprintSchema, type CreateSprintRequest } from "../../types";
@@ -17,17 +18,19 @@ export const useCreateSprintForm = ({
 }: UseCreateSprintFormOptions) => {
   const { t } = useTranslation();
   const createSprintMutation = useCreateSprint(projectId);
-  const [createMore, setCreateMore] = useState(false);
-
-  const defaultDates = getDefaultSprintDates(2);
-
-  const form = useForm({
-    defaultValues: {
+  const [createMore, setCreateMore] = useCreateMorePreference("sprint");
+  const [defaultValues, setDefaultValues] = useState<CreateSprintRequest>(() => {
+    const defaultDates = getDefaultSprintDates(2);
+    return {
       name: "",
       goal: "",
       startDate: defaultDates.startDate,
       endDate: defaultDates.endDate,
-    } as CreateSprintRequest,
+    };
+  });
+
+  const form = useForm({
+    defaultValues,
 
     validators: {
       onSubmit: createSprintSchema,
@@ -43,21 +46,26 @@ export const useCreateSprintForm = ({
           }),
           type: "success",
         });
-        formApi.reset(
-          createMore
-            ? {
-                name: "",
-                goal: "",
-                startDate: value.startDate,
-                endDate: value.endDate,
-              }
-            : {
+
+        const nextValues: CreateSprintRequest = createMore
+          ? {
+              name: "",
+              goal: "",
+              startDate: value.startDate,
+              endDate: value.endDate,
+            }
+          : (() => {
+              const defaultDates = getDefaultSprintDates(2);
+              return {
                 name: "",
                 goal: "",
                 startDate: defaultDates.startDate,
                 endDate: defaultDates.endDate,
-              },
-        );
+              };
+            })();
+
+        setDefaultValues(nextValues);
+        formApi.reset(nextValues);
         createSprintMutation.reset();
 
         if (!createMore) {

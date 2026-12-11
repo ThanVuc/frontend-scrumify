@@ -485,6 +485,8 @@
     },
     "actions": {
       "updateSprint": "Cập nhật sprint",
+      "planSprint": "Lập kế hoạch",
+      "planAndActivateSprint": "Lập kế hoạch & kích hoạt",
       "startSprint": "Bắt đầu sprint",
       "completeSprint": "Hoàn thành sprint",
       "viewSummary": "Xem tổng kết",
@@ -520,6 +522,16 @@
       "successDescription": "Đã cập nhật sprint \"{{name}}\".",
       "errorTitle": "Cập nhật sprint thất bại",
       "datesLockedHint": "Ngày bắt đầu và kết thúc chỉ có thể thay đổi khi sprint đang ở trạng thái kế hoạch."
+    },
+    "plan": {
+      "headerTitle": "Lập kế hoạch sprint",
+      "headerTitleWithActivate": "Lập kế hoạch & kích hoạt sprint",
+      "tabDetails": "Thông tin sprint",
+      "tabPbis": "Thêm PBI vào sprint",
+      "saveChanges": "Lưu thay đổi",
+      "saveAndActivate": "Lưu & kích hoạt",
+      "addAndActivate": "Thêm ({{count}}) & kích hoạt",
+      "activateSprint": "Kích hoạt sprint"
     },
     "addPbis": {
       "headerTitle": "Thêm PBI vào sprint",
@@ -572,6 +584,28 @@
         }
       },
       "openFullTask": "Mở trang chi tiết task",
+      "openFullPbi": "Mở trang chi tiết PBI",
+      "boardModeLabel": "Chế độ hiển thị bảng",
+      "modeTasks": "Tasks",
+      "modePbis": "PBIs",
+      "pbiEmptyByStatus": {
+        "TODO": {
+          "title": "Không có PBI cần làm",
+          "description": "Các PBI chờ bắt đầu sẽ hiển thị tại đây"
+        },
+        "INPROGRESS": {
+          "title": "Không có PBI đang làm",
+          "description": "Các PBI đang thực hiện sẽ hiển thị tại đây"
+        },
+        "INREVIEW": {
+          "title": "Không có PBI chờ duyệt",
+          "description": "Các PBI sẵn sàng duyệt sẽ hiển thị tại đây"
+        },
+        "DONE": {
+          "title": "Không có PBI hoàn thành",
+          "description": "Các PBI đã hoàn thành trong sprint sẽ hiển thị tại đây"
+        }
+      },
       "hierarchy": "Phân cấp",
       "collapseHeader": "Thu gọn tiêu đề sprint",
       "expandHeader": "Mở rộng tiêu đề sprint"

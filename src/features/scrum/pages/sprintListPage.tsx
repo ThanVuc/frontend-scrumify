@@ -12,6 +12,7 @@ import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
 import { CreateSprintDialog } from "../components/sprint/CreateSprintDialog";
+import { PlanSprintDialog } from "../components/sprint/PlanSprintDialog";
 import { SprintListRow } from "../components/sprint/SprintListRow";
 import {
   getSprintDaysLeft,
@@ -51,6 +52,9 @@ export const SprintListPage = () => {
   const [searchInput, setSearchInput] = useState(debouncedSearch);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingSprint, setEditingSprint] = useState<SprintResponse | null>(
+    null,
+  );
+  const [planningSprint, setPlanningSprint] = useState<SprintResponse | null>(
     null,
   );
   const debounceRef = useRef<number | null>(null);
@@ -127,7 +131,7 @@ export const SprintListPage = () => {
   const handleStatusAction = async (
     sprint: SprintResponse,
     action: (typeof SPRINT_STATUS_ACTION)[keyof typeof SPRINT_STATUS_ACTION],
-  ) => {
+  ): Promise<boolean> => {
     try {
       await updateStatusMutation.mutateAsync({
         sprintId: sprint.id,
@@ -146,6 +150,7 @@ export const SprintListPage = () => {
               }),
         type: "success",
       });
+      return true;
     } catch (err) {
       const description =
         err instanceof ApiError && err.message
@@ -156,6 +161,7 @@ export const SprintListPage = () => {
         description,
         type: "error",
       });
+      return false;
     }
   };
 
@@ -327,11 +333,12 @@ export const SprintListPage = () => {
                   hasActiveSprint={hasActiveSprint}
                   isStatusUpdating={updateStatusMutation.isPending}
                   onEdit={setEditingSprint}
+                  onPlan={setPlanningSprint}
                   onStart={(item) =>
-                    handleStatusAction(item, SPRINT_STATUS_ACTION.START)
+                    void handleStatusAction(item, SPRINT_STATUS_ACTION.START)
                   }
                   onComplete={(item) =>
-                    handleStatusAction(item, SPRINT_STATUS_ACTION.COMPLETE)
+                    void handleStatusAction(item, SPRINT_STATUS_ACTION.COMPLETE)
                   }
                 />
               ))}
@@ -355,6 +362,20 @@ export const SprintListPage = () => {
             projectId={project.id}
             projectName={project.name}
             sprint={editingSprint}
+          />
+          <PlanSprintDialog
+            open={Boolean(planningSprint)}
+            onOpenChange={(open) => {
+              if (!open) setPlanningSprint(null);
+            }}
+            projectId={project.id}
+            projectName={project.name}
+            sprint={planningSprint}
+            hasActiveSprint={hasActiveSprint}
+            isStartingSprint={updateStatusMutation.isPending}
+            onStartSprint={(item) =>
+              handleStatusAction(item, SPRINT_STATUS_ACTION.START)
+            }
           />
         </>
       )}

@@ -5,6 +5,7 @@ import {
   CheckCircle2Icon,
   CheckIcon,
   Loader2Icon,
+  PlayIcon,
   SearchIcon,
 } from "lucide-react";
 import { EmptySearchState } from "@/components/common";
@@ -14,9 +15,17 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { ApiError } from "@/shared/types/error";
-import { useAddPbisToSprint, useProjectPbis } from "../../hooks";
+import {
+  useAddPbisToSprint,
+  useProjectPbis,
+  useProjectSprints,
+} from "../../hooks";
+import { SPRINT_STATUS } from "../../types";
 import { ScrumModalHeader } from "../ScrumModalHeader";
-import { formatSprintDateRange } from "./SprintMetadata";
+import {
+  formatSprintDateRange,
+  normalizeSprintStatus,
+} from "./SprintMetadata";
 
 type AddPbisToSprintDialogProps = {
   open: boolean;
@@ -34,15 +43,25 @@ type AddPbisToSprintBodyProps = {
   sprintName: string;
   startDate?: string | null;
   endDate?: string | null;
+  hideHeader?: boolean;
+  keepOpenOnSuccess?: boolean;
+  canStartSprint?: boolean;
+  isStartingSprint?: boolean;
+  onStartSprint?: () => Promise<boolean>;
   onClose: () => void;
 };
 
-const AddPbisToSprintBody = ({
+export const AddPbisToSprintBody = ({
   projectId,
   sprintId,
   sprintName,
   startDate,
   endDate,
+  hideHeader = false,
+  keepOpenOnSuccess = false,
+  canStartSprint = false,
+  isStartingSprint = false,
+  onStartSprint,
   onClose,
 }: AddPbisToSprintBodyProps) => {
   const { t, i18n } = useTranslation();
@@ -50,12 +69,31 @@ const AddPbisToSprintBody = ({
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const { data: backlog, isLoading } = useProjectPbis(projectId);
+  const { data: backlog, isLoading: isBacklogLoading } =
+    useProjectPbis(projectId);
+  const { data: sprintsData, isLoading: isSprintsLoading } =
+    useProjectSprints(projectId);
   const addPbisMutation = useAddPbisToSprint(projectId);
+  const isLoading = isBacklogLoading || isSprintsLoading;
 
-  const availablePbis = (backlog?.pbis ?? []).filter(
-    (pbi) => (pbi.sprint?.id ?? pbi.sprintId) !== sprintId,
+  const excludedSprintIds = new Set(
+    (sprintsData?.items ?? [])
+      .filter((sprint) => {
+        const status = normalizeSprintStatus(sprint.status);
+        return (
+          status === SPRINT_STATUS.ACTIVE ||
+          status === SPRINT_STATUS.COMPLETED
+        );
+      })
+      .map((sprint) => sprint.id),
   );
+
+  const availablePbis = (backlog?.pbis ?? []).filter((pbi) => {
+    const pbiSprintId = pbi.sprint?.id ?? pbi.sprintId;
+    if (!pbiSprintId) return true;
+    if (pbiSprintId === sprintId) return false;
+    return !excludedSprintIds.has(pbiSprintId);
+  });
 
   const normalizedSearch = search.trim().toLowerCase();
   const filteredPbis = availablePbis.filter((pbi) => {
@@ -98,8 +136,16 @@ const AddPbisToSprintBody = ({
     }
   };
 
-  const handleSubmit = async () => {
-    if (selectedIds.length === 0) return;
+  const handleSubmit = async (activateAfterAdd = false) => {
+    if (selectedIds.length === 0) {
+      if (activateAfterAdd && onStartSprint) {
+        const started = await onStartSprint();
+        if (started) {
+          onClose();
+        }
+      }
+      return;
+    }
 
     try {
       await addPbisMutation.mutateAsync({
@@ -114,7 +160,17 @@ const AddPbisToSprintBody = ({
         }),
         type: "success",
       });
-      onClose();
+      setSelectedIds([]);
+      if (activateAfterAdd && onStartSprint) {
+        const started = await onStartSprint();
+        if (started) {
+          onClose();
+        }
+        return;
+      }
+      if (!keepOpenOnSuccess) {
+        onClose();
+      }
     } catch (err) {
       const description =
         err instanceof ApiError && err.message
@@ -129,18 +185,21 @@ const AddPbisToSprintBody = ({
   };
 
   const dateRange = formatSprintDateRange(startDate, endDate, locale);
+  const isBusy = addPbisMutation.isPending || isStartingSprint;
 
   return (
     <div>
-      <ScrumModalHeader
-        icon={<CalendarIcon className="size-3.5 text-info" />}
-        badge={
-          <span className="font-mono text-xs font-medium text-foreground">
-            {sprintName}
-          </span>
-        }
-        title={t("sprint.addPbis.headerTitle")}
-      />
+      {!hideHeader && (
+        <ScrumModalHeader
+          icon={<CalendarIcon className="size-3.5 text-info" />}
+          badge={
+            <span className="font-mono text-xs font-medium text-foreground">
+              {sprintName}
+            </span>
+          }
+          title={t("sprint.addPbis.headerTitle")}
+        />
+      )}
 
       <div className="space-y-4 px-6 py-4">
         <p className="text-xs text-muted-foreground">
@@ -165,7 +224,7 @@ const AddPbisToSprintBody = ({
         </div>
 
         <div className="overflow-hidden rounded-xl border border-border bg-surface">
-          <div className="grid grid-cols-[24px_84px_1fr_56px] items-center gap-3 border-b border-border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="grid grid-cols-[24px_84px_1fr_68px] items-center gap-3 border-b border-border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             <button
               type="button"
               onClick={toggleSelectAllVisible}
@@ -181,7 +240,7 @@ const AddPbisToSprintBody = ({
             </button>
             <span>{t("epic.addPbis.colKey")}</span>
             <span>{t("epic.addPbis.colSummary")}</span>
-            <span className="text-right">{t("epic.addPbis.colPoints")}</span>
+            <span className="text-center">{t("epic.addPbis.colPoints")}</span>
           </div>
 
           <div className="max-h-60 divide-y divide-border overflow-y-auto">
@@ -223,7 +282,7 @@ const AddPbisToSprintBody = ({
                     type="button"
                     onClick={() => toggleSelect(pbi.id)}
                     className={cn(
-                      "grid w-full grid-cols-[24px_84px_1fr_56px] items-center gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-surface-elevated",
+                      "grid w-full grid-cols-[24px_84px_1fr_68px] items-center gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-surface-elevated",
                       isSelected && "bg-accent/10",
                     )}
                   >
@@ -243,7 +302,7 @@ const AddPbisToSprintBody = ({
                     <span className="truncate font-medium text-foreground">
                       {pbi.title}
                     </span>
-                    <span className="text-right font-mono text-muted-foreground">
+                    <span className="text-center font-mono text-muted-foreground">
                       {pbi.storyPoints ?? "—"}
                     </span>
                   </button>
@@ -278,6 +337,7 @@ const AddPbisToSprintBody = ({
         <Button
           type="button"
           variant="ghost"
+          disabled={isBusy}
           onClick={onClose}
           className="text-xs text-muted-foreground hover:text-foreground"
         >
@@ -285,9 +345,14 @@ const AddPbisToSprintBody = ({
         </Button>
         <Button
           type="button"
-          disabled={selectedIds.length === 0 || addPbisMutation.isPending}
-          onClick={handleSubmit}
-          className="inline-flex h-auto items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
+          variant={canStartSprint ? "outline" : "default"}
+          disabled={selectedIds.length === 0 || isBusy}
+          onClick={() => void handleSubmit(false)}
+          className={
+            canStartSprint
+              ? "inline-flex h-auto items-center gap-1.5 rounded-lg border-border bg-white/[0.04] px-3.5 py-2 text-[13px] font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground disabled:opacity-40"
+              : "inline-flex h-auto items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
+          }
         >
           {addPbisMutation.isPending && (
             <Loader2Icon className="size-3.5 animate-spin" />
@@ -296,6 +361,27 @@ const AddPbisToSprintBody = ({
             {t("sprint.addPbis.submit", { count: selectedIds.length })}
           </span>
         </Button>
+        {canStartSprint && (
+          <Button
+            type="button"
+            disabled={isBusy}
+            onClick={() => void handleSubmit(true)}
+            className="inline-flex h-auto items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-[13px] font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover disabled:opacity-40"
+          >
+            {isBusy ? (
+              <Loader2Icon className="size-3.5 animate-spin" />
+            ) : (
+              <PlayIcon className="size-3.5" />
+            )}
+            <span>
+              {selectedIds.length > 0
+                ? t("sprint.plan.addAndActivate", {
+                    count: selectedIds.length,
+                  })
+                : t("sprint.plan.activateSprint")}
+            </span>
+          </Button>
+        )}
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "@/components/ui/toast";
@@ -14,18 +15,21 @@ import {
 type UseUpdateSprintFormOptions = {
   projectId: string;
   sprint: SprintResponse;
+  onStartSprint?: () => Promise<boolean>;
   onClose: () => void;
 };
 
 export const useUpdateSprintForm = ({
   projectId,
   sprint,
+  onStartSprint,
   onClose,
 }: UseUpdateSprintFormOptions) => {
   const { t } = useTranslation();
   const updateSprintMutation = useUpdateSprint(projectId);
   const isPlanned =
     normalizeSprintStatus(sprint.status) === SPRINT_STATUS.PLANNED;
+  const shouldStartAfterSaveRef = useRef(false);
 
   const form = useForm({
     defaultValues: {
@@ -40,6 +44,9 @@ export const useUpdateSprintForm = ({
     },
 
     onSubmit: async ({ value }) => {
+      const startAfterSave = shouldStartAfterSaveRef.current;
+      shouldStartAfterSaveRef.current = false;
+
       const payload: UpdateSprintRequest = {
         name: value.name.trim(),
         goal: value.goal.trim() || null,
@@ -63,6 +70,13 @@ export const useUpdateSprintForm = ({
           }),
           type: "success",
         });
+        if (startAfterSave && onStartSprint) {
+          const started = await onStartSprint();
+          if (started) {
+            onClose();
+          }
+          return;
+        }
         onClose();
       } catch {
         // Error state is handled via updateSprintMutation.error
@@ -70,10 +84,16 @@ export const useUpdateSprintForm = ({
     },
   });
 
+  const handleSaveAndStart = () => {
+    shouldStartAfterSaveRef.current = true;
+    void form.handleSubmit();
+  };
+
   return {
     form,
     updateSprintMutation,
     isPlanned,
+    handleSaveAndStart,
   };
 };
 

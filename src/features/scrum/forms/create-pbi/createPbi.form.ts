@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "@/components/ui/toast";
+import { useCreateMorePreference } from "@/shared/hooks/useCreateMorePreference";
 import { useCreatePbi } from "../../hooks";
 import {
   PBI_PRIORITY,
@@ -22,16 +23,15 @@ export const useCreatePbiForm = ({
 }: UseCreatePbiFormOptions) => {
   const { t } = useTranslation();
   const createPbiMutation = useCreatePbi(projectId);
-  const [createMore, setCreateMore] = useState(false);
-
-  const defaultValues = {
+  const [createMore, setCreateMore] = useCreateMorePreference("pbi");
+  const [defaultValues, setDefaultValues] = useState<CreatePbiRequest>(() => ({
     title: "",
     description: "",
     priority: PBI_PRIORITY.MEDIUM,
     storyPoints: null,
     epicId: null,
     sprintId: defaultSprintId ?? null,
-  } as CreatePbiRequest;
+  }));
 
   const form = useForm({
     defaultValues,
@@ -51,17 +51,27 @@ export const useCreatePbiForm = ({
           }),
           type: "success",
         });
-        formApi.reset(
-          createMore
-            ? {
-                ...defaultValues,
-                priority: value.priority,
-                storyPoints: value.storyPoints,
-                epicId: value.epicId,
-                sprintId: value.sprintId,
-              }
-            : defaultValues,
-        );
+
+        const nextValues: CreatePbiRequest = createMore
+          ? {
+              title: "",
+              description: "",
+              priority: value.priority,
+              storyPoints: value.storyPoints,
+              epicId: value.epicId,
+              sprintId: value.sprintId,
+            }
+          : {
+              title: "",
+              description: "",
+              priority: PBI_PRIORITY.MEDIUM,
+              storyPoints: null,
+              epicId: null,
+              sprintId: defaultSprintId ?? null,
+            };
+
+        setDefaultValues(nextValues);
+        formApi.reset(nextValues);
         createPbiMutation.reset();
 
         if (!createMore) {

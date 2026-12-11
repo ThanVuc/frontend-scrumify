@@ -47,6 +47,11 @@ import {
   SprintKanbanBoard,
   type MoveSprintTaskPayload,
 } from "../components/sprint/board/SprintKanbanBoard";
+import {
+  SprintPbiKanbanBoard,
+  type MoveSprintPbiPayload,
+} from "../components/sprint/board/SprintPbiKanbanBoard";
+import { SprintPbiQuickPreviewSheet } from "../components/sprint/board/SprintPbiQuickPreviewSheet";
 import { SprintTaskQuickPreviewSheet } from "../components/sprint/board/SprintTaskQuickPreviewSheet";
 import { CreateTaskDialog } from "../components/task/CreateTaskDialog";
 import {
@@ -55,9 +60,15 @@ import {
   useProjectPbis,
   useProjectSprints,
   useProjectTasks,
+  useUpdatePbi,
   useUpdateTask,
 } from "../hooks";
-import { SPRINT_STATUS, type PbiResponse, type TaskResponse } from "../types";
+import {
+  SPRINT_STATUS,
+  TASK_STATUS,
+  type PbiResponse,
+  type TaskResponse,
+} from "../types";
 
 const getSuggestedSprintPbiId = (
   sprintPbis: PbiResponse[],
@@ -107,6 +118,7 @@ export const ActiveSprintPage = () => {
 
   const { getParam, setParams } = useUrlFilters();
 
+  const boardMode = getParam("mode") === "pbis" ? "pbis" : "tasks";
   const rawAssigneeParam = getParam("assignee");
   const assigneeId =
     rawAssigneeParam === undefined
@@ -117,6 +129,10 @@ export const ActiveSprintPage = () => {
   const pbiId = getParam("pbiId");
   const epicId = getParam("epicId");
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const [selectedPbiId, setSelectedPbiId] = useState<string | null>(null);
+  const [createTaskDefaultPbiId, setCreateTaskDefaultPbiId] = useState<
+    string | undefined
+  >(undefined);
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
   const [isCreatePbiOpen, setIsCreatePbiOpen] = useState(false);
   const [isCreateEpicOpen, setIsCreateEpicOpen] = useState(false);
@@ -126,7 +142,13 @@ export const ActiveSprintPage = () => {
   const { data: project, isLoading: isProjectLoading } = useProjectDetail(id);
   const { data: sprintsData, isLoading: isSprintsLoading } =
     useProjectSprints(id);
-  const { data: backlog } = useProjectPbis(id);
+  const {
+    data: backlog,
+    isLoading: isBacklogLoading,
+    isError: isBacklogError,
+    error: backlogError,
+    refetch: refetchBacklog,
+  } = useProjectPbis(id);
   const { data: epicsData } = useProjectEpics(id);
 
   const activeSprint =
@@ -143,6 +165,7 @@ export const ActiveSprintPage = () => {
     activeSprint?.endDate ?? project?.activeSprint?.end ?? null;
 
   const updateTaskMutation = useUpdateTask(id);
+  const updatePbiMutation = useUpdatePbi(id);
 
   const {
     data: tasksData,
@@ -152,8 +175,8 @@ export const ActiveSprintPage = () => {
     refetch,
   } = useProjectTasks(id, {
     sprintId: activeSprintId,
-    assigneeId,
-    pbiId,
+    assigneeId: boardMode === "tasks" ? assigneeId : undefined,
+    pbiId: boardMode === "tasks" ? pbiId : undefined,
     sort: "position",
   });
 
@@ -180,6 +203,25 @@ export const ActiveSprintPage = () => {
     }
   };
 
+  const handleMovePbi = async ({ pbiId: movedPbiId, status }: MoveSprintPbiPayload) => {
+    try {
+      await updatePbiMutation.mutateAsync({
+        pbiId: movedPbiId,
+        data: { status, moveToTop: true },
+      });
+    } catch (err) {
+      const description =
+        err instanceof ApiError && err.message
+          ? err.message
+          : t("pbi.detail.updateError");
+      toast.add({
+        title: t("pbi.detail.updateErrorTitle"),
+        description,
+        type: "error",
+      });
+    }
+  };
+
   const pbis = backlog?.pbis ?? [];
   const epics = epicsData?.items ?? [];
   const members = project?.members ?? [];
@@ -200,10 +242,24 @@ export const ActiveSprintPage = () => {
     (pbi) => (pbi.sprint?.id ?? pbi.sprintId) === activeSprintId,
   );
   const pbiFilterOptions = sprintPbis;
+  const filteredSprintPbis = epicId
+    ? sprintPbis.filter(
+        (pbi) => (pbi.epic?.id ?? pbi.epicId) === epicId,
+      )
+    : sprintPbis;
 
   const allSprintTasks = (tasksData?.items ?? []).filter(
     (task) => !activeSprintId || task.sprint?.id === activeSprintId,
   );
+  const taskStatsByPbiId = new Map<string, { total: number; done: number }>();
+  for (const task of allSprintTasks) {
+    const existing = taskStatsByPbiId.get(task.pbi.id) ?? { total: 0, done: 0 };
+    existing.total += 1;
+    if (task.status === TASK_STATUS.DONE) {
+      existing.done += 1;
+    }
+    taskStatsByPbiId.set(task.pbi.id, existing);
+  }
   const suggestedPbiId = getSuggestedSprintPbiId(
     sprintPbis,
     allSprintTasks,
@@ -218,7 +274,10 @@ export const ActiveSprintPage = () => {
   const selectedAssignee = members.find((m) => m.userId === assigneeId);
   const selectedPbi = pbiFilterOptions.find((item) => item.id === pbiId);
   const selectedEpic = epics.find((item) => item.id === epicId);
-  const hasFilters = Boolean(assigneeId || pbiId || epicId);
+  const hasFilters =
+    boardMode === "tasks"
+      ? Boolean(assigneeId || pbiId || epicId)
+      : Boolean(epicId);
 
   const dateRange = formatSprintDateRange(
     activeStartDate,
@@ -227,10 +286,11 @@ export const ActiveSprintPage = () => {
   );
   const dayProgress = getSprintDayProgress(activeStartDate, activeEndDate);
 
+  const activeError = boardMode === "pbis" ? backlogError : error;
   const errorCode =
-    error instanceof ApiError
-      ? error.code
-      : error instanceof TypeError
+    activeError instanceof ApiError
+      ? activeError.code
+      : activeError instanceof TypeError
         ? CLIENT_ERROR_CODE.NETWORK_ERROR
         : CLIENT_ERROR_CODE.UNKNOWN_ERROR;
 
@@ -412,7 +472,62 @@ export const ActiveSprintPage = () => {
       )}
 
       <div className="flex flex-wrap items-center gap-2">
-        <DropdownMenu>
+        <div
+          role="group"
+          aria-label={t("sprint.board.boardModeLabel")}
+          className="inline-flex h-7 items-center rounded-md border border-border bg-surface p-0.5"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              if (boardMode !== "tasks") {
+                setSelectedPbiId(null);
+                setParams({ mode: "tasks" });
+              }
+            }}
+            className={cn(
+              "inline-flex h-full items-center gap-1.5 rounded-[5px] px-2 text-xs font-medium transition-colors",
+              boardMode === "tasks"
+                ? "bg-surface-elevated text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <CheckSquareIcon
+              className={cn(
+                "size-3.5 shrink-0",
+                boardMode === "tasks" ? "text-info" : "text-muted-foreground",
+              )}
+            />
+            <span>{t("sprint.board.modeTasks")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (boardMode !== "pbis") {
+                setSelectedTaskId(null);
+                setParams({ mode: "pbis" });
+              }
+            }}
+            className={cn(
+              "inline-flex h-full items-center gap-1.5 rounded-[5px] px-2 text-xs font-medium transition-colors",
+              boardMode === "pbis"
+                ? "bg-surface-elevated text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <ListChecksIcon
+              className={cn(
+                "size-3.5 shrink-0",
+                boardMode === "pbis" ? "text-info" : "text-muted-foreground",
+              )}
+            />
+            <span>{t("sprint.board.modePbis")}</span>
+          </button>
+        </div>
+
+        {boardMode === "tasks" && (
+          <>
+            <DropdownMenu>
           <DropdownMenuTrigger
             render={
               <button
@@ -528,6 +643,8 @@ export const ActiveSprintPage = () => {
             )}
           </DropdownMenuContent>
         </DropdownMenu>
+          </>
+        )}
 
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -582,11 +699,17 @@ export const ActiveSprintPage = () => {
             variant="ghost"
             size="xs"
             onClick={() => {
-              setParams({
-                assignee: "all",
-                pbiId: undefined,
-                epicId: undefined,
-              });
+              setParams(
+                boardMode === "tasks"
+                  ? {
+                      assignee: "all",
+                      pbiId: undefined,
+                      epicId: undefined,
+                    }
+                  : {
+                      epicId: undefined,
+                    },
+              );
             }}
             className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
           >
@@ -617,7 +740,7 @@ export const ActiveSprintPage = () => {
         )}
       </div>
 
-      {isTasksLoading && (
+      {(boardMode === "tasks" ? isTasksLoading : isBacklogLoading) && (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2, 3].map((index) => (
             <Skeleton key={index} className="h-72 rounded-xl bg-surface-elevated/60" />
@@ -625,7 +748,7 @@ export const ActiveSprintPage = () => {
         </div>
       )}
 
-      {isError && (
+      {boardMode === "tasks" && !isTasksLoading && isError && (
         <ApiErrorState
           title={t("task.list.loadErrorTitle")}
           errorCode={errorCode}
@@ -633,7 +756,15 @@ export const ActiveSprintPage = () => {
         />
       )}
 
-      {!isTasksLoading && !isError && (
+      {boardMode === "pbis" && !isBacklogLoading && isBacklogError && (
+        <ApiErrorState
+          title={t("pbi.list.loadErrorTitle")}
+          errorCode={errorCode}
+          onRetry={() => refetchBacklog()}
+        />
+      )}
+
+      {boardMode === "tasks" && !isTasksLoading && !isError && (
         <SprintKanbanBoard
           projectId={projectId}
           tasks={filteredTasks}
@@ -641,6 +772,17 @@ export const ActiveSprintPage = () => {
           selectedTaskId={selectedTaskId}
           onSelectTask={setSelectedTaskId}
           onMoveTask={handleMoveTask}
+        />
+      )}
+
+      {boardMode === "pbis" && !isBacklogLoading && !isBacklogError && (
+        <SprintPbiKanbanBoard
+          projectId={projectId}
+          pbis={filteredSprintPbis}
+          taskStatsByPbiId={taskStatsByPbiId}
+          selectedPbiId={selectedPbiId}
+          onSelectPbi={setSelectedPbiId}
+          onMovePbi={handleMovePbi}
         />
       )}
 
@@ -655,13 +797,36 @@ export const ActiveSprintPage = () => {
         pbis={pbis}
       />
 
+      <SprintPbiQuickPreviewSheet
+        open={Boolean(selectedPbiId)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedPbiId(null);
+        }}
+        projectId={projectId}
+        pbiId={selectedPbiId}
+        epics={epics}
+        onAddTask={(targetPbiId) => {
+          setCreateTaskDefaultPbiId(targetPbiId);
+          setIsCreateTaskOpen(true);
+        }}
+        onSelectTask={(taskId) => {
+          setSelectedPbiId(null);
+          setSelectedTaskId(taskId);
+        }}
+      />
+
       {project && (
         <>
           <CreateTaskDialog
             open={isCreateTaskOpen}
-            onOpenChange={setIsCreateTaskOpen}
+            onOpenChange={(open) => {
+              setIsCreateTaskOpen(open);
+              if (!open) {
+                setCreateTaskDefaultPbiId(undefined);
+              }
+            }}
             project={project}
-            defaultPbiId={suggestedPbiId}
+            defaultPbiId={createTaskDefaultPbiId ?? suggestedPbiId}
             sprintId={activeSprintId}
             onAddPbisToSprint={() => setIsAddPbisOpen(true)}
           />

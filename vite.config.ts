@@ -19,7 +19,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://scrumify-sandbox:5000",
+        target: "http://localhost:3000",
         changeOrigin: true,
       },
     },

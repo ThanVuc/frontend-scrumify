@@ -485,6 +485,8 @@
     },
     "actions": {
       "updateSprint": "Update sprint",
+      "planSprint": "Plan sprint",
+      "planAndActivateSprint": "Plan & activate",
       "startSprint": "Start sprint",
       "completeSprint": "Complete sprint",
       "viewSummary": "View summary",
@@ -520,6 +522,16 @@
       "successDescription": "Updated sprint \"{{name}}\".",
       "errorTitle": "Failed to update sprint",
       "datesLockedHint": "Start and end dates can only be changed while a sprint is planned."
+    },
+    "plan": {
+      "headerTitle": "Plan sprint",
+      "headerTitleWithActivate": "Plan & activate sprint",
+      "tabDetails": "Sprint Details",
+      "tabPbis": "Add PBIs",
+      "saveChanges": "Save changes",
+      "saveAndActivate": "Save & activate",
+      "addAndActivate": "Add ({{count}}) & activate",
+      "activateSprint": "Activate sprint"
     },
     "addPbis": {
       "headerTitle": "Add PBIs to sprint",
@@ -572,6 +584,28 @@
         }
       },
       "openFullTask": "Open full task page",
+      "openFullPbi": "Open full PBI page",
+      "boardModeLabel": "Board view mode",
+      "modeTasks": "Tasks",
+      "modePbis": "PBIs",
+      "pbiEmptyByStatus": {
+        "TODO": {
+          "title": "No PBIs to do",
+          "description": "PBIs waiting to be started will appear here"
+        },
+        "INPROGRESS": {
+          "title": "No PBIs in progress",
+          "description": "PBIs actively being worked on will appear here"
+        },
+        "INREVIEW": {
+          "title": "No PBIs to review",
+          "description": "PBIs ready for review will appear here"
+        },
+        "DONE": {
+          "title": "No completed PBIs",
+          "description": "Finished PBIs in this sprint will appear here"
+        }
+      },
       "hierarchy": "Hierarchy",
       "collapseHeader": "Collapse sprint header",
       "expandHeader": "Expand sprint header"

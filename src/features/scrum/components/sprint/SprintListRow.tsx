@@ -3,10 +3,12 @@ import {
   BarChart3Icon,
   CalendarIcon,
   CheckCircle2Icon,
+  ClipboardListIcon,
   GaugeIcon,
   LayersIcon,
   PencilIcon,
   PlayIcon,
+  RocketIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -24,6 +26,7 @@ type SprintListRowProps = {
   hasActiveSprint: boolean;
   isStatusUpdating: boolean;
   onEdit: (sprint: SprintResponse) => void;
+  onPlan: (sprint: SprintResponse) => void;
   onStart: (sprint: SprintResponse) => void;
   onComplete: (sprint: SprintResponse) => void;
 };
@@ -34,6 +37,7 @@ export const SprintListRow = ({
   hasActiveSprint,
   isStatusUpdating,
   onEdit,
+  onPlan,
   onStart,
   onComplete,
 }: SprintListRowProps) => {
@@ -180,11 +184,24 @@ export const SprintListRow = ({
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => onEdit(sprint)}
-                className="h-auto gap-1.5 rounded-lg border-border bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
+                onClick={() => onPlan(sprint)}
+                className={cn(
+                  "h-auto gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium",
+                  !hasActiveSprint
+                    ? "border-accent/40 bg-accent/15 text-foreground hover:border-accent/60 hover:bg-accent/25"
+                    : "border-border bg-white/[0.04] text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground",
+                )}
               >
-                <PencilIcon className="size-3.5" />
-                <span>{t("sprint.actions.updateSprint")}</span>
+                {!hasActiveSprint ? (
+                  <RocketIcon className="size-3.5 text-info" />
+                ) : (
+                  <ClipboardListIcon className="size-3.5" />
+                )}
+                <span>
+                  {!hasActiveSprint
+                    ? t("sprint.actions.planAndActivateSprint")
+                    : t("sprint.actions.planSprint")}
+                </span>
               </Button>
               <Button
                 type="button"

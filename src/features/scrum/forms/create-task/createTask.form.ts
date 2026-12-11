@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "@/components/ui/toast";
+import { useCreateMorePreference } from "@/shared/hooks/useCreateMorePreference";
 import { useCreateTask } from "../../hooks";
 import {
   PBI_PRIORITY,
@@ -23,9 +24,8 @@ export const useCreateTaskForm = ({
 }: UseCreateTaskFormOptions) => {
   const { t } = useTranslation();
   const createTaskMutation = useCreateTask(projectId);
-  const [createMore, setCreateMore] = useState(false);
-
-  const defaultValues = {
+  const [createMore, setCreateMore] = useCreateMorePreference("task");
+  const [defaultValues, setDefaultValues] = useState<CreateTaskRequest>(() => ({
     title: "",
     description: "",
     pbiId: defaultPbiId ?? "",
@@ -36,7 +36,7 @@ export const useCreateTaskForm = ({
     estimatedTimeHour: null,
     startDate: null,
     dueDate: null,
-  } as CreateTaskRequest;
+  }));
 
   const form = useForm({
     defaultValues,
@@ -56,21 +56,35 @@ export const useCreateTaskForm = ({
           }),
           type: "success",
         });
-        formApi.reset(
-          createMore
-            ? {
-                ...defaultValues,
-                pbiId: value.pbiId,
-                workType: value.workType,
-                isDebt: value.isDebt,
-                assigneeId: value.assigneeId,
-                priority: value.priority,
-                estimatedTimeHour: value.estimatedTimeHour,
-                startDate: value.startDate,
-                dueDate: value.dueDate,
-              }
-            : defaultValues,
-        );
+
+        const nextValues: CreateTaskRequest = createMore
+          ? {
+              title: "",
+              description: "",
+              pbiId: value.pbiId,
+              workType: value.workType,
+              isDebt: value.isDebt,
+              assigneeId: value.assigneeId,
+              priority: value.priority,
+              estimatedTimeHour: value.estimatedTimeHour,
+              startDate: value.startDate,
+              dueDate: value.dueDate,
+            }
+          : {
+              title: "",
+              description: "",
+              pbiId: defaultPbiId ?? "",
+              workType: TASK_WORK_TYPE.DEVELOPMENT,
+              isDebt: false,
+              assigneeId: null,
+              priority: PBI_PRIORITY.MEDIUM,
+              estimatedTimeHour: null,
+              startDate: null,
+              dueDate: null,
+            };
+
+        setDefaultValues(nextValues);
+        formApi.reset(nextValues);
         createTaskMutation.reset();
 
         if (!createMore) {

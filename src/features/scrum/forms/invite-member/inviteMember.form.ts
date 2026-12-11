@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "@/components/ui/toast";
+import { useCreateMorePreference } from "@/shared/hooks/useCreateMorePreference";
 import { ApiError } from "@/shared/types/error";
 import { useInviteMembers, useLookupInvitableUsers } from "../../hooks";
 import {
@@ -46,7 +47,7 @@ export const useInviteMemberForm = ({
   const [pendingUsers, setPendingUsers] = useState<InvitableUser[]>([]);
   const [inputError, setInputError] = useState<string | null>(null);
   const [notFoundEmails, setNotFoundEmails] = useState<string[]>([]);
-  const [createMore, setCreateMore] = useState(false);
+  const [createMore, setCreateMore] = useCreateMorePreference("invite-member");
 
   const form = useForm({
     defaultValues: {

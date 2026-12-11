@@ -13,6 +13,10 @@ type UpdateSprintFormProps = {
   projectId: string;
   projectName: string;
   sprint: SprintResponse;
+  hideHeader?: boolean;
+  canStartSprint?: boolean;
+  isStartingSprint?: boolean;
+  onStartSprint?: () => Promise<boolean>;
   onClose: () => void;
 };
 
@@ -20,14 +24,20 @@ export const UpdateSprintForm = ({
   projectId,
   projectName,
   sprint,
+  hideHeader = false,
+  canStartSprint = false,
+  isStartingSprint = false,
+  onStartSprint,
   onClose,
 }: UpdateSprintFormProps) => {
   const { t } = useTranslation();
-  const { form, updateSprintMutation, isPlanned } = useUpdateSprintForm({
-    projectId,
-    sprint,
-    onClose,
-  });
+  const { form, updateSprintMutation, isPlanned, handleSaveAndStart } =
+    useUpdateSprintForm({
+      projectId,
+      sprint,
+      onStartSprint,
+      onClose,
+    });
 
   const errorCode =
     updateSprintMutation.error instanceof ApiError
@@ -51,15 +61,17 @@ export const UpdateSprintForm = ({
         form.handleSubmit();
       }}
     >
-      <ScrumModalHeader
-        icon={<CalendarIcon className="size-3.5 text-info" />}
-        badge={
-          <span className="font-mono text-xs font-medium text-foreground">
-            {projectName}
-          </span>
-        }
-        title={t("sprint.update.headerTitle")}
-      />
+      {!hideHeader && (
+        <ScrumModalHeader
+          icon={<CalendarIcon className="size-3.5 text-info" />}
+          badge={
+            <span className="font-mono text-xs font-medium text-foreground">
+              {projectName}
+            </span>
+          }
+          title={t("sprint.update.headerTitle")}
+        />
+      )}
 
       {updateSprintMutation.isError && (
         <div className="px-6 pt-4">
@@ -81,7 +93,13 @@ export const UpdateSprintForm = ({
 
       <UpdateSprintFields form={form} isPlanned={isPlanned} />
 
-      <UpdateSprintActions form={form} onCancel={onClose} />
+      <UpdateSprintActions
+        form={form}
+        canStartSprint={canStartSprint}
+        isStartingSprint={isStartingSprint}
+        onSaveAndStart={handleSaveAndStart}
+        onCancel={onClose}
+      />
     </form>
   );
 };
