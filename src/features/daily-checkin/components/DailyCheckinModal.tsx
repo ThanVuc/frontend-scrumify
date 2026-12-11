@@ -42,7 +42,8 @@ const formatTargetDate = (value: string, locale: string): string => {
 
 type DailyCheckinModalProps = {
   open: boolean;
-  projectId?: string;
+  projectId: string;
+  sprintId: string;
   data: DailyCheckinTodayResponse;
   isCompletedView: boolean;
   onCompleted: () => void;
@@ -52,6 +53,7 @@ type DailyCheckinModalProps = {
 export const DailyCheckinModal = ({
   open,
   projectId,
+  sprintId,
   data,
   isCompletedView,
   onCompleted,
@@ -60,11 +62,9 @@ export const DailyCheckinModal = ({
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
   const { user } = useAuth();
-  const completeMutation = useCompleteDailyCheckin();
+  const completeMutation = useCompleteDailyCheckin(projectId, sprintId);
 
-  const visibleTasks = projectId
-    ? data.assignedTasks.filter((task) => task.projectId === projectId)
-    : data.assignedTasks;
+  const visibleTasks = data.assignedTasks;
 
   const firstUnloggedTask = visibleTasks.find((task) => !task.hasWorklog);
   const [expandedTaskId, setExpandedTaskId] = useState<string | null>(
@@ -151,7 +151,11 @@ export const DailyCheckinModal = ({
         err instanceof ApiError &&
         err.code === "daily_checkin.checkin.already_completed"
       ) {
-        markDailyCheckinCompletedInSession(user?.id, data.checkinDate);
+        markDailyCheckinCompletedInSession(
+          user?.id,
+          sprintId,
+          data.checkinDate,
+        );
         onCompleted();
       }
     }

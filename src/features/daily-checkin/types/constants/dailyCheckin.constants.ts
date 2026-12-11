@@ -27,5 +27,6 @@ export const DAILY_CHECKIN_TASK_STATUS = {
 } as const;
 
 export const DAILY_CHECKIN_QUERY_KEYS = {
-  today: (userId?: string) => ["daily-checkins", "today", userId] as const,
+  today: (userId?: string, projectId?: string, sprintId?: string) =>
+    ["daily-checkins", "today", userId, projectId, sprintId] as const,
 };

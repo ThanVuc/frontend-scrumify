@@ -1,11 +1,17 @@
 import { useState } from "react";
-import { Outlet, useParams } from "react-router-dom";
 import { useTodayDailyCheckin } from "../hooks";
 import { DailyCheckinModal } from "./DailyCheckinModal";
 
-export const DailyCheckinGuard = () => {
-  const { id: projectId } = useParams<{ id?: string }>();
-  const { data, isCachedCompleted } = useTodayDailyCheckin();
+type DailyCheckinGuardInnerProps = {
+  projectId: string;
+  sprintId: string;
+};
+
+const DailyCheckinGuardInner = ({
+  projectId,
+  sprintId,
+}: DailyCheckinGuardInnerProps) => {
+  const { data, isCachedCompleted } = useTodayDailyCheckin(projectId, sprintId);
   const [isCompletedView, setIsCompletedView] = useState(false);
   const [dismissedAfterComplete, setDismissedAfterComplete] = useState(false);
 
@@ -13,22 +19,44 @@ export const DailyCheckinGuard = () => {
     !dismissedAfterComplete &&
     (isCompletedView || (!isCachedCompleted && data?.required === true));
 
+  if (!shouldShowModal || !data) {
+    return null;
+  }
+
   return (
-    <>
-      <Outlet />
-      {shouldShowModal && data && (
-        <DailyCheckinModal
-          open={shouldShowModal}
-          projectId={projectId}
-          data={data}
-          isCompletedView={isCompletedView}
-          onCompleted={() => setIsCompletedView(true)}
-          onContinue={() => {
-            setIsCompletedView(false);
-            setDismissedAfterComplete(true);
-          }}
-        />
-      )}
-    </>
+    <DailyCheckinModal
+      open={shouldShowModal}
+      projectId={projectId}
+      sprintId={sprintId}
+      data={data}
+      isCompletedView={isCompletedView}
+      onCompleted={() => setIsCompletedView(true)}
+      onContinue={() => {
+        setIsCompletedView(false);
+        setDismissedAfterComplete(true);
+      }}
+    />
+  );
+};
+
+type DailyCheckinGuardProps = {
+  projectId?: string;
+  sprintId?: string;
+};
+
+export const DailyCheckinGuard = ({
+  projectId,
+  sprintId,
+}: DailyCheckinGuardProps) => {
+  if (!projectId || !sprintId) {
+    return null;
+  }
+
+  return (
+    <DailyCheckinGuardInner
+      key={`${projectId}:${sprintId}`}
+      projectId={projectId}
+      sprintId={sprintId}
+    />
   );
 };

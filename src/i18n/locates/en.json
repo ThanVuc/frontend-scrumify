@@ -646,5 +646,93 @@
       "updateRequired": "Update status or enter hours before saving.",
       "customReasonRequired": "Please enter a brief note for \"Other\"."
     }
+  },
+  "guidance": {
+    "starter": {
+      "title": "Starter Guideline",
+      "triggerAria": "Starter Guideline ({{completed}} of {{total}} steps completed)",
+      "dismiss": "Dismiss",
+      "dismissTitle": "Dismiss guideline permanently",
+      "defaultAction": "Go",
+      "steps": {
+        "CREATE_PROJECT": {
+          "title": "Create Project",
+          "description": "Project workspace and Product Backlog are initialized.",
+          "action": "View"
+        },
+        "ADD_PBIS": {
+          "title": "Add PBIs",
+          "description": "Add Product Backlog Items to capture features, bugs, or technical work.",
+          "action": "Add PBI"
+        },
+        "BREAK_INTO_TASKS": {
+          "title": "Break into Tasks",
+          "description": "Break PBIs down into smaller actionable Tasks.",
+          "action": "View Tasks"
+        },
+        "START_SPRINT": {
+          "title": "Start Sprint",
+          "description": "Plan PBIs and start your first Sprint.",
+          "action": "Start"
+        }
+      }
+    },
+    "detect": {
+      "title": "Guidance",
+      "triggerHealthyAria": "Guidance: All checks healthy",
+      "triggerWarningsAria": "Guidance: {{count}} active warnings",
+      "contextLabel": "Context: {{scope}}",
+      "healthyTitle": "Everything looks healthy",
+      "healthyDescription": "No Scrum workflow warnings detected for this scope.",
+      "defaultAction": "Review",
+      "scopes": {
+        "ALL": "ALL",
+        "SPRINT": "SPRINT",
+        "PBI": "PBI",
+        "TASK": "TASK"
+      },
+      "targetTypes": {
+        "PBI": "PBI",
+        "TASK": "TASK",
+        "SPRINT": "SPRINT"
+      },
+      "rules": {
+        "PBI_MISSING_STORY_POINTS": {
+          "title": "PBI is missing story points",
+          "description": "Estimate story points to support Sprint planning and velocity tracking.",
+          "action": "Set Points"
+        },
+        "PBI_NO_CHILD_TASKS": {
+          "title": "Sprint PBI has no child Tasks",
+          "description": "Break this committed PBI down into actionable Tasks for execution.",
+          "action": "Add Task"
+        },
+        "TASK_MISSING_ASSIGNEE": {
+          "title": "Task has no assignee",
+          "description": "Assign a team member so ownership is clear during the active Sprint.",
+          "action": "Assign"
+        },
+        "TASK_MISSING_ESTIMATE": {
+          "title": "Task is missing time estimate",
+          "description": "Set estimated hours to help track effort and capacity.",
+          "action": "Set Estimate"
+        },
+        "TASK_HOURS_EXCEED_ESTIMATE": {
+          "title": "Logged hours exceed estimate",
+          "description": "Total logged worklog hours exceed the estimated hours for this Task.",
+          "action": "Review"
+        },
+        "SPRINT_MISSING_GOAL": {
+          "title": "Active Sprint is missing a Sprint Goal",
+          "description": "A clear Sprint Goal aligns the team on what matters most this cycle.",
+          "action": "Add Goal"
+        },
+        "SPRINT_UNESTIMATED_PBIS": {
+          "title": "Sprint contains unestimated PBIs",
+          "description": "Some PBIs in this Sprint have no story points, which may skew burndown tracking.",
+          "action": "Review PBIs"
+        }
+      }
+    }
   }
 }

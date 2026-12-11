@@ -1,0 +1,543 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrumify - Guidance Floating Widgets Spec</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#343538",
+            "surface-container-low": "#1b1b1f",
+            "surface-dim": "#121316",
+            "on-primary": "#1000a9",
+            "primary-container": "#8083ff",
+            "surface-container-highest": "#343538",
+            "surface-container": "#1f1f23",
+            "outline-variant": "#464554",
+            "outline": "#908fa0",
+            "on-surface": "#e3e2e6",
+            "background": "#121316",
+            "secondary-container": "#03b5d3",
+            "surface-container-high": "#292a2d",
+            "on-surface-variant": "#c7c4d7",
+            "on-primary-container": "#0d0096",
+            "surface-container-lowest": "#0d0e11",
+            "primary": "#c0c1ff",
+            "primary-fixed": "#e1e0ff",
+            "surface": "#121316",
+            "secondary": "#4cd7f6",
+            "tertiary": "#ffb2b7",
+            "error": "#ffb4ab"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #121316;
+      font-family: "Inter", sans-serif;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-[1024px] p-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1216px] mx-auto space-y-8">
+    <!-- Frame Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-outline-variant/25">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-lg bg-primary-container/20 border border-primary/25 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[15px]">layers</span>
+          </div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-primary">Scrumify Guidance Engine</span>
+          <span class="text-outline-variant">•</span>
+          <span class="font-mono text-[11px] text-outline">Floating Widget Specification</span>
+        </div>
+        <h1 class="text-[22px] font-semibold tracking-tight text-on-surface">Floating Widgets: Starter Kit &amp; Detect Engine</h1>
+        <p class="text-[13px] text-on-surface-variant">Standalone definition of the floating indicators, popovers, checklist steps, detection rules, and <code class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-primary">GuidanceContext</code> filter scopes.</p>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] font-mono text-outline">
+        <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/25">4 StarterStep</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/25">7 RecommendationCode</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/25">4 GuidanceContext</span>
+      </div>
+    </header>
+
+    <!-- Two-Column Widget Spec Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: 1. STARTER GUIDELINE WIDGET (5 cols) -->
+      <section class="lg:col-span-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-5 space-y-5">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-outline-variant/20">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">01</span>
+              <h2 class="text-[15px] font-semibold text-on-surface">Starter Kit Widget</h2>
+            </div>
+            <p class="text-[12px] text-outline mt-1">Onboarding checklist. Visible when <code class="font-mono text-[11px] text-on-surface-variant">!dismissed &amp;&amp; !completed</code>.</p>
+          </div>
+        </div>
+
+        <!-- Floating Trigger Ring States -->
+        <div class="rounded-xl bg-surface-container-low/70 border border-outline-variant/20 p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-outline">Floating Indicator States</span>
+            <span class="font-mono text-[10px] text-outline">fixed bottom-5 right-5</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <!-- State 1/4 -->
+            <div class="flex flex-col items-center gap-2 p-2.5 rounded-lg bg-[#121316] border border-outline-variant/20">
+              <div class="relative w-10 h-10 rounded-full bg-[#18191e] border border-primary/35 shadow-lg flex items-center justify-center text-primary">
+                <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(192,193,255,0.12)" stroke-width="2"></circle>
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="#c0c1ff" stroke-width="2" stroke-dasharray="100.5" stroke-dashoffset="75.4" stroke-linecap="round"></circle>
+                </svg>
+                <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-[#0d0096] font-mono text-[10px] font-semibold flex items-center justify-center">3</span>
+              </div>
+              <div class="text-center">
+                <div class="font-mono text-[10px] text-on-surface">1 / 4 (25%)</div>
+                <div class="text-[10px] text-outline">3 remaining</div>
+              </div>
+            </div>
+            <!-- State 3/4 -->
+            <div class="flex flex-col items-center gap-2 p-2.5 rounded-lg bg-[#121316] border border-outline-variant/20">
+              <div class="relative w-10 h-10 rounded-full bg-[#18191e] border border-secondary/40 shadow-lg flex items-center justify-center text-secondary">
+                <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(76,215,246,0.14)" stroke-width="2"></circle>
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="#4cd7f6" stroke-width="2" stroke-dasharray="100.5" stroke-dashoffset="25.1" stroke-linecap="round"></circle>
+                </svg>
+                <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-secondary text-[#003640] font-mono text-[10px] font-semibold flex items-center justify-center">1</span>
+              </div>
+              <div class="text-center">
+                <div class="font-mono text-[10px] text-on-surface">3 / 4 (75%)</div>
+                <div class="text-[10px] text-outline">1 remaining</div>
+              </div>
+            </div>
+            <!-- State 4/4 / Dismissed -->
+            <div class="flex flex-col items-center gap-2 p-2.5 rounded-lg bg-[#121316] border border-dashed border-outline-variant/30 opacity-75">
+              <div class="relative w-10 h-10 rounded-full bg-surface-container-low border border-dashed border-outline-variant/40 flex items-center justify-center text-outline">
+                <span class="material-symbols-outlined text-[18px]">visibility_off</span>
+              </div>
+              <div class="text-center">
+                <div class="font-mono text-[10px] text-on-surface-variant">4 / 4 or Dismissed</div>
+                <div class="text-[10px] text-outline">Widget hidden</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Starter Kit Floating Popover -->
+        <div class="flex flex-col items-end">
+          <div class="w-full rounded-xl bg-[#16171b] border border-[#2e2f38] shadow-2xl p-4 space-y-3.5">
+            <!-- Header -->
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#232429]">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[17px] text-primary">rocket_launch</span>
+                <span class="text-[13px] font-semibold text-on-surface">Starter Guideline</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">1 / 4</span>
+              </div>
+              <button type="button" class="text-[11px] text-outline hover:text-on-surface px-2 py-0.5 rounded hover:bg-surface-container transition-colors" title="Dismiss guideline permanently">Dismiss</button>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="flex items-center gap-2.5">
+              <div class="flex-1 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 25%"></div>
+              </div>
+              <span class="font-mono text-[10px] text-outline">25%</span>
+            </div>
+
+            <!-- All 4 StarterStep items -->
+            <div class="flex flex-col gap-2">
+              <!-- 1. CREATE_PROJECT -->
+              <div class="p-2.5 rounded-lg bg-surface-container/35 border border-outline-variant/15 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-emerald-400 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    <span class="text-[12px] font-medium text-on-surface-variant line-through">Create Project</span>
+                  </div>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline">CREATE_PROJECT</span>
+                </div>
+                <p class="text-[11px] text-outline pl-6 leading-snug">Project workspace and Product Backlog are initialized.</p>
+                <div class="pl-6 text-[10px] font-mono text-emerald-400/80">Trigger: Always completed once project exists</div>
+              </div>
+
+              <!-- 2. ADD_PBIS (Active Next Step) -->
+              <div class="p-2.5 rounded-lg bg-[#151722] border border-primary/35 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-primary shrink-0">radio_button_checked</span>
+                    <span class="text-[12px] font-semibold text-on-surface">Add PBIs</span>
+                  </div>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-primary/15 text-primary">ADD_PBIS</span>
+                </div>
+                <p class="text-[11px] text-on-surface-variant pl-6 leading-snug">Add Product Backlog Items to capture upcoming product work.</p>
+                <div class="pl-6 flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-mono text-outline">Trigger: ≥ 1 active PBI</span>
+                  <a href="#" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary/15 hover:bg-primary/25 text-primary border border-primary/25 text-[11px] font-medium transition-colors">
+                    <span>Add PBI</span>
+                    <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3. BREAK_INTO_TASKS -->
+              <div class="p-2.5 rounded-lg bg-surface-container/20 border border-outline-variant/15 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-outline shrink-0">radio_button_unchecked</span>
+                    <span class="text-[12px] font-medium text-on-surface-variant">Break into Tasks</span>
+                  </div>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline">BREAK_INTO_TASKS</span>
+                </div>
+                <p class="text-[11px] text-outline pl-6 leading-snug">Break PBIs down into smaller actionable Tasks.</p>
+                <div class="pl-6 text-[10px] font-mono text-outline/80">Trigger: ≥ 1 active Task under an active PBI</div>
+              </div>
+
+              <!-- 4. START_SPRINT -->
+              <div class="p-2.5 rounded-lg bg-surface-container/20 border border-outline-variant/15 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-outline shrink-0">radio_button_unchecked</span>
+                    <span class="text-[12px] font-medium text-on-surface-variant">Start Sprint</span>
+                  </div>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline">START_SPRINT</span>
+                </div>
+                <p class="text-[11px] text-outline pl-6 leading-snug">Plan PBIs and start your first Sprint.</p>
+                <div class="pl-6 text-[10px] font-mono text-outline/80">Trigger: ≥ 1 Sprint is ACTIVE or COMPLETED</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: 2. DETECT GUIDANCE WIDGET (7 cols) -->
+      <section class="lg:col-span-7 rounded-2xl bg-surface-container-lowest border border-outline-variant/25 p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-outline-variant/20">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">02</span>
+              <h2 class="text-[15px] font-semibold text-on-surface">Detect Engine Widget</h2>
+            </div>
+            <p class="text-[12px] text-outline mt-1">Contextual warnings &amp; recommendations popover. Links via <code class="font-mono text-[11px] text-on-surface-variant">targetType</code>, <code class="font-mono text-[11px] text-on-surface-variant">targetId</code>, <code class="font-mono text-[11px] text-on-surface-variant">targetCode</code>, <code class="font-mono text-[11px] text-on-surface-variant">targetTitle</code>.</p>
+          </div>
+        </div>
+
+        <!-- Top Row: Indicator States + GuidanceContext Scopes -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Indicator States -->
+          <div class="md:col-span-5 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 p-3.5 space-y-2.5">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-outline block">Indicator States</span>
+            <div class="grid grid-cols-2 gap-2">
+              <!-- Healthy State -->
+              <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-lg bg-[#121316] border border-outline-variant/20">
+                <button type="button" class="relative w-9 h-9 rounded-full bg-[#16171b] border border-emerald-500/35 shadow-md flex items-center justify-center text-emerald-400">
+                  <span class="material-symbols-outlined text-[17px]">check_circle</span>
+                </button>
+                <div class="text-center">
+                  <div class="font-mono text-[10px] text-emerald-400">healthy = true</div>
+                  <div class="text-[10px] text-outline">0 warnings</div>
+                </div>
+              </div>
+              <!-- Warning State -->
+              <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-lg bg-[#121316] border border-outline-variant/20">
+                <button type="button" class="relative w-9 h-9 rounded-full bg-[#18191e] border border-amber-500/45 shadow-lg flex items-center justify-center text-amber-300">
+                  <span class="material-symbols-outlined text-[17px]">tips_and_updates</span>
+                  <span class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-amber-400 text-[#1c1a15] font-mono text-[10px] font-semibold flex items-center justify-center">7</span>
+                </button>
+                <div class="text-center">
+                  <div class="font-mono text-[10px] text-amber-300">warnings &gt; 0</div>
+                  <div class="text-[10px] text-outline">Badge count</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GuidanceContext Filter Scopes -->
+          <div class="md:col-span-7 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-outline">Filter Scopes (<code class="text-primary">GuidanceContext</code>)</span>
+              <span class="text-[10px] text-outline">Click to preview filter</span>
+            </div>
+            <div id="scope-tabs" class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-scope="ALL" class="scope-btn px-2 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/35 font-mono text-[11px] font-semibold text-center transition-all cursor-pointer">ALL</button>
+              <button type="button" data-scope="SPRINT" class="scope-btn px-2 py-1.5 rounded-lg bg-[#121316] text-outline hover:text-on-surface border border-outline-variant/25 font-mono text-[11px] font-medium text-center transition-all cursor-pointer">SPRINT</button>
+              <button type="button" data-scope="PBI" class="scope-btn px-2 py-1.5 rounded-lg bg-[#121316] text-outline hover:text-on-surface border border-outline-variant/25 font-mono text-[11px] font-medium text-center transition-all cursor-pointer">PBI</button>
+              <button type="button" data-scope="TASK" class="scope-btn px-2 py-1.5 rounded-lg bg-[#121316] text-outline hover:text-on-surface border border-outline-variant/25 font-mono text-[11px] font-medium text-center transition-all cursor-pointer">TASK</button>
+            </div>
+            <p id="scope-desc" class="text-[11px] text-on-surface-variant leading-snug">
+              <span class="font-mono text-primary">ALL:</span> Project-wide guidance popover (all Sprints, PBIs, and active Sprint Tasks; deduplicates <code class="font-mono text-[10px] text-on-surface">PBI_MISSING_STORY_POINTS</code> against <code class="font-mono text-[10px] text-on-surface">SPRINT_UNESTIMATED_PBIS</code>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Detect Engine Popover (All 7 RecommendationCode items) -->
+        <div class="rounded-xl bg-[#16171b] border border-[#2e2f38] shadow-2xl p-4 space-y-3">
+          <!-- Popover Header -->
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#232429]">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[17px] text-amber-300">tips_and_updates</span>
+              <span class="text-[13px] font-semibold text-on-surface">Guidance</span>
+              <span id="detect-count" class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">7</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="detect-context-badge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-container text-outline border border-outline-variant/25">Context: ALL</span>
+            </div>
+          </div>
+
+          <!-- Rules List -->
+          <div id="detect-rules-list" class="space-y-2">
+            <!-- 1. PBI_MISSING_STORY_POINTS -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="PBI">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">speed</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">PBI is missing story points</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">Active non-Done PBI has no story points estimated (backlog PBIs in <code class="font-mono text-[10px] text-on-surface">INPROGRESS</code>/<code class="font-mono text-[10px] text-on-surface">INREVIEW</code>, or any non-Done PBI in PBI detail view).</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">PBI_MISSING_STORY_POINTS</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-primary/10 text-primary border border-primary/20">PBI</span>
+                  <span class="font-mono text-on-surface-variant">SCR-101</span>
+                  <span class="truncate">· User Authentication</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Set Story Points</span>
+                  <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. PBI_NO_CHILD_TASKS -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="PBI">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">checklist</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">Sprint PBI has no child Tasks</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">Active non-Done PBI committed to a <code class="font-mono text-[10px] text-on-surface">PLANNED</code> or <code class="font-mono text-[10px] text-on-surface">ACTIVE</code> Sprint has not been broken down into any active child Tasks.</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">PBI_NO_CHILD_TASKS</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-primary/10 text-primary border border-primary/20">PBI</span>
+                  <span class="font-mono text-on-surface-variant">SCR-104</span>
+                  <span class="truncate">· Session Token Lifecycle</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Add Task</span>
+                  <span class="material-symbols-outlined text-[12px]">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. TASK_MISSING_ASSIGNEE -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="TASK">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">person_off</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">Task has no assignee</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">Active non-Done Task in an <code class="font-mono text-[10px] text-on-surface">ACTIVE</code> Sprint does not have an assignee.</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">TASK_MISSING_ASSIGNEE</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-secondary/10 text-secondary border border-secondary/20">TASK</span>
+                  <span class="font-mono text-on-surface-variant">TASK-145</span>
+                  <span class="truncate">· Write Argon2id unit tests</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Assign Member</span>
+                  <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. TASK_MISSING_ESTIMATE -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="TASK">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">timer_off</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">Task is missing time estimate</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">Active non-Done Task in an <code class="font-mono text-[10px] text-on-surface">ACTIVE</code> Sprint has no estimated hours (<code class="font-mono text-[10px] text-on-surface">estimatedTimeHour</code>).</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">TASK_MISSING_ESTIMATE</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-secondary/10 text-secondary border border-secondary/20">TASK</span>
+                  <span class="font-mono text-on-surface-variant">TASK-146</span>
+                  <span class="truncate">· Redis rate-limit middleware</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Set Estimate</span>
+                  <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5. TASK_HOURS_EXCEED_ESTIMATE -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="TASK">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">schedule</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">Logged hours exceed estimate</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">Active Task in an <code class="font-mono text-[10px] text-on-surface">ACTIVE</code> Sprint has total logged WorkLog hours greater than its estimated hours.</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">TASK_HOURS_EXCEED_ESTIMATE</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-secondary/10 text-secondary border border-secondary/20">TASK</span>
+                  <span class="font-mono text-on-surface-variant">TASK-142</span>
+                  <span class="truncate">· Implement registration API (5.5h / 4h)</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Update Estimate</span>
+                  <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 6. SPRINT_MISSING_GOAL -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="SPRINT">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">flag</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">Active Sprint is missing a Sprint Goal</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">The project&#39;s <code class="font-mono text-[10px] text-on-surface">ACTIVE</code> Sprint has an empty or blank Sprint Goal.</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">SPRINT_MISSING_GOAL</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary border border-tertiary/20">SPRINT</span>
+                  <span class="font-mono text-on-surface-variant">SPR-1</span>
+                  <span class="truncate">· Sprint 1 (Oct 17 – Oct 30)</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Add Goal</span>
+                  <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 7. SPRINT_UNESTIMATED_PBIS -->
+            <div class="rule-card p-3 rounded-lg bg-[#1c1a15]/75 border border-amber-500/25 space-y-2" data-target="SPRINT">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-amber-300 mt-0.5 shrink-0">analytics</span>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[12px] font-semibold text-on-surface">Sprint contains unestimated PBIs</span>
+                      <span class="font-mono text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">WARNING</span>
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant leading-snug">A <code class="font-mono text-[10px] text-on-surface">PLANNED</code> or <code class="font-mono text-[10px] text-on-surface">ACTIVE</code> Sprint contains at least one active non-Done PBI without story points.</p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline shrink-0">SPRINT_UNESTIMATED_PBIS</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pl-6 pt-0.5">
+                <a href="#" class="inline-flex items-center gap-1.5 text-[11px] text-outline hover:text-on-surface transition-colors">
+                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary border border-tertiary/20">SPRINT</span>
+                  <span class="font-mono text-on-surface-variant">SPR-1</span>
+                  <span class="truncate">· Sprint 1 (2 unestimated PBIs)</span>
+                </a>
+                <button type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+                  <span>Review PBIs</span>
+                  <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const descriptions = {
+        ALL: '<span class="font-mono text-primary">ALL:</span> Project-wide guidance popover (all Sprints, PBIs, and active Sprint Tasks; deduplicates <code class="font-mono text-[10px] text-on-surface">PBI_MISSING_STORY_POINTS</code> against <code class="font-mono text-[10px] text-on-surface">SPRINT_UNESTIMATED_PBIS</code>).',
+        SPRINT: '<span class="font-mono text-primary">SPRINT:</span> Sprint-only warnings (optionally filtered to a single <code class="font-mono text-[10px] text-on-surface">sprintId</code>).',
+        PBI: '<span class="font-mono text-primary">PBI:</span> PBI-only warnings (optionally filtered to a single <code class="font-mono text-[10px] text-on-surface">pbiId</code>).',
+        TASK: '<span class="font-mono text-primary">TASK:</span> Task-only warnings (optionally filtered to a single <code class="font-mono text-[10px] text-on-surface">taskId</code>).'
+      };
+      const buttons = document.querySelectorAll('.scope-btn');
+      const cards = document.querySelectorAll('.rule-card');
+      const countEl = document.getElementById('detect-count');
+      const badgeEl = document.getElementById('detect-context-badge');
+      const descEl = document.getElementById('scope-desc');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const scope = btn.dataset.scope;
+          buttons.forEach((b) => {
+            const active = b.dataset.scope === scope;
+            b.className = active
+              ? 'scope-btn px-2 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/35 font-mono text-[11px] font-semibold text-center transition-all cursor-pointer'
+              : 'scope-btn px-2 py-1.5 rounded-lg bg-[#121316] text-outline hover:text-on-surface border border-outline-variant/25 font-mono text-[11px] font-medium text-center transition-all cursor-pointer';
+          });
+          let visible = 0;
+          cards.forEach((card) => {
+            const show = scope === 'ALL' || card.dataset.target === scope;
+            card.classList.toggle('hidden', !show);
+            if (show) visible++;
+          });
+          if (countEl) countEl.textContent = String(visible);
+          if (badgeEl) badgeEl.textContent = 'Context: ' + scope;
+          if (descEl && descriptions[scope]) descEl.innerHTML = descriptions[scope];
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/query-client";
+import { GUIDANCE_QUERY_KEYS } from "@/shared/constants/queryKeys";
 import { updatePbi } from "../api";
 import { SCRUM_QUERY_KEYS, type UpdatePbiRequest } from "../types";
 
@@ -28,6 +29,9 @@ export const useUpdatePbi = (projectId?: string) => {
         });
         queryClient.invalidateQueries({
           queryKey: SCRUM_QUERY_KEYS.projectDetail(projectId),
+        });
+        queryClient.invalidateQueries({
+          queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
         });
       }
     },

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { GUIDANCE_QUERY_KEYS } from "@/shared/constants/queryKeys";
 import { createTask } from "../api";
 import { SCRUM_QUERY_KEYS, type CreateTaskRequest } from "../types";
 
@@ -16,6 +17,9 @@ export const useCreateTask = (projectId: string | undefined) => {
       if (projectId) {
         queryClient.invalidateQueries({
           queryKey: SCRUM_QUERY_KEYS.projectTasksRoot(projectId),
+        });
+        queryClient.invalidateQueries({
+          queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
         });
       }
       queryClient.invalidateQueries({

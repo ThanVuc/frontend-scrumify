@@ -41,6 +41,7 @@ export interface DailyCheckinTaskItem {
 export interface DailyCheckinResponse {
   id: string;
   userId: string;
+  sprintId: string;
   checkinDate: string;
   targetDate: string;
   status: DailyCheckinStatus | string;
@@ -53,6 +54,7 @@ export interface DailyCheckinResponse {
 
 export interface DailyCheckinTodayResponse {
   required: boolean;
+  sprintId: string;
   checkinDate: string;
   targetDate: string;
   scenario: DailyCheckinScenario | string;

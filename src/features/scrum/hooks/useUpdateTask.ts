@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { GUIDANCE_QUERY_KEYS } from "@/shared/constants/queryKeys";
 import { updateTask } from "../api";
 import { SCRUM_QUERY_KEYS, type UpdateTaskRequest } from "../types";
 
@@ -27,6 +28,9 @@ export const useUpdateTask = (projectId: string | undefined) => {
           }),
           queryClient.invalidateQueries({
             queryKey: SCRUM_QUERY_KEYS.projectTasksRoot(projectId),
+          }),
+          queryClient.invalidateQueries({
+            queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
           }),
         );
       }

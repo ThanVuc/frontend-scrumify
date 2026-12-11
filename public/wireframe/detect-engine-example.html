@@ -1,0 +1,311 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Backlogs - Project A</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#121316",
+            "surface": "#121316",
+            "surface-container-lowest": "#0e0f12",
+            "surface-container-low": "#16171b",
+            "surface-container": "#1d1e23",
+            "surface-container-high": "#232429",
+            "surface-container-highest": "#2e2f35",
+            "outline": "#8a8b98",
+            "outline-variant": "#34353b",
+            "primary": "#c0c1ff",
+            "on-surface": "#e3e2e6",
+            "on-surface-variant": "#9d9eb0"
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #121316;
+        color: #e3e2e6;
+        font-family: 'Inter', sans-serif;
+      }
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="min-h-[1024px] bg-[#121316] text-[#e3e2e6] flex antialiased selection:bg-[#343642] selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar (Strictly following sketch IMAGE_9/IMAGE_16) -->
+<aside class="fixed left-0 top-0 bottom-0 w-16 bg-[#0e0f12] border-r border-[#232429] flex flex-col justify-between items-center py-4 select-none z-30">
+<div class="flex flex-col items-center w-full gap-4">
+<!-- Logo Icon -->
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-high/40 text-white cursor-pointer hover:bg-surface-container transition-colors" title="Scrumify">
+<span class="material-symbols-outlined text-[20px] text-white">layers</span>
+</div>
+
+<!-- Quick Actions: New Card & Notifications -->
+<div class="flex flex-col items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-[#232429] hover:bg-[#2b2c32] active:scale-[0.98] border border-white/5 hover:border-white/10 text-white shadow-sm transition-all" title="New task (C)" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">add</span>
+</button>
+<button class="w-10 h-10 text-outline hover:text-white rounded-xl hover:bg-[#16171b] transition-colors relative flex items-center justify-center" title="Notifications" type="button">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-primary"></span>
+</button>
+</div>
+
+<div class="w-8 h-[1px] bg-[#232429] my-1"></div>
+
+<!-- Navigation Icon List -->
+<nav class="flex flex-col items-center gap-1.5 w-full px-2 select-none">
+<!-- Overview -->
+<a class="w-10 h-10 flex items-center justify-center rounded-xl text-[#9d9eb0] hover:text-white hover:bg-[#16171b] transition-all" href="#" title="Overview">
+<span class="material-symbols-outlined text-[19px]">grid_view</span>
+</a>
+
+<!-- Product Backlog / PBIs -->
+<a class="w-10 h-10 flex items-center justify-center rounded-xl text-[#9d9eb0] hover:text-white hover:bg-[#16171b] transition-all" href="#" title="All PBIs">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+</a>
+<!-- Bug Inbox -->
+<a class="w-10 h-10 flex items-center justify-center rounded-xl text-[#9d9eb0] hover:text-white hover:bg-[#16171b] transition-all" href="#" title="Bug Inbox">
+<span class="material-symbols-outlined text-[18px]">pest_control</span>
+</a>
+<!-- Epics -->
+<a class="w-10 h-10 flex items-center justify-center rounded-xl text-[#9d9eb0] hover:text-white hover:bg-[#16171b] transition-all" href="#" title="Epics">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+</a>
+
+<div class="w-8 h-[1px] bg-[#232429] my-1"></div>
+
+<!-- Active Sprint (Active with cyan indicator) -->
+<a class="w-10 h-10 relative flex items-center justify-center rounded-xl bg-[#232429] text-white shadow-sm transition-all group" href="#" title="Active Sprint">
+<span class="material-symbols-outlined text-[18px] text-[#e3e2e6]">play_circle</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4cd7f6]"></span>
+</a>
+<!-- All Sprints -->
+<a class="w-10 h-10 flex items-center justify-center rounded-xl text-[#9d9eb0] hover:text-white hover:bg-[#16171b] transition-all group" href="#" title="All Sprints">
+<span class="material-symbols-outlined text-[18px] text-[#9d9eb0] group-hover:text-white transition-colors">view_timeline</span>
+</a>
+</nav>
+</div>
+
+<!-- User Avatar at Bottom -->
+<div class="flex flex-col items-center gap-2 pt-3 border-t border-[#232429] w-full">
+<div class="relative cursor-pointer" title="Sinh nguyen - Lead Engineer">
+<img alt="Sinh Nguyen" class="w-9 h-9 rounded-full object-cover ring-2 ring-[#232429] ring-offset-2 ring-offset-[#0e0f12]" src="https://lh3.googleusercontent.com/aida/AEtjO1X07qIfUEE4gCU3cWTh3mMFKwP66fQh6vV4q2AVyquInNwugeR5P2I5wlcwJVNR7UvxEtZTWPB12kA88d24FXX2Zme65XnW7tKH9mPLLlIior-RH8oySzXh1xT0XJjG7wz-HTn4nOzbwTg-w0Ywr3BtRGPWS81IVAzmgW70hmua0bZ9zec9ekcrtjmSop6iRsiJ1gpzF9oqB6MjN2GGiBae_qPBNOXLJtk4rHRJzAXW_A">
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#0e0f12]"></span>
+</div>
+</div>
+</aside>
+<!-- Main Area -->
+<main class="flex-1 min-h-[1024px] px-8 py-8 flex flex-col ml-16 w-full" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Bar: Breadcrumb, Sprint Metadata & Action Controls -->
+<header class="flex flex-col gap-4 pb-6 relative z-50">
+<div class="flex items-center justify-between gap-4">
+<!-- Breadcrumb Navigation -->
+<nav class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-outline hover:text-on-surface transition-colors cursor-pointer">Project A</span>
+<span class="font-body-sm text-body-sm text-outline-variant">/</span>
+<span class="font-body-sm text-body-sm text-outline hover:text-on-surface transition-colors cursor-pointer">Sprints</span>
+<span class="font-body-sm text-body-sm text-outline-variant">/</span>
+<span class="font-body-sm text-body-sm text-primary font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Active
+        </span>
+</nav>
+<!-- Action Cluster -->
+
+</div>
+<!-- Sprint Title, Cadence & Sprint Goal Header -->
+<div class="flex flex-col gap-1.5 p-4 rounded-xl bg-surface-container-low"><div class="flex flex-wrap items-center justify-between gap-4"><div class="flex flex-col gap-1.5 flex-1 min-w-0"><div class="flex items-baseline justify-between gap-4"><div class="flex items-center gap-3"><h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Sprint 1</h1><span class="font-label-code text-label-code text-outline bg-surface-container px-2 py-0.5 rounded-lg">17/10/2021 — 30/10/2021</span><span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-code text-label-code flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Day 8 of 14</span></div><div class="flex items-center gap-3"><div class="w-24 h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 50%"></div></div></div></div><div class="flex items-center gap-2 pt-1 text-outline"><span class="material-symbols-outlined text-[16px] text-outline">flag</span><p class="font-body-md text-body-md text-outline italic">No sprint goal defined yet</p></div></div><div class="flex items-center gap-2"><div class="relative flex items-center"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-high text-white ring-1 ring-primary/40 shadow-sm transition-colors" type="button" aria-expanded="false" aria-haspopup="true"><span class="material-symbols-outlined text-[16px] text-primary">add</span><span class="font-label-dense text-label-dense">New</span><span class="material-symbols-outlined text-[15px] text-outline ml-0.5">expand_more</span></button></div></div></div></div>
+</header>
+<!-- Kanban Board: 4 Continuous Swimlanes -->
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4 select-none"><div class="flex items-center flex-wrap gap-2"><button type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1b1b1f] hover:bg-[#232429] border border-[#2e2f35] hover:border-white/10 text-xs font-medium text-[#e3e2e6] transition-all"><span class="material-symbols-outlined text-[15px] text-outline">group</span><span>Assignee</span><span class="material-symbols-outlined text-[15px] text-outline ml-0.5">expand_more</span></button><button type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1b1b1f] hover:bg-[#232429] border border-[#2e2f35] hover:border-white/10 text-xs font-medium text-[#e3e2e6] transition-all"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBIs</span><span class="material-symbols-outlined text-[15px] text-outline ml-0.5">expand_more</span></button><button type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1b1b1f] hover:bg-[#232429] border border-[#2e2f35] hover:border-white/10 text-xs font-medium text-[#e3e2e6] transition-all"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic</span><span class="material-symbols-outlined text-[15px] text-outline ml-0.5">expand_more</span></button></div><div class="flex items-center gap-2"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-2.5 text-[15px] text-outline pointer-events-none select-none">search</span><input type="text" placeholder="Search tasks or PBIs..." class="w-52 h-8 pl-8 pr-12 rounded-xl bg-surface-container-low hover:bg-surface-container border border-white/5 focus:border-primary/40 focus:bg-surface-container focus:outline-none text-xs text-on-surface placeholder:text-outline/70 transition-all font-body-sm"><kbd class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-container-high border border-white/5 text-[10px] font-label-code text-outline select-none pointer-events-none">/</kbd></div></div></div><section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start w-full">
+<!-- ==================== COLUMN 1: TO DO ==================== -->
+<div class="flex flex-col gap-3 rounded-xl p-3 bg-[#15161a] border border-white/[0.06]">
+<!-- Column Header -->
+<div class="flex items-center justify-between pb-1 px-1">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-[#8a8b98]" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"></circle></svg>
+<h2 class="font-headline-sm text-headline-sm text-[#8a8b98]">To Do</h2>
+<span class="px-2 py-0.5 rounded-full font-label-code text-label-code bg-white/5 text-[#8a8b98] border border-white/10">3</span>
+</div>
+<button class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Add Card" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Cards Container -->
+<div class="flex flex-col gap-3"><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-121</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 15%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Implement user registration API</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-12 · User Registration</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>4h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">J</div><span class="capitalize font-normal">John</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-124</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 15%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Design registration form validation schema</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-12 · User Registration</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>3h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">S</div><span class="capitalize font-normal">Sarah</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-127</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 15%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Configure Argon2id password hashing parameters</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-14 · Security Hardening</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>6h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-tertiary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">A</div><span class="capitalize font-normal">Alex</span></div></div></article></div>
+</div>
+<!-- ==================== COLUMN 2: IN PROGRESS ==================== -->
+<div class="flex flex-col gap-3 rounded-xl p-3 bg-[#15161a] border border-white/[0.06]">
+<!-- Column Header -->
+<div class="flex items-center justify-between pb-1 px-1">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-amber-400" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2a6 6 0 0 1 0 12V2z" fill="currentColor"></path></svg>
+<h2 class="font-headline-sm text-headline-sm text-amber-400">In Progress</h2>
+<span class="px-2 py-0.5 rounded-full font-label-code text-label-code bg-amber-500/10 text-amber-400 border border-amber-500/20">3</span>
+</div>
+<button class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Add Card" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Cards Container -->
+<div class="flex flex-col gap-3"><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-122</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 55%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Implement database repositories &amp; hooks</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-12 · User Registration</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>4h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">J</div><span class="capitalize font-normal">John</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-125</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 55%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Build OAuth 2.0 Google login callback</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-13 · Social Authentication</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>5h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-primary-fixed flex items-center justify-center font-label-code text-[9px] uppercase font-bold">S</div><span class="capitalize font-normal">Sinh</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-128</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 55%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Session token revocation &amp; Redis storage</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-15 · Session Lifecycle</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>4h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-tertiary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">A</div><span class="capitalize font-normal">Alex</span></div></div></article></div>
+</div>
+<!-- ==================== COLUMN 3: IN REVIEW ==================== -->
+<div class="flex flex-col gap-3 rounded-xl p-3 bg-[#15161a] border border-white/[0.06]">
+<!-- Column Header -->
+<div class="flex items-center justify-between pb-1 px-1">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-indigo-400" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"></circle><circle cx="8" cy="8" r="2.5" fill="currentColor"></circle></svg>
+<h2 class="font-headline-sm text-headline-sm text-indigo-400">In Review</h2>
+<span class="px-2 py-0.5 rounded-full font-label-code text-label-code bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">2</span>
+</div>
+<button class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Add Card" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Cards Container -->
+<div class="flex flex-col gap-3"><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-123</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 85%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Integration test suite for user registration</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-12 · User Registration</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>4h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">J</div><span class="capitalize font-normal">John</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-126</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 85%;"></div></div></div></div><h3 class="font-semibold text-white text-[15px] mt-3 mb-3 leading-snug group-hover:text-primary-fixed-dim transition-colors">Email verification token generator and mailer</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-12 · User Registration</span></div><div class="flex items-center gap-2 text-xs text-[#9d9eb0] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>2h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">S</div><span class="capitalize font-normal">Sarah</span></div></div></article></div>
+</div>
+<!-- ==================== COLUMN 4: COMPLETED ==================== -->
+<div class="flex flex-col gap-3 rounded-xl p-3 bg-[#15161a] border border-white/[0.06]">
+<!-- Column Header -->
+<div class="flex items-center justify-between pb-1 px-1">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-emerald-400" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M5.5 8.2L7.2 9.9L10.8 6.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h2 class="font-headline-sm text-headline-sm text-emerald-400">Completed</h2>
+<span class="px-2 py-0.5 rounded-full font-label-code text-label-code bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">3</span>
+</div>
+<button class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Add Card" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Cards Container -->
+<div class="flex flex-col gap-3"><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md opacity-90 bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-120</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 100%;"></div></div></div></div><h3 class="font-semibold text-white/90 text-[15px] mt-3 mb-3 leading-snug line-through decoration-outline/50 group-hover:text-white transition-colors">Initial schema prototyping &amp; HTTP routes</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#8a8b98] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-12 · User Registration</span></div><div class="flex items-center gap-2 text-xs text-[#8a8b98] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>4h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">J</div><span class="capitalize font-normal">John</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md opacity-90 bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-118</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 100%;"></div></div></div></div><h3 class="font-semibold text-white/90 text-[15px] mt-3 mb-3 leading-snug line-through decoration-outline/50 group-hover:text-white transition-colors">Postgres database migration schema setup</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#8a8b98] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-10 · DB Architecture</span></div><div class="flex items-center gap-2 text-xs text-[#8a8b98] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>3h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-primary-fixed flex items-center justify-center font-label-code text-[9px] uppercase font-bold">S</div><span class="capitalize font-normal">Sinh</span></div></div></article><article class="group p-4 rounded-xl border transition-all cursor-pointer flex flex-col shadow-sm hover:shadow-md opacity-90 bg-[#1b1c21] hover:bg-[#202228] border-white/[0.07] hover:border-white/15"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-label-code text-xs text-[#9d9eb0] font-medium tracking-wide group-hover:text-primary transition-colors">SCR-119</span></div><div class="flex items-center gap-2" title="Worklog progress"><div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 100%;"></div></div></div></div><h3 class="font-semibold text-white/90 text-[15px] mt-3 mb-3 leading-snug line-through decoration-outline/50 group-hover:text-white transition-colors">JWT key pair rotation cron configuration</h3><div class="flex flex-col gap-1.5 mb-1"><div class="flex items-center gap-2 text-xs text-[#8a8b98] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">layers</span><span>PBI-11 · Key Management</span></div><div class="flex items-center gap-2 text-xs text-[#8a8b98] font-normal"><span class="material-symbols-outlined text-[15px] text-outline">category</span><span>Epic · Authentication</span></div></div><div class="border-t border-[#2e2f35] my-2.5"></div><div class="flex items-center justify-between pt-0.5 text-xs text-[#9d9eb0]"><div class="flex items-center gap-1.5 font-normal"><span class="material-symbols-outlined text-[14px]">schedule</span><span>2h</span></div><div class="flex items-center gap-1.5 text-[#e3e2e6]"><div class="w-5 h-5 rounded-full bg-surface-container-highest text-tertiary flex items-center justify-center font-label-code text-[9px] uppercase font-bold">A</div><span class="capitalize font-normal">Alex</span></div></div></article></div>
+</div>
+</section>
+<!-- Board Quick Command Helper Footer -->
+<footer class="mt-8 pt-4 flex items-center justify-between text-outline">
+<div class="flex items-center gap-4">
+<span class="font-label-code text-label-code flex items-center gap-1.5">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-code text-label-code">Space</kbd>
+        Quick preview
+      </span>
+<span class="font-label-code text-label-code flex items-center gap-1.5">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-code text-label-code">C</kbd>
+        New task
+      </span>
+<span class="font-label-code text-label-code flex items-center gap-1.5">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-code text-label-code">F</kbd>
+        Filter board
+      </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-outline-variant">Board synced · Linear Sync Active</span>
+</div>
+</footer>
+</div></main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Floating Guidance Assistant (Sprint Detail: 2 items) -->
+<div id="guidance-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+  <div id="guidance-popover" class="mb-2.5 w-[340px] max-w-[calc(100vw-2.5rem)] rounded-xl bg-[#16171b]/95 backdrop-blur-xl border border-[#2e2f38] shadow-2xl p-3.5 space-y-2.5">
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#232429]">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px] text-amber-300/90">tips_and_updates</span>
+        <span class="text-[13px] font-semibold text-on-surface">Guidance</span>
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">2</span>
+      </div>
+      <span class="text-[11px] text-outline">Sprint 1</span>
+    </div>
+    <div class="flex flex-col gap-2">
+      <div class="p-2.5 rounded-lg bg-[#151722]/85 border border-primary/25 space-y-2">
+        <div class="flex items-start gap-2">
+          <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">flag</span>
+          <div class="min-w-0">
+            <div class="text-[12px] font-medium text-on-surface">Missing Sprint Goal</div>
+            <p class="text-[11px] text-on-surface-variant leading-snug mt-0.5">A clear sprint goal aligns the team on what matters most this cycle.</p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 text-[11px] font-medium transition-colors">
+            <span>Add Goal</span>
+            <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-2.5 rounded-lg bg-[#1c1a15]/85 border border-amber-500/25 space-y-2">
+        <div class="flex items-start gap-2">
+          <span class="material-symbols-outlined text-[16px] text-amber-300/90 mt-0.5 shrink-0">speed</span>
+          <div class="min-w-0">
+            <div class="text-[12px] font-medium text-on-surface">Contains Unestimated PBIs</div>
+            <p class="text-[11px] text-on-surface-variant leading-snug mt-0.5">2 PBIs (PBI-14, PBI-15) have no story points, which may skew burndown tracking.</p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 border border-amber-500/25 text-[11px] font-medium transition-colors">
+            <span>Review PBIs</span>
+            <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button id="guidance-toggle" type="button" aria-expanded="true" title="Guidance (2 items)" class="relative w-10 h-10 rounded-full bg-[#18191e]/95 hover:bg-[#232429] border border-amber-500/40 shadow-lg flex items-center justify-center text-amber-300/90 transition-all cursor-pointer">
+    <span class="material-symbols-outlined text-[18px]">tips_and_updates</span>
+    <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#1c1a15] font-mono text-[10px] font-semibold flex items-center justify-center shadow-sm">2</span>
+  </button>
+</div>
+<script>
+  (function () {
+    const widget = document.getElementById('guidance-widget');
+    const toggle = document.getElementById('guidance-toggle');
+    const popover = document.getElementById('guidance-popover');
+    if (!widget || !toggle || !popover) return;
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hidden = popover.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.addEventListener('click', (e) => {
+      if (!widget.contains(e.target)) {
+        popover.classList.add('hidden');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+</body></html>

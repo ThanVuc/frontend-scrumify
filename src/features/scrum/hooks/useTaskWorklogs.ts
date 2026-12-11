@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { GUIDANCE_QUERY_KEYS } from "@/shared/constants/queryKeys";
 import { createWorklog, deleteWorklog, updateWorklog } from "../api";
 import {
   SCRUM_QUERY_KEYS,
@@ -16,6 +17,11 @@ export const useTaskWorklogs = (
     if (projectId && taskId) {
       queryClient.invalidateQueries({
         queryKey: SCRUM_QUERY_KEYS.taskDetail(projectId, taskId),
+      });
+    }
+    if (projectId) {
+      queryClient.invalidateQueries({
+        queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
       });
     }
   };

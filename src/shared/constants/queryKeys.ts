@@ -1,3 +1,28 @@
 export const AUTH_QUERY_KEYS = {
   currentUser: ["auth", "current-user"] as const,
 };
+
+export const GUIDANCE_QUERY_KEYS = {
+  projectRoot: (projectId: string | undefined) =>
+    ["projects", projectId, "guidance"] as const,
+  projectGuidance: (
+    projectId: string | undefined,
+    scope: string,
+    entityId?: string,
+  ) => ["projects", projectId, "guidance", scope, entityId ?? null] as const,
+  starter: (projectId: string | undefined) =>
+    ["projects", projectId, "guidance", "starter"] as const,
+  warnings: (
+    projectId: string | undefined,
+    scope: string,
+    entityId?: string,
+  ) =>
+    [
+      "projects",
+      projectId,
+      "guidance",
+      "warnings",
+      scope,
+      entityId ?? null,
+    ] as const,
+};

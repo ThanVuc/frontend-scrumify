@@ -8,19 +8,26 @@ import {
   type CompleteDailyCheckinRequest,
 } from "../types";
 
-export const useCompleteDailyCheckin = () => {
+export const useCompleteDailyCheckin = (
+  projectId: string,
+  sprintId: string,
+) => {
   const { user } = useAuth();
 
   return useMutation({
     mutationFn: (data: CompleteDailyCheckinRequest) =>
-      completeTodayDailyCheckin(data),
+      completeTodayDailyCheckin(projectId, sprintId, data),
     onSuccess: (response) => {
-      markDailyCheckinCompletedInSession(user?.id, response.checkinDate);
+      markDailyCheckinCompletedInSession(
+        user?.id,
+        response.sprintId,
+        response.checkinDate,
+      );
       queryClient.invalidateQueries({
-        queryKey: DAILY_CHECKIN_QUERY_KEYS.today(user?.id),
+        queryKey: DAILY_CHECKIN_QUERY_KEYS.today(user?.id, projectId, sprintId),
       });
       queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: ["projects", projectId],
       });
     },
   });

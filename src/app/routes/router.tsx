@@ -2,12 +2,11 @@ import { createBrowserRouter } from "react-router-dom";
 
 import { ProtectedRoute } from "@/components/common";
 import { authRoutes } from "@/features/auth/router";
-import { DailyCheckinGuard } from "@/features/daily-checkin";
 import {
   scrumProjectRoutes,
   scrumRootRoutes,
 } from "@/features/scrum/router";
-import { RootLayout } from "../layouts";
+import { ProjectWorkspaceShell, RootLayout } from "../layouts";
 
 export const router = createBrowserRouter([
   {
@@ -18,7 +17,7 @@ export const router = createBrowserRouter([
         children: [
           ...scrumRootRoutes,
           {
-            element: <DailyCheckinGuard />,
+            element: <ProjectWorkspaceShell />,
             children: [...scrumProjectRoutes],
           },
         ],

@@ -5,18 +5,27 @@ import type {
   DailyCheckinTodayResponse,
 } from "../types";
 
-export const getTodayDailyCheckin =
-  async (): Promise<DailyCheckinTodayResponse> => {
-    const response = await apiClient("/daily-checkins/today");
-    return response.json();
-  };
+export const getTodayDailyCheckin = async (
+  projectId: string,
+  sprintId: string,
+): Promise<DailyCheckinTodayResponse> => {
+  const response = await apiClient(
+    `/projects/${projectId}/sprints/${sprintId}/daily-checkins/today`,
+  );
+  return response.json();
+};
 
 export const completeTodayDailyCheckin = async (
+  projectId: string,
+  sprintId: string,
   data: CompleteDailyCheckinRequest,
 ): Promise<DailyCheckinResponse> => {
-  const response = await apiClient("/daily-checkins/today/complete", {
-    method: "POST",
-    body: data,
-  });
+  const response = await apiClient(
+    `/projects/${projectId}/sprints/${sprintId}/daily-checkins/today/complete`,
+    {
+      method: "POST",
+      body: data,
+    },
+  );
   return response.json();
 };

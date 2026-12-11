@@ -646,5 +646,93 @@
       "updateRequired": "Vui lòng cập nhật trạng thái hoặc nhập số giờ trước khi lưu.",
       "customReasonRequired": "Vui lòng nhập ghi chú ngắn cho mục \"Khác\"."
     }
+  },
+  "guidance": {
+    "starter": {
+      "title": "Hướng dẫn khởi đầu",
+      "triggerAria": "Hướng dẫn khởi đầu ({{completed}}/{{total}} bước đã hoàn thành)",
+      "dismiss": "Ẩn vĩnh viễn",
+      "dismissTitle": "Ẩn hướng dẫn khởi đầu vĩnh viễn",
+      "defaultAction": "Đi tới",
+      "steps": {
+        "CREATE_PROJECT": {
+          "title": "Tạo dự án",
+          "description": "Không gian dự án và Product Backlog đã được khởi tạo.",
+          "action": "Xem"
+        },
+        "ADD_PBIS": {
+          "title": "Thêm PBI",
+          "description": "Thêm các Product Backlog Item cho tính năng, lỗi hoặc công việc kỹ thuật.",
+          "action": "Thêm PBI"
+        },
+        "BREAK_INTO_TASKS": {
+          "title": "Chia nhỏ thành Task",
+          "description": "Chia nhỏ PBI thành các Task cụ thể để thực thi.",
+          "action": "Xem Task"
+        },
+        "START_SPRINT": {
+          "title": "Bắt đầu Sprint",
+          "description": "Lập kế hoạch PBI và bắt đầu Sprint đầu tiên.",
+          "action": "Bắt đầu"
+        }
+      }
+    },
+    "detect": {
+      "title": "Gợi ý quy trình",
+      "triggerHealthyAria": "Gợi ý quy trình: Mọi thứ đều ổn",
+      "triggerWarningsAria": "Gợi ý quy trình: {{count}} cảnh báo",
+      "contextLabel": "Phạm vi: {{scope}}",
+      "healthyTitle": "Quy trình đang ổn định",
+      "healthyDescription": "Không có cảnh báo Scrum nào được phát hiện trong phạm vi này.",
+      "defaultAction": "Kiểm tra",
+      "scopes": {
+        "ALL": "Tất cả",
+        "SPRINT": "Sprint",
+        "PBI": "PBI",
+        "TASK": "Task"
+      },
+      "targetTypes": {
+        "PBI": "PBI",
+        "TASK": "TASK",
+        "SPRINT": "SPRINT"
+      },
+      "rules": {
+        "PBI_MISSING_STORY_POINTS": {
+          "title": "PBI chưa có story points",
+          "description": "Ước lượng story points để hỗ trợ lập kế hoạch Sprint và theo dõi velocity.",
+          "action": "Đặt điểm"
+        },
+        "PBI_NO_CHILD_TASKS": {
+          "title": "PBI trong Sprint chưa có Task con",
+          "description": "Hãy chia nhỏ PBI đã cam kết này thành các Task cụ thể để thực hiện.",
+          "action": "Thêm Task"
+        },
+        "TASK_MISSING_ASSIGNEE": {
+          "title": "Task chưa có người phụ trách",
+          "description": "Giao Task cho thành viên để rõ trách nhiệm trong Sprint đang chạy.",
+          "action": "Giao việc"
+        },
+        "TASK_MISSING_ESTIMATE": {
+          "title": "Task chưa có ước lượng giờ",
+          "description": "Nhập số giờ ước lượng để theo dõi tiến độ và năng lực thực hiện.",
+          "action": "Ước lượng"
+        },
+        "TASK_HOURS_EXCEED_ESTIMATE": {
+          "title": "Số giờ ghi nhận vượt ước lượng",
+          "description": "Tổng số giờ worklog đã vượt quá thời gian ước lượng của Task này.",
+          "action": "Xem lại"
+        },
+        "SPRINT_MISSING_GOAL": {
+          "title": "Sprint đang chạy chưa có Sprint Goal",
+          "description": "Một Sprint Goal rõ ràng giúp cả nhóm tập trung vào mục tiêu quan trọng nhất.",
+          "action": "Thêm mục tiêu"
+        },
+        "SPRINT_UNESTIMATED_PBIS": {
+          "title": "Sprint có PBI chưa ước lượng",
+          "description": "Một số PBI trong Sprint chưa có story points, có thể làm sai lệch biểu đồ burndown.",
+          "action": "Xem PBI"
+        }
+      }
+    }
   }
 }
