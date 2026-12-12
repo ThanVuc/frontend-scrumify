@@ -89,6 +89,7 @@ export const AddPbisToSprintBody = ({
   );
 
   const availablePbis = (backlog?.pbis ?? []).filter((pbi) => {
+    if (pbi.isLocked) return false;
     const pbiSprintId = pbi.sprint?.id ?? pbi.sprintId;
     if (!pbiSprintId) return true;
     if (pbiSprintId === sprintId) return false;

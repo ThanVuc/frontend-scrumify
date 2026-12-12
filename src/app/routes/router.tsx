@@ -1,12 +1,26 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, type RouteObject } from "react-router-dom";
 
 import { ProtectedRoute } from "@/components/common";
 import { authRoutes } from "@/features/auth/router";
+import { retrospectiveProjectRoutes } from "@/features/retrospective";
 import {
   scrumProjectRoutes,
   scrumRootRoutes,
 } from "@/features/scrum/router";
 import { ProjectWorkspaceShell, RootLayout } from "../layouts";
+
+const projectRoutesWithRetrospective: RouteObject[] = scrumProjectRoutes.map(
+  (route, index): RouteObject =>
+    index === 0 && !route.index
+      ? {
+          ...route,
+          children: [
+            ...(route.children ?? []),
+            ...retrospectiveProjectRoutes,
+          ],
+        }
+      : route,
+);
 
 export const router = createBrowserRouter([
   {
@@ -18,7 +32,7 @@ export const router = createBrowserRouter([
           ...scrumRootRoutes,
           {
             element: <ProjectWorkspaceShell />,
-            children: [...scrumProjectRoutes],
+            children: [...projectRoutesWithRetrospective],
           },
         ],
       },

@@ -26,3 +26,12 @@ export const GUIDANCE_QUERY_KEYS = {
       entityId ?? null,
     ] as const,
 };
+
+export const RETROSPECTIVE_QUERY_KEYS = {
+  projectRoot: (projectId: string | undefined) =>
+    ["projects", projectId, "retrospective"] as const,
+  sprintRetro: (projectId: string | undefined, sprintId: string | undefined) =>
+    ["projects", projectId, "retrospective", "sprint", sprintId] as const,
+  actionItems: (projectId: string | undefined, status = "ALL") =>
+    ["projects", projectId, "retrospective", "action-items", status] as const,
+};

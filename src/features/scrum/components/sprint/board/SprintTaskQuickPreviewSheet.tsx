@@ -48,17 +48,20 @@ import {
   normalizeTaskStatus,
   normalizeTaskWorkType,
 } from "../../task/TaskMetadataBadges";
+import { PbiLockedBadge } from "../../pbi/PbiMetadataBadges";
 import { TaskWorklogSection } from "../../task/detail/TaskWorklogSection";
 
 type QuickPreviewInlineHeaderProps = {
   task: TaskResponse;
   isUpdating: boolean;
+  isLocked?: boolean;
   onUpdate: (patch: UpdateTaskRequest) => Promise<void>;
 };
 
 const QuickPreviewInlineHeader = ({
   task,
   isUpdating,
+  isLocked = false,
   onUpdate,
 }: QuickPreviewInlineHeaderProps) => {
   const { t } = useTranslation();
@@ -147,6 +150,10 @@ const QuickPreviewInlineHeader = ({
             aria-label={t("task.fields.title")}
             className="w-full rounded-md border border-border bg-surface-inset px-2 py-1 text-base font-semibold leading-snug text-foreground outline-none focus:border-foreground/25"
           />
+        ) : isLocked ? (
+          <h2 className="w-full py-1 text-left text-base font-semibold leading-snug text-foreground">
+            {task.title}
+          </h2>
         ) : (
           <button
             type="button"
@@ -195,6 +202,19 @@ const QuickPreviewInlineHeader = ({
               {t("pbi.detail.descriptionEditHint")}
             </p>
           </div>
+        ) : isLocked ? (
+          <div className="block max-h-14 w-full overflow-y-auto py-1.5 text-left text-xs leading-relaxed">
+            {task.description ? (
+              <MarkdownContent
+                content={task.description}
+                className="text-xs text-foreground-secondary"
+              />
+            ) : (
+              <span className="italic text-muted-foreground/70">
+                {t("pbi.detail.descriptionPlaceholder")}
+              </span>
+            )}
+          </div>
         ) : (
           <div
             role="button"
@@ -231,6 +251,7 @@ type SprintTaskQuickPreviewSheetProps = {
   onOpenChange: (open: boolean) => void;
   projectId: string;
   taskId: string | null;
+  isLocked?: boolean;
   members: MemberDetail[];
   pbis: PbiResponse[];
 };
@@ -240,6 +261,7 @@ export const SprintTaskQuickPreviewSheet = ({
   onOpenChange,
   projectId,
   taskId,
+  isLocked = false,
   members,
   pbis,
 }: SprintTaskQuickPreviewSheetProps) => {
@@ -259,6 +281,8 @@ export const SprintTaskQuickPreviewSheet = ({
   const task = data?.task;
   const worklogs = data?.worklogs ?? [];
   const parentPbi = task ? pbis.find((item) => item.id === task.pbi.id) : null;
+  const effectiveIsLocked = isLocked || Boolean(parentPbi?.isLocked);
+  const isControlsDisabled = updateTaskMutation.isPending || effectiveIsLocked;
 
   const errorCode =
     error instanceof ApiError
@@ -328,7 +352,12 @@ export const SprintTaskQuickPreviewSheet = ({
         <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
           <div className="flex items-center gap-2">
             {task ? (
-              <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
+              <div className="flex items-center gap-2">
+                <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
+                {effectiveIsLocked && (
+                  <PbiLockedBadge lockedAt={parentPbi?.lockedAt} />
+                )}
+              </div>
             ) : (
               <Skeleton className="h-5 w-20 rounded-md bg-white/[0.06]" />
             )}
@@ -379,6 +408,7 @@ export const SprintTaskQuickPreviewSheet = ({
                 key={task.id}
                 task={task}
                 isUpdating={updateTaskMutation.isPending}
+                isLocked={effectiveIsLocked}
                 onUpdate={handleUpdate}
               />
 
@@ -394,7 +424,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updateTaskMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -444,7 +474,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updateTaskMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -491,7 +521,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updateTaskMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -578,7 +608,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     ) : (
                       <button
                         type="button"
-                        disabled={updateTaskMutation.isPending}
+                        disabled={isControlsDisabled}
                         onClick={startEditingEstimate}
                         className="flex w-full items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1.5 font-mono text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
                       >
@@ -597,7 +627,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updateTaskMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -644,7 +674,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     </span>
                     <DatePicker
                       value={task.startDate ?? null}
-                      disabled={updateTaskMutation.isPending}
+                      disabled={isControlsDisabled}
                       onChange={(next) =>
                         void handleUpdate({ startDate: next })
                       }
@@ -663,7 +693,7 @@ export const SprintTaskQuickPreviewSheet = ({
                     </span>
                     <DatePicker
                       value={task.dueDate ?? null}
-                      disabled={updateTaskMutation.isPending}
+                      disabled={isControlsDisabled}
                       onChange={(next) => void handleUpdate({ dueDate: next })}
                       placeholder={t("task.fields.selectDate")}
                       clearLabel={t("task.fields.clearDate")}

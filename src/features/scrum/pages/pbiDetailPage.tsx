@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LockIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ApiErrorState } from "@/components/common";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { ApiError } from "@/shared/types/error";
 import { ScrumCommentsSection } from "../components/comment/ScrumCommentsSection";
 import { PbiInlineContent } from "../components/pbi/detail/PbiInlineContent";
+import { PbiLinkedPbisSection } from "../components/pbi/detail/PbiLinkedPbisSection";
 import { PbiPropertiesPanel } from "../components/pbi/detail/PbiPropertiesPanel";
 import { PbiTasksSection } from "../components/pbi/detail/PbiTasksSection";
 import { SprintTaskQuickPreviewSheet } from "../components/sprint/board/SprintTaskQuickPreviewSheet";
@@ -122,23 +125,51 @@ export const PbiDetailPage = () => {
   }
 
   const { pbi, tasks } = detail;
+  const isLocked = Boolean(pbi.isLocked);
 
   return (
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <div className="min-w-0 flex-1 space-y-6">
+          {isLocked && (
+            <Alert className="border-amber-500/30 bg-amber-500/10 text-amber-200">
+              <LockIcon className="text-amber-400" />
+              <AlertTitle className="text-amber-300">
+                {t("pbi.locked.bannerTitle")}
+              </AlertTitle>
+              <AlertDescription className="text-amber-200/80">
+                {t("pbi.locked.bannerDescription")}
+              </AlertDescription>
+            </Alert>
+          )}
+
           <PbiInlineContent
             key={pbi.id}
             pbi={pbi}
             isUpdating={updatePbiMutation.isPending}
+            isLocked={isLocked}
             onUpdate={handleUpdate}
           />
 
           <PbiTasksSection
             projectId={projectId}
             tasks={tasks}
-            onAddTask={() => setIsCreateTaskOpen(true)}
+            isLocked={isLocked}
+            onAddTask={() => {
+              if (!isLocked) setIsCreateTaskOpen(true);
+            }}
             onSelectTask={setSelectedTaskId}
+          />
+
+          <PbiLinkedPbisSection
+            projectId={projectId}
+            currentPbiId={pbi.id}
+            isLocked={isLocked}
+            linkedPbis={detail.linkedPbis ?? []}
+            isUpdating={updatePbiMutation.isPending}
+            onUpdateLinkedPbis={(linkedPbiIds) =>
+              handleUpdate({ linkedPbiIds })
+            }
           />
 
           <ScrumCommentsSection
@@ -157,7 +188,7 @@ export const PbiDetailPage = () => {
         />
       </div>
 
-      {project && (
+      {project && !isLocked && (
         <CreateTaskDialog
           open={isCreateTaskOpen}
           onOpenChange={setIsCreateTaskOpen}
@@ -173,6 +204,7 @@ export const PbiDetailPage = () => {
         }}
         projectId={projectId}
         taskId={selectedTaskId}
+        isLocked={isLocked}
         members={project?.members ?? []}
         pbis={[pbi]}
       />

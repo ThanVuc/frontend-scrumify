@@ -30,12 +30,12 @@ export const CreateTaskForm = ({
   const { data: backlog, isLoading: isPbisLoading } = useProjectPbis(
     project.id,
   );
-  const allPbis = backlog?.pbis ?? [];
+  const unlockedPbis = (backlog?.pbis ?? []).filter((item) => !item.isLocked);
   const availablePbis = sprintId
-    ? allPbis.filter(
+    ? unlockedPbis.filter(
         (item) => (item.sprint?.id ?? item.sprintId) === sprintId,
       )
-    : allPbis;
+    : unlockedPbis;
 
   const { form, createTaskMutation, createMore, setCreateMore } =
     useCreateTaskForm({

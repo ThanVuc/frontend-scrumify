@@ -5,8 +5,10 @@ import {
   Outlet,
   useLocation,
   useNavigate,
+  useOutletContext,
   useParams,
 } from "react-router-dom";
+import type { ProjectOutletContext } from "@/shared/types/projectContext";
 import { LanguageSwitcher } from "@/components/common";
 import {
   Breadcrumb,
@@ -45,6 +47,7 @@ export const ProjectLayout = () => {
   }>();
   const location = useLocation();
   const navigate = useNavigate();
+  const parentContext = useOutletContext<Partial<ProjectOutletContext> | null>();
 
   const projectId = id ?? "";
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
@@ -173,7 +176,7 @@ export const ProjectLayout = () => {
           </div>
         </header>
         <main className="flex-1 p-6">
-          <Outlet />
+          <Outlet context={{ ...parentContext, project }} />
         </main>
       </SidebarInset>
 

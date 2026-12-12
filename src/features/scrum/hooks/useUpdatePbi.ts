@@ -17,6 +17,11 @@ export const useUpdatePbi = (projectId?: string) => {
       queryClient.invalidateQueries({
         queryKey: SCRUM_QUERY_KEYS.pbiDetail(variables.pbiId),
       });
+      if (variables.data.linkedPbiIds !== undefined) {
+        queryClient.invalidateQueries({
+          queryKey: ["pbis"],
+        });
+      }
       queryClient.invalidateQueries({
         queryKey: SCRUM_QUERY_KEYS.epicsRoot,
       });

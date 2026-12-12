@@ -44,6 +44,8 @@
     "sprints": "Sprints",
     "activeSprint": "Active Sprint",
     "allSprints": "All Sprints",
+    "retrospective": "Retrospective",
+    "actionItems": "Action Items",
     "backToProjects": "Back to Projects",
     "notifications": "Notifications",
     "projectFallback": "Project"
@@ -229,6 +231,24 @@
       "updateError": "Unable to save changes. Please try again.",
       "openSprint": "Open sprint",
       "openEpic": "Open epic"
+    },
+    "locked": {
+      "badge": "Locked",
+      "bannerTitle": "This PBI is locked",
+      "bannerDescription": "Completed PBIs from finished Sprints are read-only and cannot be edited, assigned to another Sprint, or have tasks/outgoing links modified.",
+      "lockedAt": "Locked on {{date}}",
+      "taskBannerDescription": "This task is read-only because its parent PBI is locked."
+    },
+    "links": {
+      "title": "Linked PBIs",
+      "addLink": "Link PBI",
+      "searchPlaceholder": "Search PBIs by code or title...",
+      "empty": "No linked PBIs yet.",
+      "noCandidates": "No available PBIs to link.",
+      "outgoing": "Links to",
+      "incoming": "Linked from",
+      "unlink": "Remove link",
+      "unlinkAria": "Unlink {{code}}"
     }
   },
   "epic": {
@@ -489,6 +509,7 @@
       "planAndActivateSprint": "Plan & activate",
       "startSprint": "Start sprint",
       "completeSprint": "Complete sprint",
+      "retrospective": "Retrospective",
       "viewSummary": "View summary",
       "activeSprintExistsHint": "Complete the current active sprint before starting another."
     },
@@ -558,6 +579,8 @@
       "newEpicSubtitle": "Group related PBIs into an epic",
       "addPbis": "Add PBIs to sprint",
       "addPbisSubtitle": "Select backlog items for this sprint",
+      "retroFeedback": "Retro feedback",
+      "retroFeedbackSubtitle": "Share anonymous sprint reflection",
       "filterAssignee": "Assignee",
       "allAssignees": "All assignees",
       "filterPbis": "PBIs",
@@ -608,7 +631,8 @@
       },
       "hierarchy": "Hierarchy",
       "collapseHeader": "Collapse sprint header",
-      "expandHeader": "Expand sprint header"
+      "expandHeader": "Expand sprint header",
+      "completeSprintLockedTooltip": "Every member has to submit a retro item before completing the sprint."
     },
     "validation": {
       "nameRequired": "Sprint name is required.",
@@ -766,6 +790,128 @@
           "description": "Some PBIs in this Sprint have no story points, which may skew burndown tracking.",
           "action": "Review PBIs"
         }
+      }
+    }
+  },
+  "retrospective": {
+    "pageTitle": "Retrospective · {{sprintName}}",
+    "anonymousBadge": "Anonymous",
+    "loadErrorTitle": "Unable to load retrospective",
+    "submissionProgress": "{{submitted}} of {{total}} members submitted",
+    "viewActionItems": "Action Items",
+    "backToSprints": "All Sprints",
+    "status": {
+      "COLLECTING": "Collecting",
+      "COMPLETED": "Completed"
+    },
+    "form": {
+      "modalTitle": "Sprint Reflection",
+      "anonymityTitle": "Anonymous Reflection",
+      "anonymityDescription": "Your identity is hidden from teammates and the Manager.",
+      "wentWellTitle": "What went well?",
+      "wentWellHint": "What did our team do well during this Sprint?",
+      "wentWellPlaceholder": "- Share what worked well for the team...",
+      "needsImprovementTitle": "What needs improvement?",
+      "needsImprovementHint": "What should our team improve?",
+      "needsImprovementPlaceholder": "- Share concrete areas we can improve next Sprint...",
+      "supportsMultipleBullets": "Supports multiple bullet points",
+      "oneSubmissionRequired": "One submission per member · Required to continue",
+      "addPoint": "Add point",
+      "removePoint": "Remove point",
+      "validationTitle": "Reflection incomplete",
+      "validationError": "Please enter at least one non-empty point for both \"What went well?\" and \"What needs improvement?\".",
+      "submit": "Submit Reflection",
+      "submitting": "Submitting...",
+      "submitSuccessTitle": "Reflection submitted",
+      "submitSuccessDescription": "Your anonymous feedback has been recorded for this Sprint.",
+      "submitErrorTitle": "Failed to submit reflection",
+      "alreadySubmittedTitle": "Already submitted",
+      "alreadySubmittedDescription": "You have already submitted your reflection for this Sprint.",
+      "addOnePointPerItem": "Add one point per item",
+      "wentWellAddPlaceholder": "Add an item that went well...",
+      "needsImprovementAddPlaceholder": "Add an item to improve...",
+      "pressPrefix": "Press",
+      "toSaveSuffix": "to save",
+      "viewRetrospective": "View Retrospective"
+    },
+    "waitingTeam": {
+      "title": "Thanks for submitting your reflection!",
+      "description": "{{submitted}} of {{total}} project members have submitted. The retrospective review will unlock once everyone has submitted."
+    },
+    "waitingOwner": {
+      "title": "All team reflections are in",
+      "description": "Waiting for the Project Owner to review reflections and define Action Items."
+    },
+    "gate": {
+      "allReflectionsSubmitted": "All {{submitted}}/{{total}} reflections submitted",
+      "startRetroQuestion": "Start Sprint Retrospective for {{sprintName}}?",
+      "readyTitle": "All reflections submitted",
+      "readyDescription": "Review anonymous team feedback and optionally define Action Items for the next Sprint.",
+      "skippedTitle": "Retrospective skipped for this Sprint",
+      "skippedDescription": "You chose to skip the retrospective wizard for now. You can still start it anytime before closing the Sprint.",
+      "yesStartRetro": "Yes, Start Retrospective",
+      "skipForThisSprint": "No, Skip for this Sprint",
+      "startButton": "Start Retrospective",
+      "resumeButton": "Start Retrospective Anyway",
+      "skipButton": "Skip Retrospective"
+    },
+    "wizard": {
+      "modalTitle": "Sprint Retrospective",
+      "step1Title": "Review Reflections",
+      "step2Title": "Define Action Items",
+      "stepActive": "Active",
+      "stepCompleted": "Completed",
+      "stepUpcoming": "Upcoming",
+      "clickPlusHint": "Click + on any record to add an Action Item",
+      "optionalActionItemsHint": "Creating Action Items is optional. You can finish the retrospective without adding any.",
+      "step1Badge": "Step 1 · Review & Reflect",
+      "step2Badge": "Step 2 · Define Action Items",
+      "step1Hint": "Review what went well this Sprint alongside previous improvement commitments.",
+      "step2Hint": "Dismiss duplicates and optionally add concrete Action Items to improvement points.",
+      "wentWellColumnTitle": "What went well (This Sprint)",
+      "needsImprovementColumnTitle": "What needs improvement (This Sprint)",
+      "previousRetroTitle": "Previous Sprint Retro",
+      "noPreviousRetro": "No previous completed Sprint retrospective found.",
+      "emptyWentWell": "No active \"What went well\" items remaining.",
+      "emptyNeedsImprovement": "No active \"What needs improvement\" items remaining.",
+      "dismissItem": "Dismiss item",
+      "addActionItem": "Add Action Item",
+      "removeActionItem": "Remove Action Item",
+      "nextStep": "Next: Define Action Items",
+      "prevStep": "Back",
+      "finish": "Finish Retrospective",
+      "completing": "Finishing...",
+      "completedTitle": "Retrospective completed",
+      "completedDescription": "Retrospective summary and Action Items have been saved.",
+      "actionErrorTitle": "Retrospective action failed",
+      "actionError": "Unable to complete the requested retrospective action."
+    },
+    "actionItem": {
+      "titlePlaceholder": "Action item title / description...",
+      "descriptionPlaceholder": "Optional details or acceptance criteria...",
+      "selectAssignee": "Assign member",
+      "dueDatePlaceholder": "Due date (optional)",
+      "addSubmit": "Add",
+      "saveActionItem": "Save Action Item",
+      "validationError": "Title and assignee are required.",
+      "createdTitle": "Action Item added",
+      "createdDescription": "Action Item has been linked to this improvement point.",
+      "createErrorTitle": "Failed to add Action Item",
+      "createError": "Unable to create Action Item. Please try again."
+    },
+    "actionItemsPage": {
+      "title": "Retrospective Action Items",
+      "subtitle": "Track team improvement commitments across Sprints.",
+      "loadErrorTitle": "Unable to load Action Items",
+      "emptyTitle": "No Action Items found",
+      "emptyDescription": "Action Items created during Sprint Retrospectives will appear here.",
+      "toggleErrorTitle": "Failed to update Action Item",
+      "toggleError": "Unable to update Action Item status.",
+      "toggleAria": "Toggle completion for {{title}}",
+      "filters": {
+        "ALL": "All",
+        "OPEN": "Open",
+        "DONE": "Done"
       }
     }
   }

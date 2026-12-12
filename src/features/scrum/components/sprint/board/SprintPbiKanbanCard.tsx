@@ -14,7 +14,10 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { PbiPriority, PbiResponse } from "../../../types";
-import { normalizePbiPriority } from "../../pbi/PbiMetadataBadges";
+import {
+  PbiLockedBadge,
+  normalizePbiPriority,
+} from "../../pbi/PbiMetadataBadges";
 
 const CARD_PRIORITY_STYLE = {
   LOW: {
@@ -107,6 +110,7 @@ export const SprintPbiKanbanCard = ({
             />
             <span>{pbi.code}</span>
           </span>
+          {pbi.isLocked && <PbiLockedBadge compact lockedAt={pbi.lockedAt} />}
 
           <Tooltip>
             <TooltipTrigger
@@ -217,6 +221,7 @@ export const DraggableSprintPbiKanbanCard = ({
   const { ref, isDragging } = useDraggable({
     id: pbi.id,
     type: "pbi-item",
+    disabled: Boolean(pbi.isLocked),
   });
 
   return (

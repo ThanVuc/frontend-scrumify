@@ -9,6 +9,7 @@ type TaskInlineContentProps = {
   projectId: string;
   task: TaskResponse;
   isUpdating: boolean;
+  isLocked?: boolean;
   onUpdate: (data: UpdateTaskRequest) => Promise<void>;
 };
 
@@ -16,6 +17,7 @@ export const TaskInlineContent = ({
   projectId,
   task,
   isUpdating,
+  isLocked = false,
   onUpdate,
 }: TaskInlineContentProps) => {
   const { t } = useTranslation();
@@ -105,6 +107,10 @@ export const TaskInlineContent = ({
               aria-label={t("task.fields.title")}
               className="min-w-0 flex-1 rounded-lg border border-border bg-surface-inset px-2.5 py-1 text-xl font-semibold tracking-tight text-foreground outline-none focus:border-foreground/25"
             />
+          ) : isLocked ? (
+            <h1 className="min-w-0 flex-1 truncate py-1 text-left text-xl font-semibold tracking-tight text-foreground">
+              {task.title}
+            </h1>
           ) : (
             <button
               type="button"
@@ -171,6 +177,19 @@ export const TaskInlineContent = ({
           <p className="text-[11px] text-muted-foreground">
             {t("pbi.detail.descriptionEditHint")}
           </p>
+        </div>
+      ) : isLocked ? (
+        <div className="block max-h-64 w-full overflow-y-auto py-2 text-left text-sm leading-relaxed">
+          {task.description ? (
+            <MarkdownContent
+              content={task.description}
+              className="text-foreground-secondary"
+            />
+          ) : (
+            <span className="text-muted-foreground/70">
+              {t("pbi.detail.descriptionPlaceholder")}
+            </span>
+          )}
         </div>
       ) : (
         <div

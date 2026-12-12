@@ -3,17 +3,22 @@ import { useTranslation } from "react-i18next";
 import {
   BookmarkPlusIcon,
   CalendarIcon,
+  CheckCircle2Icon,
   CheckSquareIcon,
   ChevronDownIcon,
   ChevronUpIcon,
   FlagIcon,
+  InfoIcon,
   LayersIcon,
   ListChecksIcon,
+  Loader2Icon,
+  LockIcon,
+  MessageSquareQuoteIcon,
   PlusIcon,
   UserIcon,
   XIcon,
 } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useOutletContext, useParams } from "react-router-dom";
 import { ApiErrorState } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,6 +26,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -35,6 +41,7 @@ import { CLIENT_ERROR_CODE } from "@/shared/constants";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { ApiError } from "@/shared/types/error";
+import type { ProjectOutletContext } from "@/shared/types/projectContext";
 import { CreateEpicDialog } from "../components/epic/CreateEpicDialog";
 import { CreatePbiDialog } from "../components/pbi/CreatePbiDialog";
 import { AddPbisToSprintDialog } from "../components/sprint/AddPbisToSprintDialog";
@@ -61,10 +68,12 @@ import {
   useProjectSprints,
   useProjectTasks,
   useUpdatePbi,
+  useUpdateSprintStatus,
   useUpdateTask,
 } from "../hooks";
 import {
   SPRINT_STATUS,
+  SPRINT_STATUS_ACTION,
   TASK_STATUS,
   type PbiResponse,
   type TaskResponse,
@@ -115,6 +124,10 @@ export const ActiveSprintPage = () => {
   const { id } = useParams<{ id: string }>();
   const projectId = id ?? "";
   const { user: currentUser } = useAuth();
+  const outletContext = useOutletContext<Partial<ProjectOutletContext> | null>();
+  const isRetroAllSubmitted = Boolean(
+    outletContext?.activeSprintRetroAllSubmitted,
+  );
 
   const { getParam, setParams } = useUrlFilters();
 
@@ -166,6 +179,7 @@ export const ActiveSprintPage = () => {
 
   const updateTaskMutation = useUpdateTask(id);
   const updatePbiMutation = useUpdatePbi(id);
+  const updateSprintStatusMutation = useUpdateSprintStatus(projectId);
 
   const {
     data: tasksData,
@@ -197,6 +211,33 @@ export const ActiveSprintPage = () => {
           : t("task.detail.updateError");
       toast.add({
         title: t("task.detail.updateErrorTitle"),
+        description,
+        type: "error",
+      });
+    }
+  };
+
+  const handleCompleteSprint = async () => {
+    if (!activeSprintId || !isRetroAllSubmitted) return;
+    try {
+      await updateSprintStatusMutation.mutateAsync({
+        sprintId: activeSprintId,
+        data: { action: SPRINT_STATUS_ACTION.COMPLETE },
+      });
+      toast.add({
+        title: t("sprint.statusToast.completedTitle"),
+        description: t("sprint.statusToast.completedDescription", {
+          name: activeSprintName,
+        }),
+        type: "success",
+      });
+    } catch (err) {
+      const description =
+        err instanceof ApiError && err.message
+          ? err.message
+          : t("sprint.statusToast.errorDescription");
+      toast.add({
+        title: t("sprint.statusToast.errorTitle"),
         description,
         type: "error",
       });
@@ -337,6 +378,46 @@ export const ActiveSprintPage = () => {
     );
   }
 
+  const completeSprintControl = isRetroAllSubmitted ? (
+    <Button
+      type="button"
+      variant="outline"
+      disabled={updateSprintStatusMutation.isPending}
+      onClick={() => void handleCompleteSprint()}
+      className="h-7 gap-1.5 rounded-md border-border bg-surface px-2.5 text-xs font-medium text-foreground-secondary hover:border-foreground/20 hover:bg-surface-elevated hover:text-foreground disabled:opacity-40"
+    >
+      {updateSprintStatusMutation.isPending ? (
+        <Loader2Icon className="size-3.5 animate-spin" />
+      ) : (
+        <CheckCircle2Icon className="size-3.5 text-emerald-400" />
+      )}
+      <span>{t("sprint.actions.completeSprint")}</span>
+    </Button>
+  ) : (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            aria-disabled="true"
+            className="inline-flex h-7 cursor-not-allowed items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
+          />
+        }
+      >
+        <LockIcon className="size-3.5 text-amber-400" />
+        <span>{t("sprint.actions.completeSprint")}</span>
+      </TooltipTrigger>
+      <TooltipContent
+        side="top"
+        align="end"
+        className="max-w-72 items-start gap-2 py-2"
+      >
+        <InfoIcon className="mt-0.5 size-3.5 shrink-0 text-amber-400" />
+        <span>{t("sprint.board.completeSprintLockedTooltip")}</span>
+      </TooltipContent>
+    </Tooltip>
+  );
+
   const newActionMenu = (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -412,6 +493,21 @@ export const ActiveSprintPage = () => {
             </div>
           </div>
         </DropdownMenuItem>
+        <DropdownMenuSeparator className="my-1" />
+        <DropdownMenuItem
+          onClick={() => outletContext?.onOpenActiveSprintRetroFeedback?.()}
+          className="flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-xs text-foreground-secondary focus:bg-foreground/[0.06] focus:text-foreground"
+        >
+          <MessageSquareQuoteIcon className="mt-0.5 size-4 shrink-0 text-amber-400" />
+          <div className="min-w-0">
+            <div className="font-medium text-foreground">
+              {t("sprint.board.retroFeedback")}
+            </div>
+            <div className="text-[11px] text-muted-foreground">
+              {t("sprint.board.retroFeedbackSubtitle")}
+            </div>
+          </div>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -451,6 +547,7 @@ export const ActiveSprintPage = () => {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            {completeSprintControl}
             {newActionMenu}
             <Tooltip>
               <TooltipTrigger
@@ -720,6 +817,7 @@ export const ActiveSprintPage = () => {
 
         {isHeaderCollapsed && (
           <div className="ml-auto flex items-center gap-1.5">
+            {completeSprintControl}
             {newActionMenu}
             <Tooltip>
               <TooltipTrigger

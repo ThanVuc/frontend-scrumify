@@ -9,6 +9,7 @@ import { PbiStatusBadge, PbiStatusIcon } from "../PbiMetadataBadges";
 type PbiTasksSectionProps = {
   projectId: string;
   tasks: PbiTaskItem[];
+  isLocked?: boolean;
   onAddTask: () => void;
   onSelectTask: (taskId: string) => void;
 };
@@ -16,6 +17,7 @@ type PbiTasksSectionProps = {
 export const PbiTasksSection = ({
   projectId,
   tasks,
+  isLocked = false,
   onAddTask,
   onSelectTask,
 }: PbiTasksSectionProps) => {
@@ -37,8 +39,9 @@ export const PbiTasksSection = ({
           type="button"
           variant="outline"
           size="sm"
+          disabled={isLocked}
           onClick={onAddTask}
-          className="h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3 py-1 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
+          className="h-auto gap-1.5 rounded-full border-border bg-white/[0.04] px-3 py-1 text-xs font-medium text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
         >
           <PlusIcon className="size-3.5" />
           {t("pbi.detail.addTask")}

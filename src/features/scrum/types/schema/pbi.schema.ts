@@ -41,5 +41,6 @@ export const updatePbiSchema = z.object({
   status: pbiStatusSchema.optional(),
   sprintId: z.string().nullable().optional(),
   moveToTop: z.boolean().optional(),
+  linkedPbiIds: z.array(z.string()).optional(),
   archived: z.boolean().optional(),
 });

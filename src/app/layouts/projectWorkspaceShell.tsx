@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Outlet, useLocation, useParams } from "react-router-dom";
 import { DailyCheckinGuard } from "@/features/daily-checkin";
 import {
@@ -5,6 +6,10 @@ import {
   GuidanceFloatingWidget,
   type GuidanceScope,
 } from "@/features/guidance";
+import {
+  RetroFeedbackModal,
+  useSprintRetrospective,
+} from "@/features/retrospective";
 import { useProjectDetail } from "@/features/scrum";
 
 type RouteGuidanceContext = {
@@ -45,9 +50,14 @@ export const ProjectWorkspaceShell = () => {
     taskId?: string;
   }>();
   const location = useLocation();
+  const [isRetroFeedbackOpen, setIsRetroFeedbackOpen] = useState(false);
   const { data: project } = useProjectDetail(id);
 
   const activeSprintId = project?.activeSprint?.id;
+  const { data: activeSprintRetro } = useSprintRetrospective(
+    id,
+    activeSprintId,
+  );
   const routeContext = resolveRouteGuidanceContext(
     location.pathname,
     { pbiId, taskId },
@@ -56,8 +66,25 @@ export const ProjectWorkspaceShell = () => {
 
   return (
     <>
-      <Outlet />
+      <Outlet
+        context={{
+          activeSprintRetroAllSubmitted: Boolean(
+            activeSprintRetro?.submissionProgress.allSubmitted,
+          ),
+          onOpenActiveSprintRetroFeedback: activeSprintId
+            ? () => setIsRetroFeedbackOpen(true)
+            : undefined,
+        }}
+      />
       <DailyCheckinGuard projectId={id} sprintId={activeSprintId} />
+      {id && activeSprintId && (
+        <RetroFeedbackModal
+          open={isRetroFeedbackOpen}
+          onOpenChange={setIsRetroFeedbackOpen}
+          projectId={id}
+          sprintId={activeSprintId}
+        />
+      )}
       {id && (
         <GuidanceFloatingWidget
           projectId={id}

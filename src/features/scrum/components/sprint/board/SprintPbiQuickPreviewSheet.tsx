@@ -38,6 +38,7 @@ import type {
 import {
   PBI_PRIORITY_OPTIONS,
   PBI_STATUS_OPTIONS,
+  PbiLockedBadge,
   PbiStatusIcon,
   normalizePbiPriority,
   normalizePbiStatus,
@@ -46,12 +47,14 @@ import {
 type QuickPreviewPbiInlineHeaderProps = {
   pbi: PbiResponse;
   isUpdating: boolean;
+  isLocked?: boolean;
   onUpdate: (patch: UpdatePbiRequest) => Promise<void>;
 };
 
 const QuickPreviewPbiInlineHeader = ({
   pbi,
   isUpdating,
+  isLocked = false,
   onUpdate,
 }: QuickPreviewPbiInlineHeaderProps) => {
   const { t } = useTranslation();
@@ -140,6 +143,10 @@ const QuickPreviewPbiInlineHeader = ({
             aria-label={t("task.fields.title")}
             className="w-full rounded-md border border-border bg-surface-inset px-2 py-1 text-base font-semibold leading-snug text-foreground outline-none focus:border-foreground/25"
           />
+        ) : isLocked ? (
+          <h2 className="w-full py-1 text-left text-base font-semibold leading-snug text-foreground">
+            {pbi.title}
+          </h2>
         ) : (
           <button
             type="button"
@@ -187,6 +194,19 @@ const QuickPreviewPbiInlineHeader = ({
             <p className="text-[11px] text-muted-foreground">
               {t("pbi.detail.descriptionEditHint")}
             </p>
+          </div>
+        ) : isLocked ? (
+          <div className="block max-h-14 w-full overflow-y-auto py-1.5 text-left text-xs leading-relaxed">
+            {pbi.description ? (
+              <MarkdownContent
+                content={pbi.description}
+                className="text-xs text-foreground-secondary"
+              />
+            ) : (
+              <span className="italic text-muted-foreground/70">
+                {t("pbi.detail.descriptionPlaceholder")}
+              </span>
+            )}
           </div>
         ) : (
           <div
@@ -250,6 +270,8 @@ export const SprintPbiQuickPreviewSheet = ({
   const pointsCancelledRef = useRef(false);
 
   const pbi = data?.pbi;
+  const isLocked = Boolean(pbi?.isLocked);
+  const isControlsDisabled = updatePbiMutation.isPending || isLocked;
   const tasks = data?.tasks ?? [];
 
   const errorCode =
@@ -326,13 +348,16 @@ export const SprintPbiQuickPreviewSheet = ({
         <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
           <div className="flex items-center gap-2">
             {pbi ? (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-xs font-medium text-foreground">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-info"
-                />
-                {pbi.code}
-              </span>
+              <>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-xs font-medium text-foreground">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-info"
+                  />
+                  {pbi.code}
+                </span>
+                {isLocked && <PbiLockedBadge lockedAt={pbi.lockedAt} />}
+              </>
             ) : (
               <Skeleton className="h-5 w-20 rounded-md bg-white/[0.06]" />
             )}
@@ -383,6 +408,7 @@ export const SprintPbiQuickPreviewSheet = ({
                 key={pbi.id}
                 pbi={pbi}
                 isUpdating={updatePbiMutation.isPending}
+                isLocked={isLocked}
                 onUpdate={handleUpdate}
               />
 
@@ -398,7 +424,7 @@ export const SprintPbiQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updatePbiMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -448,7 +474,7 @@ export const SprintPbiQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updatePbiMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -525,7 +551,7 @@ export const SprintPbiQuickPreviewSheet = ({
                     ) : (
                       <button
                         type="button"
-                        disabled={updatePbiMutation.isPending}
+                        disabled={isControlsDisabled}
                         onClick={startEditingPoints}
                         className="flex w-full items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1.5 font-mono text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
                       >
@@ -542,7 +568,7 @@ export const SprintPbiQuickPreviewSheet = ({
                     </span>
                     <DropdownMenu>
                       <DropdownMenuTrigger
-                        disabled={updatePbiMutation.isPending}
+                        disabled={isControlsDisabled}
                         render={
                           <button
                             type="button"
@@ -606,8 +632,9 @@ export const SprintPbiQuickPreviewSheet = ({
                       type="button"
                       size="xs"
                       variant="outline"
+                      disabled={isLocked}
                       onClick={() => onAddTask(pbi.id)}
-                      className="h-6 gap-1 rounded-md border-border bg-surface-elevated px-2 text-[11px] text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground"
+                      className="h-6 gap-1 rounded-md border-border bg-surface-elevated px-2 text-[11px] text-foreground-secondary hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
                     >
                       <PlusIcon className="size-3" />
                       <span>{t("pbi.detail.addTask")}</span>

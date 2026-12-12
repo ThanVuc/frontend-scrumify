@@ -8,6 +8,7 @@ import {
   ClockIcon,
   GaugeIcon,
   LayersIcon,
+  LockIcon,
   RefreshCwIcon,
   SignalHighIcon,
   UserIcon,
@@ -32,6 +33,7 @@ import type {
 import {
   PBI_PRIORITY_OPTIONS,
   PBI_STATUS_OPTIONS,
+  PbiLockedBadge,
   PbiStatusIcon,
   normalizePbiPriority,
   normalizePbiStatus,
@@ -77,6 +79,8 @@ export const PbiPropertiesPanel = ({
 
   const normalizedStatus = normalizePbiStatus(pbi.status);
   const normalizedPriority = normalizePbiPriority(pbi.priority);
+  const isLocked = Boolean(pbi.isLocked);
+  const isControlsDisabled = isUpdating || isLocked;
 
   const sprintOptionsMap = new Map<string, SprintSummary>();
   if (pbi.sprint) {
@@ -147,7 +151,7 @@ export const PbiPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -188,7 +192,7 @@ export const PbiPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -263,7 +267,7 @@ export const PbiPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -343,7 +347,7 @@ export const PbiPropertiesPanel = ({
           ) : (
             <button
               type="button"
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               onClick={startEditingPoints}
               className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-elevated px-2.5 py-1 font-mono text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
             >
@@ -372,7 +376,7 @@ export const PbiPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -436,6 +440,22 @@ export const PbiPropertiesPanel = ({
             {formatShortDate(pbi.updatedAt, locale)}
           </span>
         </div>
+        {isLocked && (
+          <div className="flex items-center justify-between gap-2 text-muted-foreground">
+            <span className="inline-flex items-center gap-2">
+              <LockIcon className="size-3.5 text-amber-400" />
+              {t("pbi.locked.badge")}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <PbiLockedBadge lockedAt={pbi.lockedAt} />
+              {pbi.lockedAt && (
+                <span className="font-mono text-foreground-subtle">
+                  {formatShortDate(pbi.lockedAt, locale)}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="border-t border-border pt-3">
@@ -443,7 +463,7 @@ export const PbiPropertiesPanel = ({
           type="button"
           variant="outline"
           size="sm"
-          disabled={isUpdating}
+          disabled={isControlsDisabled}
           onClick={onArchive}
           className="h-auto w-full justify-center gap-1.5 rounded-lg border-destructive/30 bg-destructive/10 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/20 hover:text-destructive"
         >

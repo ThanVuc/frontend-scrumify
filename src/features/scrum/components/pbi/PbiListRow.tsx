@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PbiResponse } from "../../types";
 import {
+  PbiLockedBadge,
   PbiPriorityBadge,
   PbiStatusBadge,
   PbiStatusIcon,
@@ -79,6 +80,7 @@ export const PbiListRow = ({
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2 sm:pl-3">
+          {pbi.isLocked && <PbiLockedBadge lockedAt={pbi.lockedAt} />}
           <PbiStatusBadge status={pbi.status} />
           <PbiPriorityBadge priority={pbi.priority} />
           <span className="min-w-12 text-right font-mono text-xs text-muted-foreground">
@@ -88,7 +90,7 @@ export const PbiListRow = ({
             type="button"
             variant="ghost"
             size="icon-xs"
-            disabled={isMovingToTop}
+            disabled={isMovingToTop || Boolean(pbi.isLocked)}
             title={t("pbi.list.moveToTop")}
             aria-label={t("pbi.list.moveToTopAria", { code: pbi.code })}
             onClick={(event) => {

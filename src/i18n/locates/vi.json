@@ -44,6 +44,8 @@
     "sprints": "Sprints",
     "activeSprint": "Sprint hiện tại",
     "allSprints": "Tất cả Sprints",
+    "retrospective": "Retrospective",
+    "actionItems": "Action Items",
     "backToProjects": "Quay lại Dự án",
     "notifications": "Thông báo",
     "projectFallback": "Dự án"
@@ -229,6 +231,24 @@
       "updateError": "Không thể lưu thay đổi. Vui lòng thử lại.",
       "openSprint": "Mở sprint",
       "openEpic": "Mở epic"
+    },
+    "locked": {
+      "badge": "Đã khóa",
+      "bannerTitle": "PBI này đã bị khóa",
+      "bannerDescription": "Các PBI đã hoàn thành từ Sprint đã kết thúc chỉ có thể xem và không thể chỉnh sửa, gán sang Sprint khác, hay thay đổi task/liên kết đi.",
+      "lockedAt": "Khóa ngày {{date}}",
+      "taskBannerDescription": "Task này chỉ có thể xem vì PBI cha đã bị khóa."
+    },
+    "links": {
+      "title": "PBI liên kết",
+      "addLink": "Liên kết PBI",
+      "searchPlaceholder": "Tìm PBI theo mã hoặc tiêu đề...",
+      "empty": "Chưa có PBI liên kết nào.",
+      "noCandidates": "Không có PBI khả dụng để liên kết.",
+      "outgoing": "Liên kết tới",
+      "incoming": "Được liên kết từ",
+      "unlink": "Gỡ liên kết",
+      "unlinkAria": "Gỡ liên kết {{code}}"
     }
   },
   "epic": {
@@ -489,6 +509,7 @@
       "planAndActivateSprint": "Lập kế hoạch & kích hoạt",
       "startSprint": "Bắt đầu sprint",
       "completeSprint": "Hoàn thành sprint",
+      "retrospective": "Retrospective",
       "viewSummary": "Xem tổng kết",
       "activeSprintExistsHint": "Hãy hoàn thành sprint đang chạy trước khi bắt đầu sprint khác."
     },
@@ -558,6 +579,8 @@
       "newEpicSubtitle": "Nhóm các PBI liên quan vào một epic",
       "addPbis": "Thêm PBI vào sprint",
       "addPbisSubtitle": "Chọn mục backlog cho sprint này",
+      "retroFeedback": "Phản hồi Retro",
+      "retroFeedbackSubtitle": "Chia sẻ phản hồi sprint ẩn danh",
       "filterAssignee": "Người thực hiện",
       "allAssignees": "Tất cả người thực hiện",
       "filterPbis": "PBI",
@@ -608,7 +631,8 @@
       },
       "hierarchy": "Phân cấp",
       "collapseHeader": "Thu gọn tiêu đề sprint",
-      "expandHeader": "Mở rộng tiêu đề sprint"
+      "expandHeader": "Mở rộng tiêu đề sprint",
+      "completeSprintLockedTooltip": "Mỗi thành viên phải gửi phản hồi retrospective trước khi hoàn thành sprint."
     },
     "validation": {
       "nameRequired": "Tên sprint là bắt buộc.",
@@ -766,6 +790,128 @@
           "description": "Một số PBI trong Sprint chưa có story points, có thể làm sai lệch biểu đồ burndown.",
           "action": "Xem PBI"
         }
+      }
+    }
+  },
+  "retrospective": {
+    "pageTitle": "Retrospective · {{sprintName}}",
+    "anonymousBadge": "Ẩn danh",
+    "loadErrorTitle": "Không thể tải Retrospective",
+    "submissionProgress": "{{submitted}} / {{total}} thành viên đã gửi",
+    "viewActionItems": "Action Items",
+    "backToSprints": "Tất cả Sprints",
+    "status": {
+      "COLLECTING": "Đang thu thập",
+      "COMPLETED": "Đã hoàn thành"
+    },
+    "form": {
+      "modalTitle": "Phản hồi Sprint",
+      "anonymityTitle": "Đóng góp ẩn danh",
+      "anonymityDescription": "Danh tính của bạn được ẩn hoàn toàn với đồng đội và Quản lý dự án.",
+      "wentWellTitle": "Điều gì đã làm tốt?",
+      "wentWellHint": "Nhóm chúng ta đã làm tốt điều gì trong Sprint này?",
+      "wentWellPlaceholder": "- Chia sẻ những điểm làm tốt của nhóm...",
+      "needsImprovementTitle": "Điều gì cần cải thiện?",
+      "needsImprovementHint": "Nhóm chúng ta nên cải thiện điều gì?",
+      "needsImprovementPlaceholder": "- Chia sẻ những điểm cụ thể cần cải thiện cho Sprint tới...",
+      "supportsMultipleBullets": "Hỗ trợ nhiều gạch đầu dòng",
+      "oneSubmissionRequired": "Mỗi thành viên gửi 1 lần · Bắt buộc để tiếp tục",
+      "addPoint": "Thêm ý",
+      "removePoint": "Xóa ý",
+      "validationTitle": "Thiếu nội dung phản hồi",
+      "validationError": "Vui lòng nhập ít nhất một ý hợp lệ cho cả \"Điều gì đã làm tốt?\" và \"Điều gì cần cải thiện?\".",
+      "submit": "Gửi phản hồi",
+      "submitting": "Đang gửi...",
+      "submitSuccessTitle": "Đã gửi phản hồi",
+      "submitSuccessDescription": "Đóng góp ẩn danh của bạn đã được ghi nhận cho Sprint này.",
+      "submitErrorTitle": "Gửi phản hồi thất bại",
+      "alreadySubmittedTitle": "Đã gửi trước đó",
+      "alreadySubmittedDescription": "Bạn đã gửi phản hồi cho Sprint này rồi.",
+      "addOnePointPerItem": "Thêm từng ý một",
+      "wentWellAddPlaceholder": "Thêm một điểm đã làm tốt...",
+      "needsImprovementAddPlaceholder": "Thêm một điểm cần cải thiện...",
+      "pressPrefix": "Nhấn",
+      "toSaveSuffix": "để lưu",
+      "viewRetrospective": "Xem Retrospective"
+    },
+    "waitingTeam": {
+      "title": "Cảm ơn bạn đã gửi phản hồi!",
+      "description": "{{submitted}} / {{total}} thành viên đã hoàn thành. Phần tổng hợp sẽ mở khi tất cả thành viên gửi xong."
+    },
+    "waitingOwner": {
+      "title": "Tất cả thành viên đã gửi phản hồi",
+      "description": "Đang chờ Chủ dự án rà soát phản hồi và tạo Action Items."
+    },
+    "gate": {
+      "allReflectionsSubmitted": "Đã đủ {{submitted}}/{{total}} phản hồi",
+      "startRetroQuestion": "Bắt đầu Sprint Retrospective cho {{sprintName}}?",
+      "readyTitle": "Tất cả phản hồi đã sẵn sàng",
+      "readyDescription": "Rà soát phản hồi ẩn danh của nhóm và tùy chọn tạo Action Items cho Sprint tiếp theo.",
+      "skippedTitle": "Đã bỏ qua Retrospective cho Sprint này",
+      "skippedDescription": "Bạn đã chọn bỏ qua Retrospective. Bạn vẫn có thể bắt đầu lại bất cứ lúc nào trước khi đóng Sprint.",
+      "yesStartRetro": "Có, Bắt đầu Retrospective",
+      "skipForThisSprint": "Không, Bỏ qua Sprint này",
+      "startButton": "Bắt đầu Retrospective",
+      "resumeButton": "Vẫn bắt đầu Retrospective",
+      "skipButton": "Bỏ qua Retrospective"
+    },
+    "wizard": {
+      "modalTitle": "Sprint Retrospective",
+      "step1Title": "Rà soát phản hồi",
+      "step2Title": "Tạo Action Items",
+      "stepActive": "Đang mở",
+      "stepCompleted": "Hoàn tất",
+      "stepUpcoming": "Tiếp theo",
+      "clickPlusHint": "Nhấn + trên bất kỳ mục nào để thêm Action Item",
+      "optionalActionItemsHint": "Tạo Action Items là tùy chọn. Bạn có thể hoàn tất Retrospective mà không cần thêm.",
+      "step1Badge": "Bước 1 · Rà soát & Đối chiếu",
+      "step2Badge": "Bước 2 · Tạo Action Items",
+      "step1Hint": "Xem lại điểm làm tốt của Sprint này cùng các cam kết cải thiện từ Sprint trước.",
+      "step2Hint": "Loại bỏ các ý trùng lặp và thêm Action Items cụ thể cho từng điểm cần cải thiện.",
+      "wentWellColumnTitle": "Điều đã làm tốt (Sprint này)",
+      "needsImprovementColumnTitle": "Điều cần cải thiện (Sprint này)",
+      "previousRetroTitle": "Retro Sprint trước",
+      "noPreviousRetro": "Chưa có Retrospective đã hoàn thành ở Sprint trước.",
+      "emptyWentWell": "Không còn mục \"Điều đã làm tốt\" nào.",
+      "emptyNeedsImprovement": "Không còn mục \"Điều cần cải thiện\" nào.",
+      "dismissItem": "Loại bỏ mục này",
+      "addActionItem": "Thêm Action Item",
+      "removeActionItem": "Xóa Action Item",
+      "nextStep": "Tiếp theo: Tạo Action Items",
+      "prevStep": "Quay lại",
+      "finish": "Hoàn tất Retrospective",
+      "completing": "Đang hoàn tất...",
+      "completedTitle": "Đã hoàn tất Retrospective",
+      "completedDescription": "Tổng kết Retrospective và Action Items đã được lưu.",
+      "actionErrorTitle": "Thao tác Retrospective thất bại",
+      "actionError": "Không thể thực hiện thao tác yêu cầu."
+    },
+    "actionItem": {
+      "titlePlaceholder": "Tiêu đề / mô tả Action Item...",
+      "descriptionPlaceholder": "Chi tiết thêm hoặc tiêu chí hoàn thành (tùy chọn)...",
+      "selectAssignee": "Chọn người phụ trách",
+      "dueDatePlaceholder": "Hạn hoàn thành (tùy chọn)",
+      "addSubmit": "Thêm",
+      "saveActionItem": "Lưu Action Item",
+      "validationError": "Tiêu đề và người phụ trách là bắt buộc.",
+      "createdTitle": "Đã thêm Action Item",
+      "createdDescription": "Action Item đã được gắn với điểm cần cải thiện này.",
+      "createErrorTitle": "Thêm Action Item thất bại",
+      "createError": "Không thể tạo Action Item. Vui lòng thử lại."
+    },
+    "actionItemsPage": {
+      "title": "Retrospective Action Items",
+      "subtitle": "Theo dõi các cam kết cải thiện của nhóm qua các Sprint.",
+      "loadErrorTitle": "Không thể tải Action Items",
+      "emptyTitle": "Chưa có Action Item nào",
+      "emptyDescription": "Các Action Item được tạo trong Sprint Retrospective sẽ hiển thị tại đây.",
+      "toggleErrorTitle": "Cập nhật Action Item thất bại",
+      "toggleError": "Không thể cập nhật trạng thái Action Item.",
+      "toggleAria": "Đánh dấu hoàn thành cho {{title}}",
+      "filters": {
+        "ALL": "Tất cả",
+        "OPEN": "Đang mở",
+        "DONE": "Hoàn thành"
       }
     }
   }

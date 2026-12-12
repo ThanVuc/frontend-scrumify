@@ -62,6 +62,7 @@ type TaskPropertiesPanelProps = {
   worklogs: WorklogResponse[];
   project?: ProjectDetailResponse;
   isUpdating: boolean;
+  isLocked?: boolean;
   onUpdate: (data: UpdateTaskRequest) => Promise<void>;
   onArchive: () => void;
 };
@@ -72,11 +73,13 @@ export const TaskPropertiesPanel = ({
   worklogs,
   project,
   isUpdating,
+  isLocked = false,
   onUpdate,
   onArchive,
 }: TaskPropertiesPanelProps) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
+  const isControlsDisabled = isUpdating || isLocked;
 
   const [isEditingEstimate, setIsEditingEstimate] = useState(false);
   const [estimateDraft, setEstimateDraft] = useState(
@@ -92,7 +95,9 @@ export const TaskPropertiesPanel = ({
 
   const members = project?.members ?? [];
   const { data: backlog } = useProjectPbis(projectId);
-  const pbis = backlog?.pbis ?? [];
+  const pbis = (backlog?.pbis ?? []).filter(
+    (item) => !item.isLocked || item.id === task.pbi.id,
+  );
 
   const startEditingEstimate = () => {
     estimateCancelledRef.current = false;
@@ -145,7 +150,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -186,7 +191,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -225,7 +230,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -317,7 +322,7 @@ export const TaskPropertiesPanel = ({
           ) : (
             <button
               type="button"
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               onClick={startEditingEstimate}
               className="inline-flex items-center gap-1 rounded-md border border-border bg-surface-elevated px-2.5 py-1 font-mono text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground disabled:opacity-50"
             >
@@ -336,7 +341,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -378,7 +383,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <Switch
             checked={Boolean(task.isDebt)}
-            disabled={isUpdating}
+            disabled={isControlsDisabled}
             onCheckedChange={(checked) => onUpdate({ isDebt: checked })}
           />
         </div>
@@ -398,7 +403,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              disabled={isUpdating}
+              disabled={isControlsDisabled}
               render={
                 <button
                   type="button"
@@ -464,7 +469,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DatePicker
             value={task.startDate ?? null}
-            disabled={isUpdating}
+            disabled={isControlsDisabled}
             onChange={(next) => onUpdate({ startDate: next })}
             placeholder={t("task.fields.selectDate")}
             clearLabel={t("task.fields.clearDate")}
@@ -481,7 +486,7 @@ export const TaskPropertiesPanel = ({
           </span>
           <DatePicker
             value={task.dueDate ?? null}
-            disabled={isUpdating}
+            disabled={isControlsDisabled}
             onChange={(next) => onUpdate({ dueDate: next })}
             placeholder={t("task.fields.selectDate")}
             clearLabel={t("task.fields.clearDate")}
@@ -541,7 +546,7 @@ export const TaskPropertiesPanel = ({
           type="button"
           variant="outline"
           size="sm"
-          disabled={isUpdating}
+          disabled={isControlsDisabled}
           onClick={onArchive}
           className="h-auto w-full justify-center gap-1.5 rounded-lg border-destructive/30 bg-destructive/10 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/20 hover:text-destructive"
         >

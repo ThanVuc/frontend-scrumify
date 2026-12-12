@@ -4,6 +4,7 @@ import {
   CircleDashedIcon,
   CircleDotIcon,
   ClockIcon,
+  LockIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -132,6 +133,47 @@ export const PbiStatusBadge = ({ status }: { status: string }) => {
     >
       <span aria-hidden="true" className={cn("size-1.5 rounded-full", style.dot)} />
       {t(style.labelKey)}
+    </span>
+  );
+};
+
+export const PbiLockedBadge = ({
+  lockedAt,
+  compact = false,
+  className,
+}: {
+  lockedAt?: string | null;
+  compact?: boolean;
+  className?: string;
+}) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
+
+  let title = t("pbi.locked.badge");
+  if (lockedAt) {
+    const parsed = new Date(lockedAt);
+    if (!Number.isNaN(parsed.getTime())) {
+      const formatted = new Intl.DateTimeFormat(locale, {
+        month: "short",
+        day: "2-digit",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(parsed);
+      title = t("pbi.locked.lockedAt", { date: formatted });
+    }
+  }
+
+  return (
+    <span
+      title={title}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-400 whitespace-nowrap",
+        compact && "px-1.5",
+        className,
+      )}
+    >
+      <LockIcon className="size-3 shrink-0" />
+      {!compact && <span>{t("pbi.locked.badge")}</span>}
     </span>
   );
 };

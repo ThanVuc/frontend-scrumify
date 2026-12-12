@@ -29,6 +29,9 @@ export const useUpdateSprintStatus = (projectId: string) => {
         queryKey: SCRUM_QUERY_KEYS.projectPbisRoot(projectId),
       });
       queryClient.invalidateQueries({
+        queryKey: ["pbis"],
+      });
+      queryClient.invalidateQueries({
         queryKey: SCRUM_QUERY_KEYS.projectTasksRoot(projectId),
       });
       queryClient.invalidateQueries({

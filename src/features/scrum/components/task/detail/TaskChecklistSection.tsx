@@ -18,12 +18,14 @@ type TaskChecklistSectionProps = {
   projectId: string;
   taskId: string;
   checklists: ChecklistResponse[];
+  isLocked?: boolean;
 };
 
 export const TaskChecklistSection = ({
   projectId,
   taskId,
   checklists,
+  isLocked = false,
 }: TaskChecklistSectionProps) => {
   const { t } = useTranslation();
   const { createMutation, updateMutation, deleteMutation } =
@@ -175,7 +177,7 @@ export const TaskChecklistSection = ({
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <button
                     type="button"
-                    disabled={Boolean(busyId)}
+                    disabled={isLocked || Boolean(busyId)}
                     onClick={() => handleToggle(item)}
                     aria-label={item.name}
                     className="shrink-0"
@@ -209,6 +211,17 @@ export const TaskChecklistSection = ({
                       }}
                       className="w-full rounded border border-foreground/25 bg-surface-inset px-2 py-0.5 text-xs text-foreground outline-none"
                     />
+                  ) : isLocked ? (
+                    <span
+                      className={cn(
+                        "min-w-0 flex-1 truncate text-left text-xs",
+                        item.isDone
+                          ? "text-muted-foreground line-through"
+                          : "text-foreground",
+                      )}
+                    >
+                      {item.name}
+                    </span>
                   ) : (
                     <button
                       type="button"
@@ -226,7 +239,7 @@ export const TaskChecklistSection = ({
                   )}
                 </div>
 
-                {!isEditing && (
+                {!isEditing && !isLocked && (
                   <button
                     type="button"
                     disabled={Boolean(busyId)}
@@ -249,41 +262,43 @@ export const TaskChecklistSection = ({
           );
         })}
 
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-surface/60 px-3 py-2 focus-within:border-accent/50">
-            {createMutation.isPending ? (
-              <Loader2Icon className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
-            ) : (
-              <PlusIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            )}
-            <input
-              type="text"
-              value={newItemName}
-              disabled={createMutation.isPending}
-              onFocus={() => setIsAddFocused(true)}
-              onBlur={() => setIsAddFocused(false)}
-              onChange={(event) => setNewItemName(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleCreate();
-                } else if (event.key === "Escape") {
-                  event.preventDefault();
-                  setNewItemName("");
-                  event.currentTarget.blur();
-                }
-              }}
-              placeholder={t("task.checklist.addPlaceholder")}
-              className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
-            />
-          </div>
+        {!isLocked && (
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-surface/60 px-3 py-2 focus-within:border-accent/50">
+              {createMutation.isPending ? (
+                <Loader2Icon className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+              ) : (
+                <PlusIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              )}
+              <input
+                type="text"
+                value={newItemName}
+                disabled={createMutation.isPending}
+                onFocus={() => setIsAddFocused(true)}
+                onBlur={() => setIsAddFocused(false)}
+                onChange={(event) => setNewItemName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    handleCreate();
+                  } else if (event.key === "Escape") {
+                    event.preventDefault();
+                    setNewItemName("");
+                    event.currentTarget.blur();
+                  }
+                }}
+                placeholder={t("task.checklist.addPlaceholder")}
+                className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
+              />
+            </div>
 
-          {isAddFocused && (
-            <p className="pl-1 text-[11px] text-muted-foreground">
-              {t("task.checklist.addHint")}
-            </p>
-          )}
-        </div>
+            {isAddFocused && (
+              <p className="pl-1 text-[11px] text-muted-foreground">
+                {t("task.checklist.addHint")}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

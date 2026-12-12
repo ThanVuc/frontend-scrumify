@@ -61,7 +61,26 @@ export interface PbiResponse {
   createdBy: UserSummary;
   createdAt: string;
   updatedAt: string;
+  isLocked?: boolean;
+  lockedAt?: string | null;
   archivedAt?: string | null;
+}
+
+export type PbiLinkDirection = "OUTGOING" | "INCOMING";
+
+export interface PbiLinkedSummary {
+  id: string;
+  code: string;
+  title: string;
+  status: PbiStatus | string;
+  isLocked?: boolean;
+}
+
+export interface PbiLinkItem {
+  id: string;
+  direction: PbiLinkDirection | string;
+  pbi: PbiLinkedSummary;
+  createdAt: string;
 }
 
 export interface BacklogResponse {
@@ -88,4 +107,5 @@ export interface PbiDetailResponse {
   pbi: PbiResponse;
   tasks: PbiTaskItem[];
   comments?: CommentResponse[];
+  linkedPbis?: PbiLinkItem[];
 }

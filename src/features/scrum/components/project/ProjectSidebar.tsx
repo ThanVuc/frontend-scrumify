@@ -5,6 +5,7 @@ import {
   CalendarIcon,
   ChevronDownIcon,
   CirclePlayIcon,
+  ClipboardCheckIcon,
   Columns3Icon,
   LayoutGridIcon,
   LayersIcon,
@@ -51,8 +52,17 @@ export const getProjectSectionTitleKey = (
   if (pathname === `${basePath}/sprints/active`) {
     return "projectNav.activeSprint" as const;
   }
+  if (
+    pathname.startsWith(`${basePath}/sprints/`) &&
+    pathname.endsWith("/retrospective")
+  ) {
+    return "projectNav.retrospective" as const;
+  }
   if (pathname === `${basePath}/sprints`) {
     return "projectNav.allSprints" as const;
+  }
+  if (pathname.startsWith(`${basePath}/retrospective/action-items`)) {
+    return "projectNav.actionItems" as const;
   }
 
   return "projectNav.overview" as const;
@@ -113,6 +123,11 @@ export const ProjectSidebar = ({
       title: t("projectNav.allSprints"),
       path: `${basePath}/sprints`,
       icon: Columns3Icon,
+    },
+    {
+      title: t("projectNav.actionItems"),
+      path: `${basePath}/retrospective/action-items`,
+      icon: ClipboardCheckIcon,
     },
   ];
 

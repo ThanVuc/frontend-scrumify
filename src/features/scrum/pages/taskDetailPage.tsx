@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
+import { LockIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ApiErrorState } from "@/components/common";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
@@ -9,7 +11,12 @@ import { ScrumCommentsSection } from "../components/comment/ScrumCommentsSection
 import { TaskChecklistSection } from "../components/task/detail/TaskChecklistSection";
 import { TaskInlineContent } from "../components/task/detail/TaskInlineContent";
 import { TaskPropertiesPanel } from "../components/task/detail/TaskPropertiesPanel";
-import { useProjectDetail, useTaskDetail, useUpdateTask } from "../hooks";
+import {
+  usePbiDetail,
+  useProjectDetail,
+  useTaskDetail,
+  useUpdateTask,
+} from "../hooks";
 import type { UpdateTaskRequest } from "../types";
 
 export const TaskDetailPage = () => {
@@ -29,6 +36,7 @@ export const TaskDetailPage = () => {
     refetch,
   } = useTaskDetail(id, taskId);
   const updateTaskMutation = useUpdateTask(id);
+  const { data: parentPbiDetail } = usePbiDetail(detail?.task.pbi.id);
 
   const errorCode =
     error instanceof ApiError
@@ -117,16 +125,30 @@ export const TaskDetailPage = () => {
   }
 
   const { task, checklists, worklogs, comments } = detail;
+  const isParentPbiLocked = Boolean(parentPbiDetail?.pbi.isLocked);
 
   return (
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <div className="min-w-0 flex-1 space-y-6">
+          {isParentPbiLocked && (
+            <Alert className="border-amber-500/30 bg-amber-500/10 text-amber-200">
+              <LockIcon className="text-amber-400" />
+              <AlertTitle className="text-amber-300">
+                {t("pbi.locked.bannerTitle")}
+              </AlertTitle>
+              <AlertDescription className="text-amber-200/80">
+                {t("pbi.locked.taskBannerDescription")}
+              </AlertDescription>
+            </Alert>
+          )}
+
           <TaskInlineContent
             key={task.id}
             projectId={projectId}
             task={task}
             isUpdating={updateTaskMutation.isPending}
+            isLocked={isParentPbiLocked}
             onUpdate={handleUpdate}
           />
 
@@ -134,6 +156,7 @@ export const TaskDetailPage = () => {
             projectId={projectId}
             taskId={task.id}
             checklists={checklists}
+            isLocked={isParentPbiLocked}
           />
 
           <ScrumCommentsSection
@@ -149,6 +172,7 @@ export const TaskDetailPage = () => {
           worklogs={worklogs}
           project={project}
           isUpdating={updateTaskMutation.isPending}
+          isLocked={isParentPbiLocked}
           onUpdate={handleUpdate}
           onArchive={handleArchive}
         />
