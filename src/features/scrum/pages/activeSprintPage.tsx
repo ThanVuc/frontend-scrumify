@@ -19,7 +19,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { Link, useOutletContext, useParams } from "react-router-dom";
-import { ApiErrorState } from "@/components/common";
+import { ApiErrorState, ConfirmDialog } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -151,6 +151,7 @@ export const ActiveSprintPage = () => {
   const [isCreateEpicOpen, setIsCreateEpicOpen] = useState(false);
   const [isAddPbisOpen, setIsAddPbisOpen] = useState(false);
   const [isHeaderCollapsed, setIsHeaderCollapsed] = useState(true);
+  const [isCompleteConfirmOpen, setIsCompleteConfirmOpen] = useState(false);
 
   const { data: project, isLoading: isProjectLoading } = useProjectDetail(id);
   const { data: sprintsData, isLoading: isSprintsLoading } =
@@ -383,7 +384,7 @@ export const ActiveSprintPage = () => {
       type="button"
       variant="outline"
       disabled={updateSprintStatusMutation.isPending}
-      onClick={() => void handleCompleteSprint()}
+      onClick={() => setIsCompleteConfirmOpen(true)}
       className="h-7 gap-1.5 rounded-md border-border bg-surface px-2.5 text-xs font-medium text-foreground-secondary hover:border-foreground/20 hover:bg-surface-elevated hover:text-foreground disabled:opacity-40"
     >
       {updateSprintStatusMutation.isPending ? (
@@ -950,6 +951,21 @@ export const ActiveSprintPage = () => {
           />
         </>
       )}
+
+      <ConfirmDialog
+        open={isCompleteConfirmOpen}
+        onOpenChange={setIsCompleteConfirmOpen}
+        title={t("sprint.actions.completeConfirmTitle", {
+          name: activeSprintName,
+        })}
+        description={t("sprint.actions.completeConfirmDescription")}
+        confirmLabel={t("sprint.actions.completeSprint")}
+        isLoading={updateSprintStatusMutation.isPending}
+        onConfirm={async () => {
+          await handleCompleteSprint();
+          setIsCompleteConfirmOpen(false);
+        }}
+      />
     </div>
   );
 };

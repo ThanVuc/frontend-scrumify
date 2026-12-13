@@ -1,4 +1,5 @@
 export { ApiErrorState } from "./apiErrorState";
+export { ConfirmDialog } from "./confirmDialog";
 export { EmptySearchState } from "./emptySearchState";
 export { InfiniteScrollSentinel } from "./infiniteScrollSentinel";
 export { H1 } from "./typography";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
-import { ApiErrorState } from "@/components/common";
+import { ApiErrorState, ConfirmDialog } from "@/components/common";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { CLIENT_ERROR_CODE } from "@/shared/constants";
@@ -23,6 +23,7 @@ export const EpicDetailPage = () => {
 
   const [isAddPbisOpen, setIsAddPbisOpen] = useState(false);
   const [unlinkingPbiId, setUnlinkingPbiId] = useState<string | null>(null);
+  const [isArchiveConfirmOpen, setIsArchiveConfirmOpen] = useState(false);
 
   const {
     data: epic,
@@ -176,9 +177,23 @@ export const EpicDetailPage = () => {
         <EpicPropertiesPanel
           epic={epic}
           isArchiving={updateEpicMutation.isPending}
-          onArchive={handleArchive}
+          onArchive={() => setIsArchiveConfirmOpen(true)}
         />
       </div>
+
+      <ConfirmDialog
+        open={isArchiveConfirmOpen}
+        onOpenChange={setIsArchiveConfirmOpen}
+        title={t("epic.detail.archiveConfirmTitle", { code: epic.code })}
+        description={t("epic.detail.archiveConfirmDescription")}
+        confirmLabel={t("epic.detail.archive")}
+        variant="destructive"
+        isLoading={updateEpicMutation.isPending}
+        onConfirm={async () => {
+          await handleArchive();
+          setIsArchiveConfirmOpen(false);
+        }}
+      />
 
       <AddPbisToEpicDialog
         open={isAddPbisOpen}

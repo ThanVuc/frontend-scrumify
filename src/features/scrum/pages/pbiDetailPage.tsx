@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LockIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ApiErrorState } from "@/components/common";
+import { ApiErrorState, ConfirmDialog } from "@/components/common";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
@@ -27,6 +27,7 @@ export const PbiDetailPage = () => {
   const backlogPath = `/projects/${projectId}/pbis`;
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const [isArchiveConfirmOpen, setIsArchiveConfirmOpen] = useState(false);
 
   const { data: project } = useProjectDetail(id);
   const {
@@ -184,9 +185,23 @@ export const PbiDetailPage = () => {
           project={project}
           isUpdating={updatePbiMutation.isPending}
           onUpdate={handleUpdate}
-          onArchive={handleArchive}
+          onArchive={() => setIsArchiveConfirmOpen(true)}
         />
       </div>
+
+      <ConfirmDialog
+        open={isArchiveConfirmOpen}
+        onOpenChange={setIsArchiveConfirmOpen}
+        title={t("pbi.detail.archiveConfirmTitle", { code: pbi.code })}
+        description={t("pbi.detail.archiveConfirmDescription")}
+        confirmLabel={t("pbi.detail.archive")}
+        variant="destructive"
+        isLoading={updatePbiMutation.isPending}
+        onConfirm={async () => {
+          await handleArchive();
+          setIsArchiveConfirmOpen(false);
+        }}
+      />
 
       {project && !isLocked && (
         <CreateTaskDialog

@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CalendarIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { ApiErrorState, EmptySearchState } from "@/components/common";
+import {
+  ApiErrorState,
+  ConfirmDialog,
+  EmptySearchState,
+} from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -90,6 +94,10 @@ export const SprintListPage = () => {
     search: debouncedSearch.trim() || undefined,
   });
   const updateStatusMutation = useUpdateSprintStatus(projectId);
+  const [pendingStatusAction, setPendingStatusAction] = useState<{
+    sprint: SprintResponse;
+    action: (typeof SPRINT_STATUS_ACTION)[keyof typeof SPRINT_STATUS_ACTION];
+  } | null>(null);
 
   const errorCode =
     error instanceof ApiError
@@ -335,10 +343,16 @@ export const SprintListPage = () => {
                   onEdit={setEditingSprint}
                   onPlan={setPlanningSprint}
                   onStart={(item) =>
-                    void handleStatusAction(item, SPRINT_STATUS_ACTION.START)
+                    setPendingStatusAction({
+                      sprint: item,
+                      action: SPRINT_STATUS_ACTION.START,
+                    })
                   }
                   onComplete={(item) =>
-                    void handleStatusAction(item, SPRINT_STATUS_ACTION.COMPLETE)
+                    setPendingStatusAction({
+                      sprint: item,
+                      action: SPRINT_STATUS_ACTION.COMPLETE,
+                    })
                   }
                 />
               ))}
@@ -379,6 +393,41 @@ export const SprintListPage = () => {
           />
         </>
       )}
+
+      <ConfirmDialog
+        open={Boolean(pendingStatusAction)}
+        onOpenChange={(open) => {
+          if (!open) setPendingStatusAction(null);
+        }}
+        title={
+          pendingStatusAction?.action === SPRINT_STATUS_ACTION.COMPLETE
+            ? t("sprint.actions.completeConfirmTitle", {
+                name: pendingStatusAction.sprint.name,
+              })
+            : t("sprint.actions.startConfirmTitle", {
+                name: pendingStatusAction?.sprint.name ?? "",
+              })
+        }
+        description={
+          pendingStatusAction?.action === SPRINT_STATUS_ACTION.COMPLETE
+            ? t("sprint.actions.completeConfirmDescription")
+            : t("sprint.actions.startConfirmDescription")
+        }
+        confirmLabel={
+          pendingStatusAction?.action === SPRINT_STATUS_ACTION.COMPLETE
+            ? t("sprint.actions.completeSprint")
+            : t("sprint.actions.startSprint")
+        }
+        isLoading={updateStatusMutation.isPending}
+        onConfirm={async () => {
+          if (!pendingStatusAction) return;
+          await handleStatusAction(
+            pendingStatusAction.sprint,
+            pendingStatusAction.action,
+          );
+          setPendingStatusAction(null);
+        }}
+      />
     </div>
   );
 };

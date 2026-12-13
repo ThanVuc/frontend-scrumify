@@ -231,7 +231,9 @@
       "updateErrorTitle": "Cập nhật PBI thất bại",
       "updateError": "Không thể lưu thay đổi. Vui lòng thử lại.",
       "openSprint": "Mở sprint",
-      "openEpic": "Mở epic"
+      "openEpic": "Mở epic",
+      "archiveConfirmTitle": "Lưu trữ {{code}}?",
+      "archiveConfirmDescription": "PBI này sẽ được lưu trữ và ẩn khỏi backlog cũng như các sprint. Hành động này không thể hoàn tác."
     },
     "locked": {
       "badge": "Đã khóa",
@@ -309,7 +311,9 @@
       "loadErrorTitle": "Không thể tải thông tin Epic",
       "backToEpics": "Quay lại Epics",
       "updateErrorTitle": "Cập nhật Epic thất bại",
-      "updateError": "Không thể lưu thay đổi. Vui lòng thử lại."
+      "updateError": "Không thể lưu thay đổi. Vui lòng thử lại.",
+      "archiveConfirmTitle": "Lưu trữ {{code}}?",
+      "archiveConfirmDescription": "Epic này sẽ được lưu trữ và ẩn khỏi danh sách epic. Hành động này không thể hoàn tác."
     },
     "addPbis": {
       "headerTitle": "Thêm PBI vào Epic",
@@ -429,6 +433,8 @@
       "archivedDescription": "Đã lưu trữ {{code}}.",
       "updateErrorTitle": "Cập nhật task thất bại",
       "updateError": "Không thể lưu thay đổi. Vui lòng thử lại.",
+      "archiveConfirmTitle": "Lưu trữ {{code}}?",
+      "archiveConfirmDescription": "Task này sẽ được lưu trữ và ẩn khỏi mọi danh sách và bảng công việc. Hành động này không thể hoàn tác.",
       "loadErrorTitle": "Không thể tải task",
       "backToTasks": "Quay lại danh sách Task"
     },
@@ -510,6 +516,10 @@
       "planAndActivateSprint": "Lập kế hoạch & kích hoạt",
       "startSprint": "Bắt đầu sprint",
       "completeSprint": "Hoàn thành sprint",
+      "completeConfirmTitle": "Hoàn thành {{name}}?",
+      "completeConfirmDescription": "Hoàn thành sprint này sẽ khóa tất cả PBI đã hoàn thành (DONE) và đưa các PBI chưa xong về backlog. Hành động này chỉ thực hiện một lần.",
+      "startConfirmTitle": "Bắt đầu {{name}}?",
+      "startConfirmDescription": "Bắt đầu sprint này sẽ biến nó thành sprint đang hoạt động của dự án. Hành động này chỉ thực hiện một lần.",
       "retrospective": "Retrospective",
       "viewSummary": "Xem tổng kết",
       "activeSprintExistsHint": "Hãy hoàn thành sprint đang chạy trước khi bắt đầu sprint khác."
@@ -882,6 +892,8 @@
       "prevStep": "Quay lại",
       "finish": "Hoàn tất Retrospective",
       "completing": "Đang hoàn tất...",
+      "completeConfirmTitle": "Hoàn thành Retrospective?",
+      "completeConfirmDescription": "Sau khi hoàn thành, Sprint Retrospective này sẽ chuyển sang chế độ chỉ xem và không thể chỉnh sửa lại.",
       "completedTitle": "Đã hoàn tất Retrospective",
       "completedDescription": "Tổng kết Retrospective và Action Items đã được lưu.",
       "actionErrorTitle": "Thao tác Retrospective thất bại",

@@ -231,7 +231,9 @@
       "updateErrorTitle": "Failed to update PBI",
       "updateError": "Unable to save changes. Please try again.",
       "openSprint": "Open sprint",
-      "openEpic": "Open epic"
+      "openEpic": "Open epic",
+      "archiveConfirmTitle": "Archive {{code}}?",
+      "archiveConfirmDescription": "This PBI will be archived and hidden from the backlog and sprint views. This action cannot be undone."
     },
     "locked": {
       "badge": "Locked",
@@ -309,7 +311,9 @@
       "loadErrorTitle": "Unable to load epic",
       "backToEpics": "Back to Epics",
       "updateErrorTitle": "Failed to update epic",
-      "updateError": "Unable to save changes. Please try again."
+      "updateError": "Unable to save changes. Please try again.",
+      "archiveConfirmTitle": "Archive {{code}}?",
+      "archiveConfirmDescription": "This epic will be archived and hidden from the epics list. This action cannot be undone."
     },
     "addPbis": {
       "headerTitle": "Add PBIs to epic",
@@ -429,6 +433,8 @@
       "archivedDescription": "Archived {{code}}.",
       "updateErrorTitle": "Failed to update task",
       "updateError": "Unable to save changes. Please try again.",
+      "archiveConfirmTitle": "Archive {{code}}?",
+      "archiveConfirmDescription": "This task will be archived and hidden from all task lists and boards. This action cannot be undone.",
       "loadErrorTitle": "Failed to load task",
       "backToTasks": "Back to All Tasks"
     },
@@ -510,6 +516,10 @@
       "planAndActivateSprint": "Plan & activate",
       "startSprint": "Start sprint",
       "completeSprint": "Complete sprint",
+      "completeConfirmTitle": "Complete {{name}}?",
+      "completeConfirmDescription": "Completing this sprint will lock all DONE PBIs and return unfinished PBIs to the backlog. This action can only be executed once.",
+      "startConfirmTitle": "Start {{name}}?",
+      "startConfirmDescription": "Starting this sprint will make it the active sprint for this project. This action can only be executed once.",
       "retrospective": "Retrospective",
       "viewSummary": "View summary",
       "activeSprintExistsHint": "Complete the current active sprint before starting another."
@@ -882,6 +892,8 @@
       "prevStep": "Back",
       "finish": "Finish Retrospective",
       "completing": "Finishing...",
+      "completeConfirmTitle": "Complete Retrospective?",
+      "completeConfirmDescription": "Once completed, this Sprint Retrospective becomes read-only and cannot be edited again.",
       "completedTitle": "Retrospective completed",
       "completedDescription": "Retrospective summary and Action Items have been saved.",
       "actionErrorTitle": "Retrospective action failed",

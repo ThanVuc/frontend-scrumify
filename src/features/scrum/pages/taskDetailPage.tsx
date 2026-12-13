@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LockIcon } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ApiErrorState } from "@/components/common";
+import { ApiErrorState, ConfirmDialog } from "@/components/common";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
@@ -26,6 +27,7 @@ export const TaskDetailPage = () => {
 
   const projectId = id ?? "";
   const tasksPath = `/projects/${projectId}/tasks`;
+  const [isArchiveConfirmOpen, setIsArchiveConfirmOpen] = useState(false);
 
   const { data: project } = useProjectDetail(id);
   const {
@@ -174,9 +176,23 @@ export const TaskDetailPage = () => {
           isUpdating={updateTaskMutation.isPending}
           isLocked={isParentPbiLocked}
           onUpdate={handleUpdate}
-          onArchive={handleArchive}
+          onArchive={() => setIsArchiveConfirmOpen(true)}
         />
       </div>
+
+      <ConfirmDialog
+        open={isArchiveConfirmOpen}
+        onOpenChange={setIsArchiveConfirmOpen}
+        title={t("task.detail.archiveConfirmTitle", { code: task.code })}
+        description={t("task.detail.archiveConfirmDescription")}
+        confirmLabel={t("task.detail.archive")}
+        variant="destructive"
+        isLoading={updateTaskMutation.isPending}
+        onConfirm={async () => {
+          await handleArchive();
+          setIsArchiveConfirmOpen(false);
+        }}
+      />
     </div>
   );
 };

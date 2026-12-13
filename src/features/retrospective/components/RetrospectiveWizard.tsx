@@ -12,6 +12,7 @@ import {
   PlusIcon,
   XIcon,
 } from "lucide-react";
+import { ConfirmDialog } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
@@ -54,6 +55,7 @@ export const RetrospectiveWizard = ({
   const [activeInlineItemId, setActiveInlineItemId] = useState<string | null>(
     null,
   );
+  const [isCompleteConfirmOpen, setIsCompleteConfirmOpen] = useState(false);
 
   const dismissItemMutation = useDismissRetroItem(
     projectId,
@@ -561,7 +563,7 @@ export const RetrospectiveWizard = ({
             <Button
               type="button"
               disabled={completeMutation.isPending}
-              onClick={() => void handleComplete()}
+              onClick={() => setIsCompleteConfirmOpen(true)}
               className="inline-flex h-auto items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-accent-foreground shadow-sm hover:bg-accent-hover disabled:opacity-40"
             >
               {completeMutation.isPending ? (
@@ -577,6 +579,19 @@ export const RetrospectiveWizard = ({
           </div>
         </>
       )}
+
+      <ConfirmDialog
+        open={isCompleteConfirmOpen}
+        onOpenChange={setIsCompleteConfirmOpen}
+        title={t("retrospective.wizard.completeConfirmTitle")}
+        description={t("retrospective.wizard.completeConfirmDescription")}
+        confirmLabel={t("retrospective.wizard.finish")}
+        isLoading={completeMutation.isPending}
+        onConfirm={async () => {
+          await handleComplete();
+          setIsCompleteConfirmOpen(false);
+        }}
+      />
     </div>
   );
 };
