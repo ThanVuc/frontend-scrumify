@@ -46,6 +46,7 @@
     "allSprints": "Tất cả Sprints",
     "retrospective": "Retrospective",
     "actionItems": "Action Items",
+    "dailyNote": "Ghi chú hằng ngày",
     "backToProjects": "Quay lại Dự án",
     "notifications": "Thông báo",
     "projectFallback": "Dự án"
@@ -914,5 +915,30 @@
         "DONE": "Hoàn thành"
       }
     }
+  },
+  "dailyNote": {
+    "title": "Ghi chú hằng ngày",
+    "sharedBadge": "Dùng chung",
+    "today": "Hôm nay",
+    "prevDay": "Ngày trước",
+    "nextDay": "Ngày sau",
+    "selectDate": "Chọn ngày ghi chú",
+    "whatWeDidTitle": "Nhóm đã làm gì?",
+    "whatWeDidPlaceholder": "Ghi lại những gì nhóm đã hoàn thành hoặc đang thực hiện...",
+    "whatsNextTitle": "Bước tiếp theo?",
+    "whatsNextPlaceholder": "Ghi lại kế hoạch công việc tiếp theo của nhóm...",
+    "status": {
+      "idle": "Sẵn sàng — tự động lưu khi nhập",
+      "dirty": "Có thay đổi chưa lưu...",
+      "saving": "Đang lưu...",
+      "saved": "Đã lưu",
+      "savedAt": "Đã lưu lúc {{time}}",
+      "error": "Lưu thất bại"
+    },
+    "retry": "Thử lại",
+    "loadErrorTitle": "Không thể tải Ghi chú hằng ngày",
+    "conflictTitle": "Ghi chú đã được đồng đội cập nhật",
+    "conflictDescription": "Một thành viên khác đã lưu thay đổi trước. Đã tải lại phiên bản mới nhất.",
+    "close": "Đóng Ghi chú hằng ngày"
   }
 }

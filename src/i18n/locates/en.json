@@ -46,6 +46,7 @@
     "allSprints": "All Sprints",
     "retrospective": "Retrospective",
     "actionItems": "Action Items",
+    "dailyNote": "Daily Note",
     "backToProjects": "Back to Projects",
     "notifications": "Notifications",
     "projectFallback": "Project"
@@ -914,5 +915,30 @@
         "DONE": "Done"
       }
     }
+  },
+  "dailyNote": {
+    "title": "Daily Note",
+    "sharedBadge": "Shared",
+    "today": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "selectDate": "Select note date",
+    "whatWeDidTitle": "What did we do?",
+    "whatWeDidPlaceholder": "Capture what the team accomplished or worked on...",
+    "whatsNextTitle": "What's next?",
+    "whatsNextPlaceholder": "Capture what the team plans to work on next...",
+    "status": {
+      "idle": "Ready — changes auto-save",
+      "dirty": "Unsaved changes...",
+      "saving": "Saving...",
+      "saved": "Saved",
+      "savedAt": "Saved at {{time}}",
+      "error": "Failed to save"
+    },
+    "retry": "Retry",
+    "loadErrorTitle": "Unable to load Daily Note",
+    "conflictTitle": "Daily Note updated by a teammate",
+    "conflictDescription": "Another member saved changes first. Reloaded the latest version.",
+    "close": "Close Daily Note"
   }
 }

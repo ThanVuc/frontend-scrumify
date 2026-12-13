@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Outlet, useLocation, useParams } from "react-router-dom";
 import { DailyCheckinGuard } from "@/features/daily-checkin";
+import { DailyNoteFloatingPanel } from "@/features/daily-note";
 import {
   GUIDANCE_SCOPE,
   GuidanceFloatingWidget,
@@ -51,7 +52,26 @@ export const ProjectWorkspaceShell = () => {
   }>();
   const location = useLocation();
   const [isRetroFeedbackOpen, setIsRetroFeedbackOpen] = useState(false);
+  const [isDailyNoteOpen, setIsDailyNoteOpen] = useState(false);
+  const [dailyNoteProjectId, setDailyNoteProjectId] = useState<string | null>(
+    null,
+  );
   const { data: project } = useProjectDetail(id);
+
+  const isDailyNoteActive = Boolean(
+    id && dailyNoteProjectId === id && isDailyNoteOpen,
+  );
+  const hasOpenedDailyNote = Boolean(id && dailyNoteProjectId === id);
+
+  const handleToggleDailyNote = () => {
+    if (!id) return;
+    if (dailyNoteProjectId !== id) {
+      setDailyNoteProjectId(id);
+      setIsDailyNoteOpen(true);
+      return;
+    }
+    setIsDailyNoteOpen((prev) => !prev);
+  };
 
   const activeSprintId = project?.activeSprint?.id;
   const { data: activeSprintRetro } = useSprintRetrospective(
@@ -74,9 +94,19 @@ export const ProjectWorkspaceShell = () => {
           onOpenActiveSprintRetroFeedback: activeSprintId
             ? () => setIsRetroFeedbackOpen(true)
             : undefined,
+          isDailyNoteOpen: isDailyNoteActive,
+          onToggleDailyNote: id ? handleToggleDailyNote : undefined,
         }}
       />
       <DailyCheckinGuard projectId={id} sprintId={activeSprintId} />
+      {id && hasOpenedDailyNote && (
+        <DailyNoteFloatingPanel
+          key={id}
+          projectId={id}
+          open={isDailyNoteActive}
+          onClose={() => setIsDailyNoteOpen(false)}
+        />
+      )}
       {id && activeSprintId && (
         <RetroFeedbackModal
           open={isRetroFeedbackOpen}

@@ -13,4 +13,6 @@ export interface ProjectOutletContext {
   };
   activeSprintRetroAllSubmitted?: boolean;
   onOpenActiveSprintRetroFeedback?: () => void;
+  isDailyNoteOpen?: boolean;
+  onToggleDailyNote?: () => void;
 }

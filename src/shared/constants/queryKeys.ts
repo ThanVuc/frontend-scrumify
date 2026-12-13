@@ -35,3 +35,10 @@ export const RETROSPECTIVE_QUERY_KEYS = {
   actionItems: (projectId: string | undefined, status = "ALL") =>
     ["projects", projectId, "retrospective", "action-items", status] as const,
 };
+
+export const DAILY_NOTE_QUERY_KEYS = {
+  projectRoot: (projectId: string | undefined) =>
+    ["projects", projectId, "daily-notes"] as const,
+  byDate: (projectId: string | undefined, noteDate: string) =>
+    ["projects", projectId, "daily-notes", noteDate] as const,
+};

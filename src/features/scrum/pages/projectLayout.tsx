@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { NotebookPenIcon } from "lucide-react";
 import {
   Link,
   Outlet,
@@ -24,6 +25,12 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import {
   getProjectSectionTitleKey,
   ProjectSidebar,
@@ -171,7 +178,30 @@ export const ProjectLayout = () => {
               )}
             </BreadcrumbList>
           </Breadcrumb>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            {parentContext?.onToggleDailyNote && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <button
+                      type="button"
+                      onClick={parentContext.onToggleDailyNote}
+                      aria-label={t("projectNav.dailyNote")}
+                      aria-pressed={Boolean(parentContext.isDailyNoteOpen)}
+                      className={cn(
+                        "inline-flex size-8 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
+                        parentContext.isDailyNoteOpen
+                          ? "border-accent/40 bg-accent/15 text-info"
+                          : "border-border bg-surface text-muted-foreground hover:bg-surface-elevated hover:text-foreground",
+                      )}
+                    />
+                  }
+                >
+                  <NotebookPenIcon className="size-4" />
+                </TooltipTrigger>
+                <TooltipContent>{t("projectNav.dailyNote")}</TooltipContent>
+              </Tooltip>
+            )}
             <LanguageSwitcher />
           </div>
         </header>
