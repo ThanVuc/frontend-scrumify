@@ -15,4 +15,6 @@ export interface ProjectOutletContext {
   onOpenActiveSprintRetroFeedback?: () => void;
   isDailyNoteOpen?: boolean;
   onToggleDailyNote?: () => void;
+  isScrumHelpOpen?: boolean;
+  onToggleScrumHelp?: () => void;
 }

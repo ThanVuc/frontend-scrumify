@@ -47,6 +47,7 @@
     "retrospective": "Retrospective",
     "actionItems": "Action Items",
     "dailyNote": "Daily Note",
+    "scrumHelp": "Scrum Help",
     "backToProjects": "Back to Projects",
     "notifications": "Notifications",
     "projectFallback": "Project"
@@ -743,6 +744,21 @@
           "title": "Start Sprint",
           "description": "Plan PBIs and start your first Sprint.",
           "action": "Start"
+        },
+        "DAILY_NOTE": {
+          "title": "Daily Note",
+          "description": "Save a shared Daily Note to capture team progress and next steps.",
+          "action": "Open"
+        },
+        "RETROSPECTIVE": {
+          "title": "Retrospective",
+          "description": "Complete a Sprint Retrospective to reflect and define Action Items.",
+          "action": "Open"
+        },
+        "SCRUM_HELP": {
+          "title": "Scrum Help",
+          "description": "Open the contextual Scrum Help guide to learn Scrum concepts in Scrumify.",
+          "action": "Open"
         }
       }
     },
@@ -994,6 +1010,48 @@
       "justNow": "Just now",
       "emptyTitle": "No recent projects",
       "emptyDescription": "Projects you open will appear here for quick access."
+    }
+  },
+  "scrumHelp": {
+    "title": "Scrum Help",
+    "subtitle": "Understand Scrum concepts and how to apply them in Scrumify.",
+    "close": "Close Scrum Help",
+    "contextPrefix": "Context",
+    "selectTopic": "Select Scrum Topic",
+    "searchPlaceholder": "Find a topic...",
+    "clearSearch": "Clear search",
+    "topicsNavAria": "Scrum Topics",
+    "emptySearchTitle": "No matching topics",
+    "emptySearchHint": "Try searching for \"Sprint\", \"Backlog\", or \"Tasks\".",
+    "relevantDotTitle": "Relevant to current screen",
+    "relevantBadge": "Relevant to your current activity",
+    "backToContext": "Back to {{topic}}",
+    "groups": {
+      "gettingStarted": "Getting Started",
+      "productPlanning": "Product Planning",
+      "duringSprint": "During the Sprint",
+      "sprintCompletion": "Sprint Completion"
+    },
+    "contexts": {
+      "activeSprint": "Active Sprint",
+      "retrospective": "Retrospective",
+      "sprints": "Sprint Planning",
+      "productBacklog": "Product Backlog",
+      "epics": "Epics",
+      "tasks": "Tasks",
+      "projectOverview": "Project Overview"
+    },
+    "categories": {
+      "scrumGuide": "Scrum Guide",
+      "scrumifyConvention": "Scrumify Convention"
+    },
+    "sections": {
+      "whatIsIt": "What is it?",
+      "whyItMatters": "Why does it matter?",
+      "howWeUseIt": "How do we use it in Scrumify?",
+      "scrumifyNote": "Scrumify Note",
+      "practicalExample": "Practical Example",
+      "relatedConcepts": "Related Concepts"
     }
   }
 }

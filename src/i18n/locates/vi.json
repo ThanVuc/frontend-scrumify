@@ -47,6 +47,7 @@
     "retrospective": "Retrospective",
     "actionItems": "Action Items",
     "dailyNote": "Ghi chú hằng ngày",
+    "scrumHelp": "Hướng dẫn Scrum",
     "backToProjects": "Quay lại Dự án",
     "notifications": "Thông báo",
     "projectFallback": "Dự án"
@@ -743,6 +744,21 @@
           "title": "Bắt đầu Sprint",
           "description": "Lập kế hoạch PBI và bắt đầu Sprint đầu tiên.",
           "action": "Bắt đầu"
+        },
+        "DAILY_NOTE": {
+          "title": "Ghi chú hằng ngày",
+          "description": "Lưu một Ghi chú hằng ngày dùng chung để cập nhật tiến độ và kế hoạch.",
+          "action": "Mở"
+        },
+        "RETROSPECTIVE": {
+          "title": "Retrospective",
+          "description": "Hoàn thành một buổi Sprint Retrospective để nhìn lại và tạo Action Items.",
+          "action": "Mở"
+        },
+        "SCRUM_HELP": {
+          "title": "Hướng dẫn Scrum",
+          "description": "Mở Hướng dẫn Scrum theo ngữ cảnh để tìm hiểu các khái niệm trong Scrumify.",
+          "action": "Mở"
         }
       }
     },
@@ -994,6 +1010,48 @@
       "justNow": "Vừa xong",
       "emptyTitle": "Chưa có dự án gần đây",
       "emptyDescription": "Các dự án bạn truy cập sẽ hiển thị tại đây để mở nhanh."
+    }
+  },
+  "scrumHelp": {
+    "title": "Hướng dẫn Scrum",
+    "subtitle": "Hiểu các khái niệm Scrum và cách áp dụng ngay trong Scrumify.",
+    "close": "Đóng Hướng dẫn Scrum",
+    "contextPrefix": "Ngữ cảnh",
+    "selectTopic": "Chọn chủ đề Scrum",
+    "searchPlaceholder": "Tìm chủ đề...",
+    "clearSearch": "Xóa tìm kiếm",
+    "topicsNavAria": "Chủ đề Scrum",
+    "emptySearchTitle": "Không có chủ đề phù hợp",
+    "emptySearchHint": "Thử tìm kiếm \"Sprint\", \"Backlog\" hoặc \"Tasks\".",
+    "relevantDotTitle": "Liên quan đến màn hình hiện tại",
+    "relevantBadge": "Phù hợp với màn hình hiện tại",
+    "backToContext": "Quay lại {{topic}}",
+    "groups": {
+      "gettingStarted": "Bắt đầu với Scrum",
+      "productPlanning": "Lập kế hoạch sản phẩm",
+      "duringSprint": "Trong quá trình Sprint",
+      "sprintCompletion": "Kết thúc Sprint"
+    },
+    "contexts": {
+      "activeSprint": "Active Sprint",
+      "retrospective": "Retrospective",
+      "sprints": "Sprint Planning",
+      "productBacklog": "Product Backlog",
+      "epics": "Epics",
+      "tasks": "Tasks",
+      "projectOverview": "Tổng quan dự án"
+    },
+    "categories": {
+      "scrumGuide": "Scrum Guide",
+      "scrumifyConvention": "Quy ước Scrumify"
+    },
+    "sections": {
+      "whatIsIt": "Khái niệm là gì?",
+      "whyItMatters": "Tại sao quan trọng?",
+      "howWeUseIt": "Cách dùng trong Scrumify?",
+      "scrumifyNote": "Ghi chú của Scrumify",
+      "practicalExample": "Ví dụ thực tế",
+      "relatedConcepts": "Khái niệm liên quan"
     }
   }
 }

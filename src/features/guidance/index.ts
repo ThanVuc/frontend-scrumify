@@ -6,6 +6,10 @@ export {
 } from "./components";
 export { useDismissStarterGuideline, useProjectGuidance } from "./hooks";
 export {
+  isStarterHelpOpened,
+  markStarterHelpOpened,
+} from "./services/starterHelpStorage";
+export {
   GUIDANCE_RULE_CODE,
   GUIDANCE_SCOPE,
   GUIDANCE_SEVERITY,

@@ -10,6 +10,9 @@ type GuidanceFloatingWidgetInnerProps = {
   routeScope: GuidanceScope;
   routeEntityId?: string;
   contextLabel?: string;
+  isScrumHelpOpened?: boolean;
+  onOpenDailyNote?: () => void;
+  onOpenScrumHelp?: () => void;
 };
 
 const GuidanceFloatingWidgetInner = ({
@@ -18,6 +21,9 @@ const GuidanceFloatingWidgetInner = ({
   routeScope,
   routeEntityId,
   contextLabel,
+  isScrumHelpOpened,
+  onOpenDailyNote,
+  onOpenScrumHelp,
 }: GuidanceFloatingWidgetInnerProps) => {
   const [scopeOverride, setScopeOverride] = useState<GuidanceScope | null>(null);
 
@@ -32,8 +38,15 @@ const GuidanceFloatingWidgetInner = ({
 
   return (
     <div className="fixed right-5 bottom-5 z-40 flex items-center gap-2.5">
-      {data?.starter.visible && (
-        <StarterGuidelineWidget projectId={projectId} starter={data.starter} />
+      {data?.starter && !data.starter.dismissed && (
+        <StarterGuidelineWidget
+          projectId={projectId}
+          activeSprintId={activeSprintId}
+          starter={data.starter}
+          isScrumHelpOpened={isScrumHelpOpened}
+          onOpenDailyNote={onOpenDailyNote}
+          onOpenScrumHelp={onOpenScrumHelp}
+        />
       )}
       <DetectGuidanceWidget
         projectId={projectId}
@@ -60,6 +73,9 @@ export type GuidanceFloatingWidgetProps = {
   routeScope?: GuidanceScope;
   routeEntityId?: string;
   contextLabel?: string;
+  isScrumHelpOpened?: boolean;
+  onOpenDailyNote?: () => void;
+  onOpenScrumHelp?: () => void;
 };
 
 export const GuidanceFloatingWidget = ({
@@ -68,6 +84,9 @@ export const GuidanceFloatingWidget = ({
   routeScope = GUIDANCE_SCOPE.ALL,
   routeEntityId,
   contextLabel,
+  isScrumHelpOpened,
+  onOpenDailyNote,
+  onOpenScrumHelp,
 }: GuidanceFloatingWidgetProps) => {
   if (!projectId) {
     return null;
@@ -81,6 +100,9 @@ export const GuidanceFloatingWidget = ({
       routeScope={routeScope}
       routeEntityId={routeEntityId}
       contextLabel={contextLabel}
+      isScrumHelpOpened={isScrumHelpOpened}
+      onOpenDailyNote={onOpenDailyNote}
+      onOpenScrumHelp={onOpenScrumHelp}
     />
   );
 };

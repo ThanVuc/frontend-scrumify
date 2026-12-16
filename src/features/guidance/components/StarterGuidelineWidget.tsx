@@ -22,16 +22,22 @@ import {
   STARTER_STEP,
   type StarterGuidelineResponse,
   type StarterStepKey,
+  type StarterStepResponse,
 } from "../types";
 
 type StarterGuidelineWidgetProps = {
   projectId: string;
+  activeSprintId?: string;
   starter: StarterGuidelineResponse;
+  isScrumHelpOpened?: boolean;
+  onOpenDailyNote?: () => void;
+  onOpenScrumHelp?: () => void;
 };
 
 const getStepActionPath = (
   projectId: string,
   stepKey: string,
+  activeSprintId?: string,
 ): string | null => {
   switch (stepKey as StarterStepKey) {
     case STARTER_STEP.ADD_PBIS:
@@ -40,6 +46,10 @@ const getStepActionPath = (
       return `/projects/${projectId}/tasks`;
     case STARTER_STEP.START_SPRINT:
       return `/projects/${projectId}/sprints`;
+    case STARTER_STEP.RETROSPECTIVE:
+      return activeSprintId
+        ? `/projects/${projectId}/sprints/${activeSprintId}/retrospective`
+        : `/projects/${projectId}/sprints`;
     default:
       return null;
   }
@@ -50,25 +60,60 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export const StarterGuidelineWidget = ({
   projectId,
+  activeSprintId,
   starter,
+  isScrumHelpOpened = false,
+  onOpenDailyNote,
+  onOpenScrumHelp,
 }: StarterGuidelineWidgetProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const dismissMutation = useDismissStarterGuideline(projectId);
 
-  if (!starter.visible) {
+  const mergedSteps: StarterStepResponse[] = [...starter.steps];
+  const existingKeys = new Set(mergedSteps.map((step) => step.key));
+
+  if (!existingKeys.has(STARTER_STEP.DAILY_NOTE)) {
+    mergedSteps.push({
+      key: STARTER_STEP.DAILY_NOTE,
+      title: t("guidance.starter.steps.DAILY_NOTE.title"),
+      description: t("guidance.starter.steps.DAILY_NOTE.description"),
+      completed: false,
+    });
+  }
+
+  if (!existingKeys.has(STARTER_STEP.RETROSPECTIVE)) {
+    mergedSteps.push({
+      key: STARTER_STEP.RETROSPECTIVE,
+      title: t("guidance.starter.steps.RETROSPECTIVE.title"),
+      description: t("guidance.starter.steps.RETROSPECTIVE.description"),
+      completed: false,
+    });
+  }
+
+  if (!existingKeys.has(STARTER_STEP.SCRUM_HELP)) {
+    mergedSteps.push({
+      key: STARTER_STEP.SCRUM_HELP,
+      title: t("guidance.starter.steps.SCRUM_HELP.title"),
+      description: t("guidance.starter.steps.SCRUM_HELP.description"),
+      completed: isScrumHelpOpened,
+    });
+  }
+
+  const totalSteps = Math.max(mergedSteps.length, 1);
+  const completedSteps = mergedSteps.filter((step) => step.completed).length;
+  const remainingSteps = Math.max(totalSteps - completedSteps, 0);
+
+  if (starter.dismissed || completedSteps >= totalSteps) {
     return null;
   }
 
-  const totalSteps = Math.max(starter.totalStepsCount, 1);
-  const completedSteps = Math.min(starter.completedStepsCount, totalSteps);
-  const remainingSteps = Math.max(totalSteps - completedSteps, 0);
   const progressPercent = Math.round((completedSteps / totalSteps) * 100);
   const dashOffset =
     RING_CIRCUMFERENCE * (1 - completedSteps / totalSteps);
 
-  const nextActiveStepKey = starter.steps.find((step) => !step.completed)?.key;
+  const nextActiveStepKey = mergedSteps.find((step) => !step.completed)?.key;
 
   const handleDismiss = () => {
     if (dismissMutation.isPending) return;
@@ -80,6 +125,25 @@ export const StarterGuidelineWidget = ({
   const handleNavigate = (path: string) => {
     setOpen(false);
     navigate(path);
+  };
+
+  const handleStepAction = (stepKey: string) => {
+    if (stepKey === STARTER_STEP.DAILY_NOTE && onOpenDailyNote) {
+      setOpen(false);
+      onOpenDailyNote();
+      return;
+    }
+
+    if (stepKey === STARTER_STEP.SCRUM_HELP && onOpenScrumHelp) {
+      setOpen(false);
+      onOpenScrumHelp();
+      return;
+    }
+
+    const actionPath = getStepActionPath(projectId, stepKey, activeSprintId);
+    if (actionPath) {
+      handleNavigate(actionPath);
+    }
   };
 
   return (
@@ -183,11 +247,16 @@ export const StarterGuidelineWidget = ({
           </span>
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          {starter.steps.map((step) => {
+        <div className="flex max-h-[60vh] flex-col gap-1.5 overflow-y-auto pr-0.5">
+          {mergedSteps.map((step) => {
             const isActiveNext =
               !step.completed && step.key === nextActiveStepKey;
-            const actionPath = getStepActionPath(projectId, step.key);
+            const hasAction =
+              (step.key === STARTER_STEP.DAILY_NOTE &&
+                Boolean(onOpenDailyNote)) ||
+              (step.key === STARTER_STEP.SCRUM_HELP &&
+                Boolean(onOpenScrumHelp)) ||
+              Boolean(getStepActionPath(projectId, step.key, activeSprintId));
 
             return (
               <div
@@ -235,12 +304,12 @@ export const StarterGuidelineWidget = ({
                     </div>
                   </div>
 
-                  {isActiveNext && actionPath && (
+                  {isActiveNext && hasAction && (
                     <Button
                       type="button"
                       size="xs"
                       variant="secondary"
-                      onClick={() => handleNavigate(actionPath)}
+                      onClick={() => handleStepAction(step.key)}
                       className="shrink-0 border border-accent/30 bg-accent/15 text-info hover:bg-accent/25"
                     >
                       <span>

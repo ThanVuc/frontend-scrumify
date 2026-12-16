@@ -1,0 +1,785 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrumify - Scrum Help (Contextual Guide Open)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6366f1',
+        'primary-hover': '#7275ff',
+        'on-primary': '#000000',
+        secondary: '#4cd7f6',
+        neutral: '#121316',
+        accent: '#1000a9',
+        surface: '#1e293b',
+        'on-surface': '#f8fafc',
+        'on-surface-variant': '#94a3b8',
+        'surface-dim': '#0f172a',
+        'surface-container': '#334155',
+        background: '#0f172a',
+        'text-primary': '#f8fafc',
+        'text-secondary': '#94a3b8',
+        'text-muted': '#64748b',
+        border: '#334155',
+        outline: '#334155',
+        'border-subtle': '#1e293b',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #121316;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2e2f35; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-[#121316] text-[#f4f4f5] flex antialiased selection:bg-[#6366f1]/30 selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Existing Global Left Sidebar -->
+  <aside class="fixed left-0 top-0 bottom-0 w-64 bg-[#121316] border-r border-white/[0.08] flex flex-col justify-between select-none z-30">
+    <div class="flex flex-col w-full">
+      <div class="px-5 pt-5 pb-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-white">layers</span>
+          <span class="font-semibold text-[16px] tracking-tight text-white">Scrumify</span>
+        </div>
+        <button type="button" class="text-[#8a8b98] hover:text-white transition-colors relative p-1 rounded-lg hover:bg-[#18191e]" title="Notifications">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+          <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#6366f1]"></span>
+        </button>
+      </div>
+
+      <div class="px-3 pb-3">
+        <button type="button" class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#1d1e25] hover:bg-[#252630] border border-white/[0.08] text-[#f4f4f5] text-xs font-medium transition-colors">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-[#6366f1]">add</span>
+            <span>New</span>
+          </span>
+          <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono text-[#8a8b98] bg-[#101116] border border-white/[0.08]">C</kbd>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-1 px-3 pt-1">
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#8a8b98] hover:text-[#f4f4f5] hover:bg-[#18191e] text-[13px] font-medium transition-colors">
+          <span class="material-symbols-outlined text-[18px]">grid_view</span>
+          <span>Overview</span>
+        </a>
+
+        <div class="flex items-center gap-2 px-2 py-2 text-[#8a8b98] text-[13px] font-medium mt-1">
+          <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          <span class="material-symbols-outlined text-[16px]">tune</span>
+          <span class="font-semibold text-[#d4d4d8]">Product Backlog</span>
+        </div>
+        <div class="flex flex-col gap-0.5 ml-4 pl-2 border-l border-white/[0.08]">
+          <a href="#" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[#8a8b98] hover:text-[#f4f4f5] hover:bg-[#18191e] text-[13px] font-medium transition-colors">
+            <span class="material-symbols-outlined text-[17px]">format_list_bulleted</span>
+            <span>All PBIs</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[#8a8b98] hover:text-[#f4f4f5] hover:bg-[#18191e] text-[13px] font-medium transition-colors">
+            <span class="material-symbols-outlined text-[17px]">layers</span>
+            <span>Epics</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 px-2 py-2 text-[#8a8b98] text-[13px] font-medium mt-1">
+          <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+          <span class="font-semibold text-[#d4d4d8]">Sprints</span>
+        </div>
+        <div class="flex flex-col gap-0.5 ml-4 pl-2 border-l border-white/[0.08]">
+          <a href="#" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[#f4f4f5] bg-[#18191e] border border-white/[0.08] text-[13px] font-medium">
+            <span class="material-symbols-outlined text-[17px] text-[#34d399]">play_circle</span>
+            <span>Active Sprint</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[#8a8b98] hover:text-[#f4f4f5] hover:bg-[#18191e] text-[13px] font-medium transition-colors">
+            <span class="material-symbols-outlined text-[17px]">view_timeline</span>
+            <span>All Sprints</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-white/[0.08] flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-[#1d1e25] border border-white/[0.08] flex items-center justify-center text-xs font-mono text-[#d4d4d8]">SN</div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-xs font-medium text-[#f4f4f5] truncate">Nguyễn Thế Sinh</span>
+        <span class="text-[11px] font-mono text-[#8a8b98]">Lead Engineer</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-h-[1024px] ml-64 flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header Bar -->
+    <header class="h-14 px-6 border-b border-white/[0.08] flex items-center justify-between bg-[#121316] shrink-0">
+      <div class="flex items-center gap-3">
+        <button type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#8a8b98] hover:text-[#f4f4f5] hover:bg-[#18191e] transition-colors">
+          <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+        </button>
+        <nav class="flex items-center gap-2 text-[13px]">
+          <span class="text-[#8a8b98]">Projects</span>
+          <span class="text-[#8a8b98]/50">›</span>
+          <span class="text-[#8a8b98]">Scrumify</span>
+          <span class="text-[#8a8b98]/50">›</span>
+          <span class="text-[#f4f4f5] font-medium">Active Sprint</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Contextual Help Header Trigger (Active State) -->
+        <button id="header-help-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#6366f1]/15 border border-[#6366f1]/45 text-xs font-medium text-[#f4f4f5] transition-colors" title="Toggle Scrum Help">
+          <span class="material-symbols-outlined text-[15px] text-[#6366f1]">help</span>
+          <span>Help</span>
+        </button>
+
+        <button type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#18191e] hover:bg-[#1d1e25] border border-white/[0.08] text-xs font-medium text-[#d4d4d8] transition-colors" title="Toggle Daily Note">
+          <span class="material-symbols-outlined text-[15px] text-[#8a8b98]">edit_note</span>
+          <span>Daily Note</span>
+        </button>
+
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-[#18191e] border border-white/[0.08] text-xs">
+          <span class="material-symbols-outlined text-[15px] text-[#8a8b98] ml-0.5 mr-1">language</span>
+          <span class="px-2 py-0.5 rounded-full bg-[#1d1e25] text-[#f4f4f5] font-medium">EN</span>
+          <span class="px-2 py-0.5 rounded-full text-[#8a8b98]">VN</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Underlying Project Workspace Content (Visible around the panel) -->
+    <main class="flex-1 px-6 py-5 flex flex-col gap-4 relative">
+      <!-- Sprint Goal Context Strip with Contextual ? Entry Point -->
+      <div class="px-4 py-2.5 rounded-xl bg-[#18191e] border border-white/[0.08] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-[#34d399]/10 border border-[#34d399]/25 text-[#34d399] font-mono text-[11px] font-medium shrink-0">Sprint 4</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-medium text-[#8a8b98] shrink-0">Sprint Goal:</span>
+            <span class="text-[12.5px] text-[#f4f4f5] truncate">Allow students to register for available courses online.</span>
+            <button type="button" data-open-topic="sprint-goal" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[#6366f1] bg-[#6366f1]/15 hover:bg-[#6366f1]/25 transition-colors shrink-0" title="What is a Sprint Goal?">
+              <span class="material-symbols-outlined text-[13px]">help</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] font-mono text-[#8a8b98] shrink-0">
+          <span>Dec 10 – Dec 24</span>
+          <span>·</span>
+          <span class="text-[#d4d4d8]">8/14 tasks done</span>
+        </div>
+      </div>
+
+      <!-- Toolbar Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center flex-wrap gap-2">
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-[#18191e] border border-white/[0.08]">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1d1e25] text-xs font-medium text-[#f4f4f5]">
+              <span class="material-symbols-outlined text-[14px] text-[#6366f1]">check_box</span>
+              <span>Tasks</span>
+            </span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[#8a8b98]">
+              <span class="material-symbols-outlined text-[14px]">segment</span>
+              <span>PBIs</span>
+            </span>
+          </div>
+          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18191e] border border-white/[0.08] text-xs font-medium text-[#d4d4d8]">
+            <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">person</span>
+            <span>All Members</span>
+            <span class="material-symbols-outlined text-[15px] text-[#8a8b98]">expand_more</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18191e] border border-white/[0.08] text-xs font-medium text-[#d4d4d8]">
+            <span class="material-symbols-outlined text-[15px] text-[#8a8b98]">add</span>
+            <span>New Task</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Board Background -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start w-full opacity-75">
+        <!-- To Do -->
+        <div class="flex flex-col gap-3 rounded-xl p-3 bg-[#18191e] border border-white/[0.08]">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full border border-dashed border-[#8a8b98]"></span>
+            <h2 class="text-xs font-medium text-[#d4d4d8]">To Do</h2>
+            <span class="px-1.5 py-0.5 rounded font-mono text-[10.5px] bg-[#1d1e25] text-[#8a8b98]">2</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#1d1e25] border border-white/[0.08] flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#8a8b98]">TASK-041</span>
+              <span class="text-[10.5px] text-[#fbbf24] font-mono">3h</span>
+            </div>
+            <p class="text-[12.5px] font-medium text-[#f4f4f5] leading-snug">Validate course seat capacity on enrollment</p>
+            <span class="text-[11px] text-[#8a8b98]">SCR-18 · Course Registration</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#1d1e25] border border-white/[0.08] flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#8a8b98]">TASK-044</span>
+              <span class="text-[10.5px] text-[#8a8b98] font-mono">2h</span>
+            </div>
+            <p class="text-[12.5px] font-medium text-[#f4f4f5] leading-snug">Show conflict warning for overlapping classes</p>
+            <span class="text-[11px] text-[#8a8b98]">SCR-18 · Course Registration</span>
+          </div>
+        </div>
+
+        <!-- In Progress -->
+        <div class="flex flex-col gap-3 rounded-xl p-3 bg-[#18191e] border border-white/[0.08]">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1]"></span>
+            <h2 class="text-xs font-medium text-[#d4d4d8]">In Progress</h2>
+            <span class="px-1.5 py-0.5 rounded font-mono text-[10.5px] bg-[#1d1e25] text-[#8a8b98]">2</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#1d1e25] border border-white/[0.08] flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#8a8b98]">TASK-038</span>
+              <span class="text-[10.5px] text-[#6366f1] font-mono">4h</span>
+            </div>
+            <p class="text-[12.5px] font-medium text-[#f4f4f5] leading-snug">Build course search &amp; filter API endpoint</p>
+            <span class="text-[11px] text-[#8a8b98]">SCR-16 · Course Catalog</span>
+          </div>
+        </div>
+
+        <!-- In Review -->
+        <div class="flex flex-col gap-3 rounded-xl p-3 bg-[#18191e] border border-white/[0.08]">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#fbbf24]"></span>
+            <h2 class="text-xs font-medium text-[#d4d4d8]">In Review</h2>
+            <span class="px-1.5 py-0.5 rounded font-mono text-[10.5px] bg-[#1d1e25] text-[#8a8b98]">1</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#1d1e25] border border-white/[0.08] flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#8a8b98]">TASK-035</span>
+              <span class="text-[10.5px] text-[#8a8b98] font-mono">2h</span>
+            </div>
+            <p class="text-[12.5px] font-medium text-[#f4f4f5] leading-snug">Add enrollment confirmation receipt</p>
+            <span class="text-[11px] text-[#8a8b98]">SCR-18 · Course Registration</span>
+          </div>
+        </div>
+
+        <!-- Done -->
+        <div class="flex flex-col gap-3 rounded-xl p-3 bg-[#18191e] border border-white/[0.08]">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#34d399]"></span>
+            <h2 class="text-xs font-medium text-[#d4d4d8]">Done</h2>
+            <span class="px-1.5 py-0.5 rounded font-mono text-[10.5px] bg-[#1d1e25] text-[#8a8b98]">8</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#1d1e25] border border-white/[0.08] flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#8a8b98]">TASK-029</span>
+              <span class="text-[10.5px] text-[#34d399] font-mono">Done</span>
+            </div>
+            <p class="text-[12.5px] font-medium text-[#d4d4d8] leading-snug">Create student course enrollment schema</p>
+            <span class="text-[11px] text-[#8a8b98]">SCR-16 · Course Catalog</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCRUM HELP CONTEXTUAL PANEL / COMPACT SIDE DRAWER -->
+      <aside id="scrum-help-panel" aria-label="Scrum Help Contextual Guide" class="fixed top-16 right-5 w-[760px] max-w-[calc(100vw-288px)] max-h-[calc(1024px-84px)] bg-[#16171c] border border-white/[0.08] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden z-40" data-stitch-vh="max-h-[calc(1024px-84px)]===max-h-[calc(100vh-84px)]">
+        <!-- Panel Header -->
+        <div class="px-5 py-3.5 border-b border-white/[0.08] flex items-start justify-between gap-4 bg-[#16171c] shrink-0">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-[#6366f1]">help</span>
+              <h2 class="text-[15px] font-semibold text-[#f4f4f5] tracking-tight">Scrum Help</h2>
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#6366f1]/15 border border-[#6366f1]/30 text-[10.5px] font-medium text-[#a5b4fc]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#6366f1]"></span>
+                <span>Context: Active Sprint</span>
+              </span>
+            </div>
+            <p class="text-[12px] text-[#8a8b98] pl-[26px]">Understand Scrum concepts and how to apply them in Scrumify.</p>
+          </div>
+          <button id="close-help-btn" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center text-[#8a8b98] hover:text-[#f4f4f5] hover:bg-[#1d1e25] transition-colors shrink-0" title="Close Scrum Help">
+            <span class="material-symbols-outlined text-[17px]">close</span>
+          </button>
+        </div>
+
+        <!-- Mobile / Small Screen Topic Selector (Hidden on md+) -->
+        <div class="md:hidden px-4 py-2.5 border-b border-white/[0.08] bg-[#121316]">
+          <label for="mobile-topic-select" class="sr-only">Select Scrum Topic</label>
+          <select id="mobile-topic-select" class="w-full rounded-lg bg-[#18191e] border border-white/[0.08] text-xs text-[#f4f4f5] px-3 py-1.5 focus:outline-none focus:border-[#6366f1]">
+            <option value="sprint-goal" selected>Sprint Goal (Relevant)</option>
+            <option value="scrum-overview">Scrum Overview</option>
+            <option value="product-backlog">Product Backlog</option>
+            <option value="sprint-planning">Sprint Planning</option>
+            <option value="active-sprint">Active Sprint</option>
+            <option value="tasks">Tasks</option>
+            <option value="daily-scrum">Daily Scrum</option>
+          </select>
+        </div>
+
+        <!-- Two-Column Contextual Guide Body (30% Left Nav / 70% Right Content) -->
+        <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+          <!-- Left Column (~30%): Topic Navigation -->
+          <div class="hidden md:flex md:col-span-4 border-r border-white/[0.08] bg-[#121316]/60 flex-col min-h-0">
+            <!-- Search Input -->
+            <div class="p-3 border-b border-white/[0.08] shrink-0">
+              <div class="relative">
+                <span class="material-symbols-outlined text-[15px] text-[#8a8b98] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                <input id="topic-search-input" type="text" placeholder="Find a topic..." class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#101116] border border-white/[0.08] text-[12px] text-[#f4f4f5] placeholder-[#8a8b98] focus:outline-none focus:border-[#6366f1] transition-colors">
+                <button id="clear-search-btn" type="button" hidden class="absolute right-2 top-1/2 -translate-y-1/2 text-[#8a8b98] hover:text-[#f4f4f5]" title="Clear search">
+                  <span class="material-symbols-outlined text-[14px]">close</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grouped Topic List -->
+            <nav id="topic-nav-list" aria-label="Scrum Topics" class="flex-1 overflow-y-auto p-2.5 flex flex-col gap-3.5">
+              <!-- Group 1: Getting Started -->
+              <div class="topic-group flex flex-col gap-0.5" data-group="getting-started">
+                <div class="px-2 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#8a8b98]">Getting Started</div>
+                <button type="button" data-topic="scrum-overview" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">menu_book</span>
+                  <span class="truncate">Scrum Overview</span>
+                </button>
+                <button type="button" data-topic="scrum-roles" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">group</span>
+                  <span class="truncate">Scrum Roles</span>
+                </button>
+                <button type="button" data-topic="scrum-events" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">event_repeat</span>
+                  <span class="truncate">Scrum Events</span>
+                </button>
+                <button type="button" data-topic="scrum-artifacts" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">inventory_2</span>
+                  <span class="truncate">Scrum Artifacts</span>
+                </button>
+              </div>
+
+              <!-- Group 2: Product Planning -->
+              <div class="topic-group flex flex-col gap-0.5" data-group="product-planning">
+                <div class="px-2 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#8a8b98]">Product Planning</div>
+                <button type="button" data-topic="product-backlog" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">format_list_bulleted</span>
+                  <span class="truncate">Product Backlog</span>
+                </button>
+                <button type="button" data-topic="product-backlog-item" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">segment</span>
+                  <span class="truncate">Product Backlog Item</span>
+                </button>
+                <button type="button" data-topic="story-points" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">speed</span>
+                  <span class="truncate">Story Points</span>
+                </button>
+                <button type="button" data-topic="sprint-planning" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">calendar_month</span>
+                  <span class="truncate">Sprint Planning</span>
+                </button>
+                <button type="button" data-topic="sprint-goal" class="topic-item is-active w-full text-left px-2.5 py-1.5 rounded-md text-[12px] font-medium text-[#f4f4f5] bg-[#6366f1]/15 border-l-2 border-[#6366f1] flex items-center justify-between gap-2 transition-colors">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[14px] text-[#6366f1]">flag</span>
+                    <span class="truncate">Sprint Goal</span>
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] shrink-0" title="Relevant to current screen"></span>
+                </button>
+              </div>
+
+              <!-- Group 3: During the Sprint -->
+              <div class="topic-group flex flex-col gap-0.5" data-group="during-sprint">
+                <div class="px-2 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#8a8b98]">During the Sprint</div>
+                <button type="button" data-topic="active-sprint" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center justify-between gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">play_circle</span>
+                    <span class="truncate">Active Sprint</span>
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] shrink-0" title="Relevant to current screen"></span>
+                </button>
+                <button type="button" data-topic="tasks" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center justify-between gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">check_box</span>
+                    <span class="truncate">Tasks</span>
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] shrink-0" title="Relevant to current screen"></span>
+                </button>
+                <button type="button" data-topic="daily-scrum" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center justify-between gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">edit_note</span>
+                    <span class="truncate">Daily Scrum</span>
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] shrink-0" title="Relevant to current screen"></span>
+                </button>
+                <button type="button" data-topic="sprint-progress" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">trending_up</span>
+                  <span class="truncate">Sprint Progress</span>
+                </button>
+              </div>
+
+              <!-- Group 4: Sprint Completion -->
+              <div class="topic-group flex flex-col gap-0.5" data-group="sprint-completion">
+                <div class="px-2 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#8a8b98]">Sprint Completion</div>
+                <button type="button" data-topic="increment" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">package_2</span>
+                  <span class="truncate">Increment</span>
+                </button>
+                <button type="button" data-topic="sprint-review" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">co_present</span>
+                  <span class="truncate">Sprint Review</span>
+                </button>
+                <button type="button" data-topic="sprint-retrospective" class="topic-item w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#d4d4d8] hover:bg-[#1d1e25] hover:text-[#f4f4f5] flex items-center gap-2 transition-colors border-l-2 border-transparent">
+                  <span class="material-symbols-outlined text-[14px] text-[#8a8b98]">psychology</span>
+                  <span class="truncate">Sprint Retrospective</span>
+                </button>
+              </div>
+
+              <!-- Empty Search State -->
+              <div id="empty-search-state" hidden class="px-3 py-6 text-center flex flex-col items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-[#8a8b98]">search_off</span>
+                <p class="text-[12px] text-[#d4d4d8]">No matching topics</p>
+                <p id="empty-search-query" class="text-[11px] text-[#8a8b98] leading-snug">Try searching for &#34;Sprint&#34;, &#34;Backlog&#34;, or &#34;Tasks&#34;.</p>
+                <button id="empty-reset-btn" type="button" class="mt-1 px-2.5 py-1 rounded-md bg-[#1d1e25] border border-white/[0.08] text-[11px] text-[#f4f4f5] hover:bg-[#252630]">
+                  Clear search
+                </button>
+              </div>
+            </nav>
+          </div>
+
+          <!-- Right Column (~70%): Explanation Content -->
+          <div id="topic-content-pane" class="md:col-span-8 overflow-y-auto px-6 py-5 flex flex-col gap-4 bg-[#16171c]">
+            <!-- Contextual Relevance Tag + Title -->
+            <div class="flex flex-col gap-1.5">
+              <div id="content-context-badge" class="inline-flex items-center gap-1.5 self-start px-2 py-0.5 rounded-md bg-[#34d399]/10 border border-[#34d399]/25 text-[10.5px] font-medium text-[#34d399]">
+                <span class="material-symbols-outlined text-[12px]">auto_awesome</span>
+                <span>Relevant to your current activity</span>
+              </div>
+              <h3 id="content-title" class="text-[18px] font-semibold text-[#f4f4f5] tracking-tight">Sprint Goal</h3>
+              <p id="content-intro" class="text-[13px] text-[#d4d4d8] leading-relaxed">
+                A Sprint Goal is the single objective that gives the Sprint a clear direction.
+              </p>
+            </div>
+
+            <!-- Section: What is it? -->
+            <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-1">
+              <h4 class="text-[12px] font-semibold text-[#f4f4f5]">What is it?</h4>
+              <p id="content-what" class="text-[12.5px] text-[#d4d4d8] leading-relaxed">
+                It describes what the Scrum Team wants to achieve during the Sprint. It helps the team focus on an <span class="text-[#f4f4f5] font-medium">outcome</span> rather than simply completing a list of tasks.
+              </p>
+            </div>
+
+            <!-- Section: Why does it matter? -->
+            <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-1">
+              <h4 class="text-[12px] font-semibold text-[#f4f4f5]">Why does it matter?</h4>
+              <p id="content-why" class="text-[12.5px] text-[#d4d4d8] leading-relaxed">
+                Without a shared goal, team members may work on separate tasks without understanding how their work contributes to the same result.
+              </p>
+            </div>
+
+            <!-- Section: How do we use it in Scrumify? -->
+            <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-1">
+              <h4 class="text-[12px] font-semibold text-[#f4f4f5]">How do we use it in Scrumify?</h4>
+              <p id="content-how" class="text-[12.5px] text-[#d4d4d8] leading-relaxed">
+                When planning a Sprint, the team defines a <span class="font-mono text-[11.5px] text-[#a5b4fc]">Sprint Goal</span> to describe the outcome they want to achieve. The goal remains visible throughout the <span class="text-[#f4f4f5] font-medium">Active Sprint</span> so everyone can stay aligned.
+              </p>
+            </div>
+
+            <!-- Section: Practical Example (Inset Surface) -->
+            <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-2">
+              <h4 class="text-[12px] font-semibold text-[#f4f4f5]">Practical Example</h4>
+              <div class="px-3.5 py-2.5 rounded-lg bg-[#101116] border border-white/[0.08] flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[15px] text-[#34d399] mt-0.5 shrink-0">flag</span>
+                <p id="content-example" class="text-[12px] text-[#d4d4d8] leading-relaxed">
+                  <span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Sprint Goal:</span> Allow students to register for available courses online.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section: Related Concepts -->
+            <div class="pt-3.5 border-t border-white/[0.06] flex flex-col gap-2">
+              <h4 class="text-[12px] font-semibold text-[#8a8b98]">Related Concepts</h4>
+              <div id="content-related" class="flex flex-wrap items-center gap-2">
+                <button type="button" data-related="sprint-planning" class="px-2.5 py-1 rounded-md bg-[#1d1e25] hover:bg-[#252630] border border-white/[0.08] text-[11.5px] font-medium text-[#d4d4d8] hover:text-[#f4f4f5] inline-flex items-center gap-1.5 transition-colors">
+                  <span>Sprint Planning</span>
+                  <span class="material-symbols-outlined text-[13px] text-[#8a8b98]">arrow_forward</span>
+                </button>
+                <button type="button" data-related="product-backlog" class="px-2.5 py-1 rounded-md bg-[#1d1e25] hover:bg-[#252630] border border-white/[0.08] text-[11.5px] font-medium text-[#d4d4d8] hover:text-[#f4f4f5] inline-flex items-center gap-1.5 transition-colors">
+                  <span>Product Backlog</span>
+                  <span class="material-symbols-outlined text-[13px] text-[#8a8b98]">arrow_forward</span>
+                </button>
+                <button type="button" data-related="active-sprint" class="px-2.5 py-1 rounded-md bg-[#1d1e25] hover:bg-[#252630] border border-white/[0.08] text-[11.5px] font-medium text-[#d4d4d8] hover:text-[#f4f4f5] inline-flex items-center gap-1.5 transition-colors">
+                  <span>Active Sprint</span>
+                  <span class="material-symbols-outlined text-[13px] text-[#8a8b98]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const TOPICS = {
+        'sprint-goal': {
+          title: 'Sprint Goal',
+          relevant: true,
+          intro: 'A Sprint Goal is the single objective that gives the Sprint a clear direction.',
+          what: 'It describes what the Scrum Team wants to achieve during the Sprint. It helps the team focus on an <span class="text-[#f4f4f5] font-medium">outcome</span> rather than simply completing a list of tasks.',
+          why: 'Without a shared goal, team members may work on separate tasks without understanding how their work contributes to the same result.',
+          how: 'When planning a Sprint, the team defines a <span class="font-mono text-[11.5px] text-[#a5b4fc]">Sprint Goal</span> to describe the outcome they want to achieve. The goal remains visible throughout the <span class="text-[#f4f4f5] font-medium">Active Sprint</span> so everyone can stay aligned.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Sprint Goal:</span> Allow students to register for available courses online.',
+          related: [
+            { id: 'sprint-planning', label: 'Sprint Planning' },
+            { id: 'product-backlog', label: 'Product Backlog' },
+            { id: 'active-sprint', label: 'Active Sprint' }
+          ]
+        },
+        'active-sprint': {
+          title: 'Active Sprint',
+          relevant: true,
+          intro: 'The Active Sprint is the current timeboxed work cycle where your team builds and delivers the Sprint Goal.',
+          what: 'A Sprint usually lasts 1–2 weeks for student teams. During the Active Sprint, the team focuses only on the items committed for this cycle.',
+          why: 'Keeping a fixed scope protects the team from last-minute distractions and helps everyone finish usable features on time.',
+          how: 'Use the <span class="font-mono text-[11.5px] text-[#a5b4fc]">Active Sprint</span> board to move tasks across <span class="text-[#f4f4f5] font-medium">To Do</span>, <span class="text-[#f4f4f5] font-medium">In Progress</span>, <span class="text-[#f4f4f5] font-medium">In Review</span>, and <span class="text-[#f4f4f5] font-medium">Done</span>.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Sprint 4 (Dec 10–24):</span> 5 PBIs committed, 8 of 14 tasks completed so far.',
+          related: [
+            { id: 'sprint-goal', label: 'Sprint Goal' },
+            { id: 'tasks', label: 'Tasks' },
+            { id: 'daily-scrum', label: 'Daily Scrum' }
+          ]
+        },
+        'tasks': {
+          title: 'Tasks',
+          relevant: true,
+          intro: 'Tasks are the small, concrete steps needed to complete a Product Backlog Item.',
+          what: 'While a PBI describes what a user needs, Tasks break that work down into technical steps a developer can pick up and finish in a few hours.',
+          why: 'Small tasks make progress visible every day and help teammates spot blockers early instead of waiting until the end of the Sprint.',
+          how: 'Open any PBI or click <span class="font-mono text-[11.5px] text-[#a5b4fc]">+ New Task</span> on the Active Sprint board to add tasks, assign owners, and estimate hours.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">TASK-041 (3h):</span> Validate course seat capacity on enrollment.',
+          related: [
+            { id: 'product-backlog-item', label: 'Product Backlog Item' },
+            { id: 'active-sprint', label: 'Active Sprint' }
+          ]
+        },
+        'daily-scrum': {
+          title: 'Daily Scrum',
+          relevant: true,
+          intro: 'A quick 15-minute check-in for the team to align on progress and blockers.',
+          what: 'Every day during the Sprint, team members briefly share what they completed, what they are working on next, and anything slowing them down.',
+          why: 'For student teams juggling classes, a short daily sync prevents duplicated effort and keeps everyone unblocked.',
+          how: 'Click <span class="font-mono text-[11.5px] text-[#a5b4fc]">Daily Note</span> in the top header to jot down your daily updates without leaving the board.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Daily Note:</span> Finished enrollment schema; next up is seat validation API.',
+          related: [
+            { id: 'active-sprint', label: 'Active Sprint' },
+            { id: 'tasks', label: 'Tasks' }
+          ]
+        },
+        'sprint-planning': {
+          title: 'Sprint Planning',
+          relevant: false,
+          intro: 'Sprint Planning is where the team decides what to build in the upcoming Sprint and how to achieve it.',
+          what: 'At the start of a Sprint, the team reviews top-priority Product Backlog Items, sets a Sprint Goal, and breaks work into Tasks.',
+          why: 'Planning together ensures the team commits to a realistic workload rather than overpromising.',
+          how: 'Create a Sprint under <span class="font-mono text-[11.5px] text-[#a5b4fc]">All Sprints</span>, write a clear Sprint Goal, and pull ready PBIs from the Product Backlog.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Sprint 4 Plan:</span> 13 Story Points selected across 3 core enrollment PBIs.',
+          related: [
+            { id: 'sprint-goal', label: 'Sprint Goal' },
+            { id: 'product-backlog', label: 'Product Backlog' },
+            { id: 'story-points', label: 'Story Points' }
+          ]
+        },
+        'product-backlog': {
+          title: 'Product Backlog',
+          relevant: false,
+          intro: 'The Product Backlog is the single prioritized list of everything your team might build for the product.',
+          what: 'It holds features, improvements, and bug fixes ordered from highest to lowest value so the team always knows what matters most next.',
+          why: 'A well-ordered backlog keeps your team from working on low-impact extras before core user flows are ready.',
+          how: 'Navigate to <span class="font-mono text-[11.5px] text-[#a5b4fc]">Product Backlog › All PBIs</span> to create items, assign Story Points, and drag priority order.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Top PBI:</span> SCR-18 Allow students to register for available courses (5 pts).',
+          related: [
+            { id: 'product-backlog-item', label: 'Product Backlog Item' },
+            { id: 'sprint-planning', label: 'Sprint Planning' }
+          ]
+        }
+      };
+
+      const panel = document.getElementById('scrum-help-panel');
+      const headerHelpBtn = document.getElementById('header-help-btn');
+      const closeHelpBtn = document.getElementById('close-help-btn');
+      const searchInput = document.getElementById('topic-search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const emptyState = document.getElementById('empty-search-state');
+      const topicItems = Array.from(document.querySelectorAll('.topic-item'));
+      const topicGroups = Array.from(document.querySelectorAll('.topic-group'));
+
+      function renderTopic(topicId) {
+        const data = TOPICS[topicId] || {
+          title: topicId.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '),
+          relevant: false,
+          intro: 'A core Scrum concept used in Scrumify to keep student teams aligned.',
+          what: 'This concept helps structure how your team plans, collaborates, and delivers working software each Sprint.',
+          why: 'Using lightweight Scrum practices keeps everyone on the same page without heavy process overhead.',
+          how: 'Explore related sections in your Scrumify project sidebar to apply this concept directly in your workflow.',
+          example: '<span class="font-mono text-[11.5px] text-[#f4f4f5] font-medium">Tip:</span> Keep descriptions short and focused on student user outcomes.',
+          related: [
+            { id: 'sprint-goal', label: 'Sprint Goal' },
+            { id: 'active-sprint', label: 'Active Sprint' }
+          ]
+        };
+
+        document.getElementById('content-title').textContent = data.title;
+        document.getElementById('content-intro').textContent = data.intro;
+        document.getElementById('content-what').innerHTML = data.what;
+        document.getElementById('content-why').innerHTML = data.why;
+        document.getElementById('content-how').innerHTML = data.how;
+        document.getElementById('content-example').innerHTML = data.example;
+
+        const badge = document.getElementById('content-context-badge');
+        badge.hidden = !data.relevant;
+
+        const relatedEl = document.getElementById('content-related');
+        relatedEl.innerHTML = data.related.map(r => (
+          `<button type="button" data-related="${r.id}" class="px-2.5 py-1 rounded-md bg-[#1d1e25] hover:bg-[#252630] border border-white/[0.08] text-[11.5px] font-medium text-[#d4d4d8] hover:text-[#f4f4f5] inline-flex items-center gap-1.5 transition-colors">
+            <span>${r.label}</span>
+            <span class="material-symbols-outlined text-[13px] text-[#8a8b98]">arrow_forward</span>
+          </button>`
+        )).join('');
+
+        topicItems.forEach(btn => {
+          const active = btn.dataset.topic === topicId;
+          btn.classList.toggle('is-active', active);
+          btn.classList.toggle('bg-[#6366f1]/15', active);
+          btn.classList.toggle('border-[#6366f1]', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-[#f4f4f5]', active);
+          btn.classList.toggle('font-medium', active);
+          btn.classList.toggle('text-[#d4d4d8]', !active);
+        });
+      }
+
+      function filterTopics(query) {
+        const q = query.trim().toLowerCase();
+        clearSearchBtn.hidden = q.length === 0;
+        let visibleCount = 0;
+
+        topicGroups.forEach(group => {
+          let groupVisible = 0;
+          group.querySelectorAll('.topic-item').forEach(item => {
+            const match = item.textContent.toLowerCase().includes(q);
+            item.hidden = !match;
+            if (match) {
+              groupVisible++;
+              visibleCount++;
+            }
+          });
+          group.hidden = groupVisible === 0;
+        });
+
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      topicItems.forEach(btn => {
+        btn.addEventListener('click', () => renderTopic(btn.dataset.topic));
+      });
+
+      document.getElementById('content-related').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-related]');
+        if (btn) renderTopic(btn.dataset.related);
+      });
+
+      document.querySelectorAll('[data-open-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          panel.hidden = false;
+          renderTopic(btn.dataset.openTopic);
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => filterTopics(e.target.value));
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterTopics('');
+        searchInput.focus();
+      });
+      emptyResetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterTopics('');
+        searchInput.focus();
+      });
+
+      closeHelpBtn.addEventListener('click', () => { panel.hidden = true; });
+      headerHelpBtn.addEventListener('click', () => { panel.hidden = !panel.hidden; });
+
+      const mobileSelect = document.getElementById('mobile-topic-select');
+      if (mobileSelect) {
+        mobileSelect.addEventListener('change', (e) => renderTopic(e.target.value));
+      }
+    })();
+  </script>
+
+
+</body></html>

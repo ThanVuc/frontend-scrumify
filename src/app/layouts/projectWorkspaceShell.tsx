@@ -6,6 +6,8 @@ import { DailyNoteFloatingPanel } from "@/features/daily-note";
 import {
   GUIDANCE_SCOPE,
   GuidanceFloatingWidget,
+  isStarterHelpOpened,
+  markStarterHelpOpened,
   type GuidanceScope,
 } from "@/features/guidance";
 import {
@@ -13,6 +15,7 @@ import {
   useSprintRetrospective,
 } from "@/features/retrospective";
 import { useProjectDetail } from "@/features/scrum";
+import { ScrumHelpPanel } from "@/features/scrum-help";
 import { queryClient } from "@/lib/query-client";
 import { DAILY_NEWS_QUERY_KEYS } from "@/shared/constants/queryKeys";
 
@@ -56,24 +59,68 @@ export const ProjectWorkspaceShell = () => {
   const location = useLocation();
   const [isRetroFeedbackOpen, setIsRetroFeedbackOpen] = useState(false);
   const [isDailyNoteOpen, setIsDailyNoteOpen] = useState(false);
+  const [isScrumHelpOpen, setIsScrumHelpOpen] = useState(false);
   const [dailyNoteProjectId, setDailyNoteProjectId] = useState<string | null>(
     null,
   );
+  const [openedHelpProjects, setOpenedHelpProjects] = useState<
+    Record<string, boolean>
+  >({});
   const { data: project } = useProjectDetail(id);
 
   const isDailyNoteActive = Boolean(
     id && dailyNoteProjectId === id && isDailyNoteOpen,
   );
   const hasOpenedDailyNote = Boolean(id && dailyNoteProjectId === id);
+  const isScrumHelpOpened = Boolean(
+    id && (openedHelpProjects[id] || isStarterHelpOpened(id)),
+  );
+
+  const handleOpenDailyNote = () => {
+    if (!id) return;
+    setIsScrumHelpOpen(false);
+    if (dailyNoteProjectId !== id) {
+      setDailyNoteProjectId(id);
+    }
+    setIsDailyNoteOpen(true);
+  };
 
   const handleToggleDailyNote = () => {
     if (!id) return;
+    setIsScrumHelpOpen(false);
     if (dailyNoteProjectId !== id) {
       setDailyNoteProjectId(id);
       setIsDailyNoteOpen(true);
       return;
     }
     setIsDailyNoteOpen((prev) => !prev);
+  };
+
+  const markHelpCompletedForProject = (projectId: string) => {
+    markStarterHelpOpened(projectId);
+    setOpenedHelpProjects((prev) =>
+      prev[projectId] ? prev : { ...prev, [projectId]: true },
+    );
+  };
+
+  const handleOpenScrumHelp = () => {
+    if (!id) return;
+    setIsDailyNoteOpen(false);
+    setIsScrumHelpOpen(true);
+    markHelpCompletedForProject(id);
+  };
+
+  const handleToggleScrumHelp = () => {
+    setIsScrumHelpOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsDailyNoteOpen(false);
+        if (id) {
+          markHelpCompletedForProject(id);
+        }
+      }
+      return next;
+    });
   };
 
   const activeSprintId = project?.activeSprint?.id;
@@ -110,9 +157,17 @@ export const ProjectWorkspaceShell = () => {
             : undefined,
           isDailyNoteOpen: isDailyNoteActive,
           onToggleDailyNote: id ? handleToggleDailyNote : undefined,
+          isScrumHelpOpen,
+          onToggleScrumHelp: id ? handleToggleScrumHelp : undefined,
         }}
       />
       <DailyCheckinGuard projectId={id} sprintId={activeSprintId} />
+      {id && (
+        <ScrumHelpPanel
+          open={isScrumHelpOpen}
+          onClose={() => setIsScrumHelpOpen(false)}
+        />
+      )}
       {id && hasOpenedDailyNote && (
         <DailyNoteFloatingPanel
           key={id}
@@ -135,6 +190,9 @@ export const ProjectWorkspaceShell = () => {
           activeSprintId={activeSprintId}
           routeScope={routeContext.scope}
           routeEntityId={routeContext.entityId}
+          isScrumHelpOpened={isScrumHelpOpened}
+          onOpenDailyNote={handleOpenDailyNote}
+          onOpenScrumHelp={handleOpenScrumHelp}
         />
       )}
     </>

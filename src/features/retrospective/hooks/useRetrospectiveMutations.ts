@@ -1,6 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/query-client";
-import { RETROSPECTIVE_QUERY_KEYS } from "@/shared/constants/queryKeys";
+import {
+  GUIDANCE_QUERY_KEYS,
+  RETROSPECTIVE_QUERY_KEYS,
+} from "@/shared/constants/queryKeys";
 import {
   completeRetrospective,
   createActionItem,
@@ -38,6 +41,9 @@ export const useDismissRetroItem = (projectId: string, sprintId: string) => {
       queryClient.invalidateQueries({
         queryKey: RETROSPECTIVE_QUERY_KEYS.projectRoot(projectId),
       });
+      queryClient.invalidateQueries({
+        queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
+      });
     },
   });
 };
@@ -58,6 +64,9 @@ export const useCreateActionItem = (projectId: string, sprintId: string) => {
       queryClient.invalidateQueries({
         queryKey: RETROSPECTIVE_QUERY_KEYS.projectRoot(projectId),
       });
+      queryClient.invalidateQueries({
+        queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
+      });
     },
   });
 };
@@ -72,6 +81,9 @@ export const useDeleteActionItem = (projectId: string, sprintId: string) => {
       });
       queryClient.invalidateQueries({
         queryKey: RETROSPECTIVE_QUERY_KEYS.projectRoot(projectId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
       });
     },
   });
@@ -90,6 +102,9 @@ export const useCompleteRetrospective = (
       queryClient.invalidateQueries({
         queryKey: RETROSPECTIVE_QUERY_KEYS.projectRoot(projectId),
       });
+      queryClient.invalidateQueries({
+        queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
+      });
     },
   });
 };
@@ -106,6 +121,9 @@ export const useUpdateActionItemStatus = (projectId: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: RETROSPECTIVE_QUERY_KEYS.projectRoot(projectId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: GUIDANCE_QUERY_KEYS.projectRoot(projectId),
       });
     },
   });

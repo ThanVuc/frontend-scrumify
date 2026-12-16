@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { NotebookPenIcon } from "lucide-react";
+import { HelpCircleIcon, NotebookPenIcon } from "lucide-react";
 import {
   Link,
   Outlet,
@@ -179,6 +179,29 @@ export const ProjectLayout = () => {
             </BreadcrumbList>
           </Breadcrumb>
           <div className="ml-auto flex items-center gap-2">
+            {parentContext?.onToggleScrumHelp && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <button
+                      type="button"
+                      onClick={parentContext.onToggleScrumHelp}
+                      aria-label={t("projectNav.scrumHelp")}
+                      aria-pressed={Boolean(parentContext.isScrumHelpOpen)}
+                      className={cn(
+                        "inline-flex size-8 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40",
+                        parentContext.isScrumHelpOpen
+                          ? "border-accent/40 bg-accent/15 text-accent"
+                          : "border-border bg-surface text-muted-foreground hover:bg-surface-elevated hover:text-foreground",
+                      )}
+                    />
+                  }
+                >
+                  <HelpCircleIcon className="size-4" />
+                </TooltipTrigger>
+                <TooltipContent>{t("projectNav.scrumHelp")}</TooltipContent>
+              </Tooltip>
+            )}
             {parentContext?.onToggleDailyNote && (
               <Tooltip>
                 <TooltipTrigger
