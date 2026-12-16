@@ -1034,7 +1034,8 @@
       "gettingStarted": "Bắt đầu với Scrum",
       "productPlanning": "Lập kế hoạch sản phẩm",
       "duringSprint": "Trong quá trình Sprint",
-      "sprintCompletion": "Kết thúc Sprint"
+      "sprintCompletion": "Kết thúc Sprint",
+      "tipsAndTricks": "Mẹo & Chuẩn thực tế"
     },
     "contexts": {
       "activeSprint": "Active Sprint",
@@ -1047,7 +1048,8 @@
     },
     "categories": {
       "scrumGuide": "Scrum Guide",
-      "scrumifyConvention": "Quy ước Scrumify"
+      "scrumifyConvention": "Quy ước Scrumify",
+      "practicalTrick": "Mẹo thực tế"
     },
     "sections": {
       "whatIsIt": "Khái niệm là gì?",

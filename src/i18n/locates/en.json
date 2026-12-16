@@ -1034,7 +1034,8 @@
       "gettingStarted": "Getting Started",
       "productPlanning": "Product Planning",
       "duringSprint": "During the Sprint",
-      "sprintCompletion": "Sprint Completion"
+      "sprintCompletion": "Sprint Completion",
+      "tipsAndTricks": "Tricks & Standards"
     },
     "contexts": {
       "activeSprint": "Active Sprint",
@@ -1047,7 +1048,8 @@
     },
     "categories": {
       "scrumGuide": "Scrum Guide",
-      "scrumifyConvention": "Scrumify Convention"
+      "scrumifyConvention": "Scrumify Convention",
+      "practicalTrick": "Everyday Trick"
     },
     "sections": {
       "whatIsIt": "What is it?",

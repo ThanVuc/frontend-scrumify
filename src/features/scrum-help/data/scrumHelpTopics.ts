@@ -9,6 +9,7 @@ export const SCRUM_HELP_GROUPS: readonly ScrumHelpGroup[] = [
   { id: "product-planning", labelKey: "scrumHelp.groups.productPlanning" },
   { id: "during-sprint", labelKey: "scrumHelp.groups.duringSprint" },
   { id: "sprint-completion", labelKey: "scrumHelp.groups.sprintCompletion" },
+  { id: "tips-and-tricks", labelKey: "scrumHelp.groups.tipsAndTricks" },
 ] as const;
 
 export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
@@ -195,7 +196,13 @@ export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
     id: "product-backlog-item",
     groupId: "product-planning",
     category: "SCRUM_GUIDE",
-    relatedTopicIds: ["product-backlog", "tasks", "story-points"],
+    relatedTopicIds: [
+      "product-backlog",
+      "tasks",
+      "story-points",
+      "user-story-template",
+      "acceptance-criteria",
+    ],
     content: {
       en: {
         title: "Product Backlog Item (PBI)",
@@ -271,7 +278,11 @@ export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
     id: "story-points",
     groupId: "product-planning",
     category: "SCRUMIFY_CONVENTION",
-    relatedTopicIds: ["product-backlog-item", "sprint-planning"],
+    relatedTopicIds: [
+      "product-backlog-item",
+      "sprint-planning",
+      "fibonacci-estimation",
+    ],
     content: {
       en: {
         title: "Story Points",
@@ -411,7 +422,13 @@ export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
     id: "tasks",
     groupId: "during-sprint",
     category: "SCRUMIFY_CONVENTION",
-    relatedTopicIds: ["product-backlog-item", "active-sprint", "daily-scrum"],
+    relatedTopicIds: [
+      "product-backlog-item",
+      "active-sprint",
+      "daily-scrum",
+      "task-sizing-rule",
+      "pr-and-code-review",
+    ],
     content: {
       en: {
         title: "Tasks",
@@ -449,7 +466,12 @@ export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
     id: "daily-scrum",
     groupId: "during-sprint",
     category: "SCRUM_GUIDE",
-    relatedTopicIds: ["daily-checkin-note", "active-sprint", "tasks"],
+    relatedTopicIds: [
+      "daily-checkin-note",
+      "active-sprint",
+      "tasks",
+      "standup-3-questions",
+    ],
     content: {
       en: {
         title: "Daily Scrum",
@@ -521,7 +543,12 @@ export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
     id: "increment",
     groupId: "sprint-completion",
     category: "SCRUM_GUIDE",
-    relatedTopicIds: ["sprint-review", "scrum-artifacts", "product-backlog-item"],
+    relatedTopicIds: [
+      "sprint-review",
+      "scrum-artifacts",
+      "product-backlog-item",
+      "definition-of-done",
+    ],
     content: {
       en: {
         title: "Increment",
@@ -620,6 +647,284 @@ export const SCRUM_HELP_TOPICS: readonly ScrumHelpTopic[] = [
           "Scrumify yêu cầu tất cả thành viên gửi phản hồi ẩn danh trước khi hoàn thành Active Sprint và lưu Action Items xuyên suốt các Sprint.",
         example:
           "Điểm cần cải thiện: 'PR dồn sát giờ đóng Sprint' → Action Item: 'Review PR trong vòng 24h'.",
+      },
+    },
+  },
+  {
+    id: "user-story-template",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: [
+      "product-backlog-item",
+      "acceptance-criteria",
+      "definition-of-done",
+    ],
+    content: {
+      en: {
+        title: "User Story Template",
+        summary:
+          "The classic 'As a <user>, I want <goal>, so that <reason>' format everyone uses for PBIs.",
+        whatIsIt:
+          "An informal industry standard for writing Product Backlog Items (PBIs) from the user's perspective instead of just listing technical tasks.",
+        whyItMatters:
+          "Without 'so that <reason>', developers build features blindly and may miss the real business need or pick an over-complicated solution.",
+        howWeUseIt:
+          "Write the User Story in the PBI title or description when creating a new item in Product Backlog, then break it down into technical child tasks.",
+        scrumifyNote:
+          "Scrumify doesn't enforce a strict template on PBI titles, so teams use short titles in the list and place the full 'As a / I want / So that' statement in the PBI description.",
+        example:
+          "As a Project Member, I want to filter tasks by assignee, so that I can quickly see my own workload during Daily Scrum.",
+      },
+      vi: {
+        title: "Mẫu User Story (As a / I want / So that)",
+        summary:
+          "Công thức chuẩn không chính thức: 'Với vai trò <ai>, tôi muốn <làm gì>, để <đạt giá trị gì>'.",
+        whatIsIt:
+          "Một quy ước phổ biến trong giới Agile để mô tả PBI theo góc nhìn người dùng thay vì chỉ ghi đầu việc kỹ thuật khô khan.",
+        whyItMatters:
+          "Nếu thiếu vế 'để <đạt giá trị gì>', dev dễ code máy móc mà không hiểu mục đích thật sự, dẫn đến làm thừa hoặc sai hướng.",
+        howWeUseIt:
+          "Đặt tiêu đề PBI ngắn gọn để dễ đọc trên bảng, còn câu 'Là một..., tôi muốn..., để...' viết ở phần mô tả PBI trong Product Backlog.",
+        scrumifyNote:
+          "Scrumify không ép buộc định dạng tiêu đề PBI, nhưng viết User Story trong mô tả giúp cả team và QA hiểu cùng một ngữ cảnh.",
+        example:
+          "Là một thành viên dự án, tôi muốn lọc task theo người phụ trách, để xem nhanh việc của mình trong buổi Daily Scrum.",
+      },
+    },
+  },
+  {
+    id: "acceptance-criteria",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: [
+      "user-story-template",
+      "definition-of-done",
+      "product-backlog-item",
+    ],
+    content: {
+      en: {
+        title: "Acceptance Criteria (Given / When / Then)",
+        summary:
+          "Concrete test-like conditions that define when a PBI actually works as expected.",
+        whatIsIt:
+          "A short checklist or 'Given <context>, When <action>, Then <outcome>' scenarios attached to a PBI before development starts.",
+        whyItMatters:
+          "Prevents 'I thought it worked differently!' surprises between Product Owner, developer, and QA at the end of the Sprint.",
+        howWeUseIt:
+          "List 2–5 bullet points in the PBI description covering the happy path, validation errors, and edge cases before moving the PBI into a Sprint.",
+        scrumifyNote:
+          "Clear Acceptance Criteria also make it much easier to split a PBI into accurate child tasks during Sprint Planning.",
+        example:
+          "Given I am on the Login page, When I enter a wrong password 5 times, Then my account is locked for 15 minutes and an error toast appears.",
+      },
+      vi: {
+        title: "Tiêu chí nghiệm thu (Given / When / Then)",
+        summary:
+          "Các điều kiện cụ thể theo mẫu 'Giả sử / Khi / Thì' để biết chắc chắn khi nào PBI đạt yêu cầu.",
+        whatIsIt:
+          "Danh sách ngắn hoặc các kịch bản 'Given <ngữ cảnh>, When <hành động>, Then <kết quả>' gắn kèm PBI trước khi bắt tay vào code.",
+        whyItMatters:
+          "Tránh tình trạng cuối Sprint mỗi người hiểu một kiểu giữa PO, Dev và QA.",
+        howWeUseIt:
+          "Ghi 2–5 gạch đầu dòng trong phần mô tả PBI (bao gồm luồng chính, lỗi nhập liệu và edge case) trước khi đưa PBI vào Sprint.",
+        scrumifyNote:
+          "Acceptance Criteria rõ ràng cũng giúp việc tách PBI thành các Task con trong Sprint Planning nhanh và chính xác hơn.",
+        example:
+          "Given đang ở trang Đăng nhập, When nhập sai mật khẩu 5 lần, Then khóa tài khoản 15 phút và hiện thông báo lỗi.",
+      },
+    },
+  },
+  {
+    id: "definition-of-done",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: [
+      "increment",
+      "acceptance-criteria",
+      "pr-and-code-review",
+    ],
+    content: {
+      en: {
+        title: "Definition of Done (DoD)",
+        summary:
+          "A shared team checklist that every PBI must pass before anyone calls it 'Done'.",
+        whatIsIt:
+          "An agreed quality bar across the whole team (e.g., code reviewed, tests passing, no console errors, deployed to staging).",
+        whyItMatters:
+          "Stops '90% done' work from piling up—without DoD, 'Done' for one person means 'compiles locally' while for another it means 'live in production'.",
+        howWeUseIt:
+          "Only drag a task or PBI to the Done column on the Active Sprint board after every item on your team's DoD checklist is satisfied.",
+        scrumifyNote:
+          "Keep your DoD visible in your Project Overview or team agreement so new members know the exact bar from day one.",
+        example:
+          "Team DoD: 1) Acceptance Criteria verified, 2) Build & lint pass, 3) PR reviewed & merged, 4) Tested on staging.",
+      },
+      vi: {
+        title: "Định nghĩa Hoàn thành (DoD)",
+        summary:
+          "Checklist chất lượng chung mà mọi PBI phải đạt trước khi được kéo sang cột Done.",
+        whatIsIt:
+          "Thỏa thuận chung của cả nhóm về tiêu chuẩn hoàn thiện (ví dụ: đã review PR, pass build/test, không lỗi console, đã kiểm tra trên staging).",
+        whyItMatters:
+          "Chấm dứt tình trạng 'xong 90%'—tránh việc một người hiểu Done là 'chạy được trên máy mình' còn người khác hiểu là 'đã lên staging'.",
+        howWeUseIt:
+          "Chỉ kéo Task hoặc PBI sang cột Done trên Active Sprint board khi đã đáp ứng đủ mọi mục trong DoD của nhóm.",
+        scrumifyNote:
+          "Nên thống nhất DoD ngắn gọn 3–5 ý ngay từ đầu dự án để thành viên mới vào cũng nắm được chuẩn chung.",
+        example:
+          "DoD của nhóm: 1) Đạt hết Acceptance Criteria, 2) Pass build & lint, 3) Đã được review & merge PR, 4) Đã test trên staging.",
+      },
+    },
+  },
+  {
+    id: "task-sizing-rule",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: ["tasks", "active-sprint", "daily-scrum"],
+    content: {
+      en: {
+        title: "Keep Tasks Small (1–4 Hours)",
+        summary:
+          "Break PBIs into bite-sized tasks that take half a day or less so progress is visible daily.",
+        whatIsIt:
+          "A practical rule of thumb: if a child Task takes longer than 1 day, split it into smaller concrete steps (API, UI, tests).",
+        whyItMatters:
+          "A giant 4-day task sits in 'In Progress' all week—nobody can tell if you're cruising or stuck until it's too late.",
+        howWeUseIt:
+          "When planning a Sprint or picking up a PBI, create separate child Tasks (e.g., Backend endpoint, Frontend form, Unit tests) instead of one generic 'Build feature' task.",
+        scrumifyNote:
+          "Small tasks make the Active Sprint Kanban board flow smoothly and keep your Daily Check-in progress updates concrete.",
+        example:
+          "Instead of 'Build Retro feature (3 days)', split into: 'Create retro API endpoint', 'Build retro modal UI', and 'Wire retro submit flow'.",
+      },
+      vi: {
+        title: "Chia Task nhỏ (1–4 giờ / dưới 1 ngày)",
+        summary:
+          "Tách PBI thành các Task gọn nhẹ làm xong trong nửa ngày để tiến độ luôn nhìn thấy rõ mỗi ngày.",
+        whatIsIt:
+          "Quy tắc thực tế: nếu một Task con mất hơn 1 ngày mới xong, hãy tách nhỏ thêm theo từng phần việc cụ thể (API, UI, test).",
+        whyItMatters:
+          "Một Task khổng lồ nằm im ở cột 'In Progress' suốt 4 ngày khiến cả nhóm không biết bạn đang làm trơn tru hay bị kẹt.",
+        howWeUseIt:
+          "Khi tách Task cho PBI, hãy tạo các Task riêng biệt (ví dụ: viết API, làm giao diện, nối dữ liệu) thay vì một Task chung chung 'Làm tính năng X'.",
+        scrumifyNote:
+          "Task nhỏ giúp bảng Active Sprint dịch chuyển liên tục và giúp bạn cập nhật Daily Check-in rõ ràng hơn nhiều.",
+        example:
+          "Thay vì 'Làm tính năng Retro (3 ngày)', hãy tách thành: 'Tạo API Retro', 'Làm UI modal Retro', 'Ghép API và test luồng gửi'.",
+      },
+    },
+  },
+  {
+    id: "fibonacci-estimation",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: ["story-points", "product-backlog-item", "sprint-planning"],
+    content: {
+      en: {
+        title: "Fibonacci Estimation (1, 2, 3, 5, 8, 13)",
+        summary:
+          "Estimate PBIs by relative size using Fibonacci numbers instead of guessing exact hours.",
+        whatIsIt:
+          "A widely adopted sizing scale (1, 2, 3, 5, 8, 13...) where bigger numbers reflect both larger effort and higher uncertainty.",
+        whyItMatters:
+          "Humans are bad at guessing exact hours ('will this take 6h or 7h?'), but great at comparing ('this looks about twice as big as our 2-point login PBI').",
+        howWeUseIt:
+          "Pick one simple baseline PBI as a '2', compare new PBIs against it, and assign the nearest Fibonacci number to the PBI's Story Points field.",
+        scrumifyNote:
+          "If a PBI gets 13 or higher, treat it as a signal to split it into smaller PBIs before pulling it into a Sprint.",
+        example:
+          "1 pt = text/copy tweak, 2 pts = simple CRUD form, 5 pts = multi-step workflow with edge cases, 8+ pts = consider splitting.",
+      },
+      vi: {
+        title: "Ước lượng theo dãy Fibonacci (1, 2, 3, 5, 8, 13)",
+        summary:
+          "Đo độ lớn tương đối của PBI bằng dãy Fibonacci thay vì cố đoán chính xác từng giờ.",
+        whatIsIt:
+          "Thang điểm phổ biến (1, 2, 3, 5, 8, 13...) với khoảng cách giãn rộng dần để phản ánh cả khối lượng việc lẫn độ mơ hồ.",
+        whyItMatters:
+          "Rất khó đoán đúng 'làm mất 6 tiếng hay 7 tiếng', nhưng cực dễ so sánh 'PBI này to cỡ gấp đôi PBI 2 điểm hôm trước'.",
+        howWeUseIt:
+          "Chọn một PBI quen thuộc làm chuẩn '2 điểm', so sánh các PBI mới với chuẩn đó rồi điền Story Points tương ứng.",
+        scrumifyNote:
+          "Nếu một PBI bị ước lượng từ 13 điểm trở lên, đó là dấu hiệu nên tách nhỏ thành nhiều PBI trước khi đưa vào Sprint.",
+        example:
+          "1 pt = sửa giao diện/chữ nhỏ, 2 pts = form CRUD đơn giản, 5 pts = luồng nhiều bước có xử lý lỗi, 8+ pts = cân nhắc tách nhỏ.",
+      },
+    },
+  },
+  {
+    id: "standup-3-questions",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: ["daily-scrum", "daily-checkin-note", "active-sprint"],
+    content: {
+      en: {
+        title: "Standup 3-Question Formula",
+        summary:
+          "Keep Daily Scrum under 15 minutes with: What I finished, What I'm doing today, What's blocking me.",
+        whatIsIt:
+          "The go-to structure developers use in Daily Scrum and async check-ins so updates stay focused on the Sprint Goal.",
+        whyItMatters:
+          "Without structure, standups turn into 40-minute technical debates or vague 'still working on it' updates.",
+        howWeUseIt:
+          "Answer the 3 questions concisely in your Daily Check-in or standup, and take deep technical discussions offline right after the standup.",
+        scrumifyNote:
+          "Scrumify's Daily Check-in prompt is built around this exact rhythm—use it to flag blockers early so teammates can unblock you.",
+        example:
+          "Yesterday: Finished Retro modal UI. Today: Wiring submit API. Blockers: Waiting on BE error code format for duplicate submissions.",
+      },
+      vi: {
+        title: "Công thức 3 câu hỏi Daily Standup",
+        summary:
+          "Giữ Daily Scrum gọn dưới 15 phút với 3 ý: Hôm qua xong gì, Hôm nay làm gì, Có vướng mắc gì không.",
+        whatIsIt:
+          "Khung cập nhật chuẩn giúp buổi Daily Scrum (hoặc check-in bất đồng bộ) đi thẳng vào trọng tâm tiến độ Sprint.",
+        whyItMatters:
+          "Không có khung sẵn, buổi họp rất dễ bị kéo dài thành tranh luận kỹ thuật 40 phút hoặc báo cáo chung chung 'vẫn đang làm'.",
+        howWeUseIt:
+          "Trả lời ngắn gọn 3 ý khi họp hoặc điền Daily Check-in; nếu cần bàn sâu kỹ thuật, hẹn nhau trao đổi riêng ngay sau cuộc họp.",
+        scrumifyNote:
+          "Daily Check-in trong Scrumify được thiết kế theo đúng nhịp này—hãy ghi rõ blocker để đồng đội hỗ trợ kịp thời.",
+        example:
+          "Hôm qua: Xong UI modal Retro. Hôm nay: Nối API submit. Vướng mắc: Đang chờ BE chốt mã lỗi khi gửi trùng.",
+      },
+    },
+  },
+  {
+    id: "pr-and-code-review",
+    groupId: "tips-and-tricks",
+    category: "PRACTICAL_TRICK",
+    relatedTopicIds: ["tasks", "definition-of-done", "sprint-retrospective"],
+    content: {
+      en: {
+        title: "Small PRs & Fast Code Reviews",
+        summary:
+          "Keep Pull Requests small (< 300 lines) and review teammates' PRs within 24 hours.",
+        whatIsIt:
+          "An everyday engineering habit: open focused PRs per task rather than one massive end-of-Sprint PR, and prioritize reviewing open PRs first.",
+        whyItMatters:
+          "1,000-line PRs sit unreviewed for days, cause painful merge conflicts, and hide subtle bugs right before Sprint Review.",
+        howWeUseIt:
+          "Tie each small Task to its own PR, add screenshots or test notes in the PR description, and review open PRs before starting new work each morning.",
+        scrumifyNote:
+          "Fast reviews keep tasks moving from 'In Progress' to 'Done' steadily instead of everything piling up on the last day of the Sprint.",
+        example:
+          "Open a 150-line PR for 'Retro modal UI' with a quick screenshot instead of waiting until the entire Retro epic is finished.",
+      },
+      vi: {
+        title: "PR nhỏ & Review trong 24 giờ",
+        summary:
+          "Giữ Pull Request gọn nhẹ (< 300 dòng) và ưu tiên review PR của đồng đội trong vòng 24h.",
+        whatIsIt:
+          "Thói quen kỹ thuật phổ biến: mỗi Task nhỏ mở một PR riêng thay vì gom tất cả vào một PR khổng lồ cuối Sprint.",
+        whyItMatters:
+          "PR dài cả nghìn dòng thường bị ngâm nhiều ngày không ai dám review, dễ xung đột code và lọt bug sát giờ Sprint Review.",
+        howWeUseIt:
+          "Gắn mỗi Task với một PR gọn, kèm ảnh chụp hoặc cách test trong mô tả PR, và tranh thủ review PR mở sẵn vào đầu mỗi buổi.",
+        scrumifyNote:
+          "Review nhanh giúp Task chạy đều sang cột Done suốt cả Sprint thay vì dồn cục vào ngày cuối cùng.",
+        example:
+          "Mở PR ~150 dòng cho phần 'UI modal Retro' kèm ảnh chụp thay vì đợi làm xong toàn bộ tính năng mới mở.",
       },
     },
   },

@@ -2,9 +2,13 @@ export type ScrumHelpTopicGroupId =
   | "getting-started"
   | "product-planning"
   | "during-sprint"
-  | "sprint-completion";
+  | "sprint-completion"
+  | "tips-and-tricks";
 
-export type ScrumHelpCategory = "SCRUM_GUIDE" | "SCRUMIFY_CONVENTION";
+export type ScrumHelpCategory =
+  | "SCRUM_GUIDE"
+  | "SCRUMIFY_CONVENTION"
+  | "PRACTICAL_TRICK";
 
 export type ScrumHelpTopicId =
   | "scrum-overview"
@@ -23,7 +27,14 @@ export type ScrumHelpTopicId =
   | "daily-checkin-note"
   | "increment"
   | "sprint-review"
-  | "sprint-retrospective";
+  | "sprint-retrospective"
+  | "user-story-template"
+  | "acceptance-criteria"
+  | "definition-of-done"
+  | "task-sizing-rule"
+  | "fibonacci-estimation"
+  | "standup-3-questions"
+  | "pr-and-code-review";
 
 export interface ScrumHelpTopicContent {
   title: string;
@@ -52,7 +63,8 @@ export interface ScrumHelpGroup {
     | "scrumHelp.groups.gettingStarted"
     | "scrumHelp.groups.productPlanning"
     | "scrumHelp.groups.duringSprint"
-    | "scrumHelp.groups.sprintCompletion";
+    | "scrumHelp.groups.sprintCompletion"
+    | "scrumHelp.groups.tipsAndTricks";
 }
 
 export type ScrumHelpContextLabelKey =

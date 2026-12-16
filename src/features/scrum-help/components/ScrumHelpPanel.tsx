@@ -8,17 +8,24 @@ import {
   CheckSquareIcon,
   CompassIcon,
   FileEditIcon,
+  FileTextIcon,
   FlagIcon,
   GaugeIcon,
+  GitPullRequestIcon,
   HelpCircleIcon,
   LayersIcon,
+  LightbulbIcon,
+  ListChecksIcon,
   ListIcon,
+  MessageSquareIcon,
   PackageIcon,
   PlayCircleIcon,
   PresentationIcon,
   RepeatIcon,
   SearchIcon,
+  ShieldCheckIcon,
   SparklesIcon,
+  TimerIcon,
   UsersIcon,
   XIcon,
   type LucideIcon,
@@ -31,7 +38,33 @@ import {
   SCRUM_HELP_TOPICS_BY_ID,
 } from "../data";
 import { useScrumHelpContext } from "../hooks";
-import type { ScrumHelpTopicId } from "../types";
+import type { ScrumHelpCategory, ScrumHelpTopicId } from "../types";
+
+const CATEGORY_BADGE_MAP: Record<
+  ScrumHelpCategory,
+  {
+    className: string;
+    labelKey:
+      | "scrumHelp.categories.scrumGuide"
+      | "scrumHelp.categories.scrumifyConvention"
+      | "scrumHelp.categories.practicalTrick";
+    showLightbulb?: boolean;
+  }
+> = {
+  SCRUM_GUIDE: {
+    className: "border-sky-500/30 bg-sky-500/10 text-sky-400",
+    labelKey: "scrumHelp.categories.scrumGuide",
+  },
+  SCRUMIFY_CONVENTION: {
+    className: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+    labelKey: "scrumHelp.categories.scrumifyConvention",
+  },
+  PRACTICAL_TRICK: {
+    className: "border-violet-500/30 bg-violet-500/10 text-violet-400",
+    labelKey: "scrumHelp.categories.practicalTrick",
+    showLightbulb: true,
+  },
+};
 
 const TOPIC_ICON_MAP: Record<ScrumHelpTopicId, LucideIcon> = {
   "scrum-overview": BookOpenIcon,
@@ -51,6 +84,13 @@ const TOPIC_ICON_MAP: Record<ScrumHelpTopicId, LucideIcon> = {
   increment: PackageIcon,
   "sprint-review": PresentationIcon,
   "sprint-retrospective": SparklesIcon,
+  "user-story-template": FileTextIcon,
+  "acceptance-criteria": ListChecksIcon,
+  "definition-of-done": ShieldCheckIcon,
+  "task-sizing-rule": TimerIcon,
+  "fibonacci-estimation": GaugeIcon,
+  "standup-3-questions": MessageSquareIcon,
+  "pr-and-code-review": GitPullRequestIcon,
 };
 
 type ScrumHelpPanelProps = {
@@ -275,14 +315,15 @@ export const ScrumHelpPanel = ({ open, onClose }: ScrumHelpPanelProps) => {
                 <span
                   className={cn(
                     "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-medium",
-                    activeTopic.category === "SCRUM_GUIDE"
-                      ? "border-sky-500/30 bg-sky-500/10 text-sky-400"
-                      : "border-amber-500/30 bg-amber-500/10 text-amber-400",
+                    CATEGORY_BADGE_MAP[activeTopic.category].className,
                   )}
                 >
-                  {activeTopic.category === "SCRUM_GUIDE"
-                    ? t("scrumHelp.categories.scrumGuide")
-                    : t("scrumHelp.categories.scrumifyConvention")}
+                  {CATEGORY_BADGE_MAP[activeTopic.category].showLightbulb && (
+                    <LightbulbIcon className="size-3" />
+                  )}
+                  <span>
+                    {t(CATEGORY_BADGE_MAP[activeTopic.category].labelKey)}
+                  </span>
                 </span>
 
                 {isRelevant && (

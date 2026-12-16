@@ -12,6 +12,9 @@ export const resolveScrumHelpContext = (pathname: string): ScrumHelpContext => {
         "tasks",
         "daily-scrum",
         "daily-checkin-note",
+        "standup-3-questions",
+        "task-sizing-rule",
+        "pr-and-code-review",
       ],
     };
   }
@@ -37,6 +40,8 @@ export const resolveScrumHelpContext = (pathname: string): ScrumHelpContext => {
         "sprint-goal",
         "active-sprint",
         "sprint-review",
+        "fibonacci-estimation",
+        "definition-of-done",
       ],
     };
   }
@@ -50,6 +55,9 @@ export const resolveScrumHelpContext = (pathname: string): ScrumHelpContext => {
         "product-backlog-item",
         "story-points",
         "epics",
+        "user-story-template",
+        "acceptance-criteria",
+        "fibonacci-estimation",
       ],
     };
   }
@@ -71,6 +79,8 @@ export const resolveScrumHelpContext = (pathname: string): ScrumHelpContext => {
         "product-backlog-item",
         "active-sprint",
         "daily-scrum",
+        "task-sizing-rule",
+        "pr-and-code-review",
       ],
     };
   }
