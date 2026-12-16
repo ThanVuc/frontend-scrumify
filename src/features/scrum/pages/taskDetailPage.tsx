@@ -164,6 +164,7 @@ export const TaskDetailPage = () => {
           <ScrumCommentsSection
             comments={comments}
             target={{ type: "task", projectId, taskId: task.id }}
+            isLocked={isParentPbiLocked}
           />
         </div>
 

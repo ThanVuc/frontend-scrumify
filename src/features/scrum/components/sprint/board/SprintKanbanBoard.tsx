@@ -83,6 +83,7 @@ type KanbanColumnProps = {
   columnTasks: TaskResponse[];
   epicNameByPbiId: Map<string, string>;
   selectedTaskId: string | null;
+  readOnly?: boolean;
   onSelectTask: (taskId: string) => void;
 };
 
@@ -92,6 +93,7 @@ const KanbanColumn = ({
   columnTasks,
   epicNameByPbiId,
   selectedTaskId,
+  readOnly = false,
   onSelectTask,
 }: KanbanColumnProps) => {
   const { t } = useTranslation();
@@ -100,6 +102,7 @@ const KanbanColumn = ({
     type: "column",
     accept: "item",
     collisionPriority: 1,
+    disabled: readOnly,
   });
 
   const emptyCopy = COLUMN_EMPTY_STATE_KEYS[columnStatus];
@@ -138,6 +141,17 @@ const KanbanColumn = ({
               {t(emptyCopy.descriptionKey)}
             </p>
           </div>
+        ) : readOnly ? (
+          columnTasks.map((task) => (
+            <SprintKanbanCard
+              key={task.id}
+              projectId={projectId}
+              task={task}
+              epicName={epicNameByPbiId.get(task.pbi.id) ?? null}
+              isSelected={selectedTaskId === task.id}
+              onSelect={onSelectTask}
+            />
+          ))
         ) : (
           columnTasks.map((task, index) => (
             <SortableSprintKanbanCard
@@ -168,6 +182,7 @@ type SprintKanbanBoardProps = {
   tasks: TaskResponse[];
   epicNameByPbiId: Map<string, string>;
   selectedTaskId: string | null;
+  readOnly?: boolean;
   onSelectTask: (taskId: string) => void;
   onMoveTask: (payload: MoveSprintTaskPayload) => Promise<void>;
 };
@@ -177,6 +192,7 @@ export const SprintKanbanBoard = ({
   tasks,
   epicNameByPbiId,
   selectedTaskId,
+  readOnly = false,
   onSelectTask,
   onMoveTask,
 }: SprintKanbanBoardProps) => {
@@ -207,6 +223,25 @@ export const SprintKanbanBoard = ({
   };
 
   const columns = liveColumns ?? groupTasksByStatus(tasks);
+
+  if (readOnly) {
+    return (
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {TASK_STATUS_OPTIONS.map((columnStatus) => (
+          <KanbanColumn
+            key={columnStatus}
+            projectId={projectId}
+            columnStatus={columnStatus}
+            columnTasks={columns[columnStatus]}
+            epicNameByPbiId={epicNameByPbiId}
+            selectedTaskId={selectedTaskId}
+            readOnly
+            onSelectTask={onSelectTask}
+          />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <DragDropProvider

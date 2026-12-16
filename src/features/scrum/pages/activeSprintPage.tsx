@@ -67,6 +67,7 @@ import {
   useProjectPbis,
   useProjectSprints,
   useProjectTasks,
+  useSprintDetail,
   useUpdatePbi,
   useUpdateSprintStatus,
   useUpdateTask,
@@ -121,7 +122,10 @@ const getSuggestedSprintPbiId = (
 export const ActiveSprintPage = () => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
-  const { id } = useParams<{ id: string }>();
+  const { id, sprintId: routeSprintId } = useParams<{
+    id: string;
+    sprintId?: string;
+  }>();
   const projectId = id ?? "";
   const { user: currentUser } = useAuth();
   const outletContext = useOutletContext<Partial<ProjectOutletContext> | null>();
@@ -150,12 +154,14 @@ export const ActiveSprintPage = () => {
   const [isCreatePbiOpen, setIsCreatePbiOpen] = useState(false);
   const [isCreateEpicOpen, setIsCreateEpicOpen] = useState(false);
   const [isAddPbisOpen, setIsAddPbisOpen] = useState(false);
-  const [isHeaderCollapsed, setIsHeaderCollapsed] = useState(true);
+  const [isHeaderCollapsed, setIsHeaderCollapsed] = useState(!routeSprintId);
   const [isCompleteConfirmOpen, setIsCompleteConfirmOpen] = useState(false);
 
   const { data: project, isLoading: isProjectLoading } = useProjectDetail(id);
   const { data: sprintsData, isLoading: isSprintsLoading } =
     useProjectSprints(id);
+  const { data: sprintDetail, isLoading: isSprintDetailLoading } =
+    useSprintDetail(routeSprintId ? id : undefined, routeSprintId);
   const {
     data: backlog,
     isLoading: isBacklogLoading,
@@ -170,13 +176,25 @@ export const ActiveSprintPage = () => {
       (sprint) => normalizeSprintStatus(sprint.status) === SPRINT_STATUS.ACTIVE,
     ) ?? null;
 
-  const activeSprintId = activeSprint?.id ?? project?.activeSprint?.id;
+  const resolvedSprint = routeSprintId
+    ? (sprintDetail?.sprint ?? null)
+    : activeSprint;
+  const activeSprintId =
+    resolvedSprint?.id ??
+    (routeSprintId ? routeSprintId : project?.activeSprint?.id);
   const activeSprintName =
-    activeSprint?.name ?? project?.activeSprint?.name ?? "";
+    resolvedSprint?.name ??
+    (routeSprintId ? "" : project?.activeSprint?.name ?? "");
   const activeStartDate =
-    activeSprint?.startDate ?? project?.activeSprint?.start ?? null;
+    resolvedSprint?.startDate ??
+    (routeSprintId ? null : project?.activeSprint?.start ?? null);
   const activeEndDate =
-    activeSprint?.endDate ?? project?.activeSprint?.end ?? null;
+    resolvedSprint?.endDate ??
+    (routeSprintId ? null : project?.activeSprint?.end ?? null);
+  const isReadOnly = Boolean(
+    resolvedSprint &&
+      normalizeSprintStatus(resolvedSprint.status) === SPRINT_STATUS.COMPLETED,
+  );
 
   const updateTaskMutation = useUpdateTask(id);
   const updatePbiMutation = useUpdatePbi(id);
@@ -336,7 +354,10 @@ export const ActiveSprintPage = () => {
         ? CLIENT_ERROR_CODE.NETWORK_ERROR
         : CLIENT_ERROR_CODE.UNKNOWN_ERROR;
 
-  const isBootstrapping = isProjectLoading || isSprintsLoading;
+  const isBootstrapping =
+    isProjectLoading ||
+    isSprintsLoading ||
+    (Boolean(routeSprintId) && isSprintDetailLoading);
 
   if (isBootstrapping) {
     return (
@@ -513,6 +534,13 @@ export const ActiveSprintPage = () => {
     </DropdownMenu>
   );
 
+  const readOnlyBadge = isReadOnly ? (
+    <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 text-xs font-medium text-amber-400">
+      <LockIcon className="size-3.5" />
+      <span>{t("sprint.board.completedReadOnlyBadge")}</span>
+    </span>
+  ) : null;
+
   return (
     <div className="mx-auto max-w-6xl space-y-3">
       {!isHeaderCollapsed && (
@@ -521,12 +549,13 @@ export const ActiveSprintPage = () => {
             <h1 className="shrink-0 text-base font-semibold tracking-tight text-foreground">
               {activeSprintName}
             </h1>
+            {readOnlyBadge}
             {dateRange && (
               <span className="shrink-0 rounded border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                 {dateRange}
               </span>
             )}
-            {dayProgress && (
+            {!isReadOnly && dayProgress && (
               <span className="shrink-0 text-[11px] font-medium text-foreground-secondary">
                 {t("sprint.board.dayProgress", {
                   current: dayProgress.current,
@@ -534,22 +563,42 @@ export const ActiveSprintPage = () => {
                 })}
               </span>
             )}
-            {activeSprint?.goal && (
+            {resolvedSprint?.goal && (
               <p
-                title={activeSprint.goal}
+                title={resolvedSprint.goal}
                 className="hidden min-w-0 items-center gap-1 text-[11px] italic text-muted-foreground lg:inline-flex"
               >
                 <FlagIcon className="size-3 shrink-0 text-info" />
                 <span className="truncate">
-                  &ldquo;{activeSprint.goal}&rdquo;
+                  &ldquo;{resolvedSprint.goal}&rdquo;
                 </span>
               </p>
             )}
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            {completeSprintControl}
-            {newActionMenu}
+            {isReadOnly ? (
+              <>
+                <Link
+                  to={`/projects/${projectId}/sprints/${activeSprintId}/retrospective`}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-foreground-secondary transition-colors hover:border-foreground/20 hover:bg-surface-elevated hover:text-foreground"
+                >
+                  <MessageSquareQuoteIcon className="size-3.5 text-info" />
+                  <span>{t("sprint.actions.retrospective")}</span>
+                </Link>
+                <Link
+                  to={`/projects/${projectId}/sprints`}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-foreground-secondary transition-colors hover:border-foreground/20 hover:bg-surface-elevated hover:text-foreground"
+                >
+                  <span>{t("sprint.board.backToSprints")}</span>
+                </Link>
+              </>
+            ) : (
+              <>
+                {completeSprintControl}
+                {newActionMenu}
+              </>
+            )}
             <Tooltip>
               <TooltipTrigger
                 render={
@@ -818,8 +867,23 @@ export const ActiveSprintPage = () => {
 
         {isHeaderCollapsed && (
           <div className="ml-auto flex items-center gap-1.5">
-            {completeSprintControl}
-            {newActionMenu}
+            {isReadOnly ? (
+              <>
+                {readOnlyBadge}
+                <Link
+                  to={`/projects/${projectId}/sprints/${activeSprintId}/retrospective`}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-foreground-secondary transition-colors hover:border-foreground/20 hover:bg-surface-elevated hover:text-foreground"
+                >
+                  <MessageSquareQuoteIcon className="size-3.5 text-info" />
+                  <span>{t("sprint.actions.retrospective")}</span>
+                </Link>
+              </>
+            ) : (
+              <>
+                {completeSprintControl}
+                {newActionMenu}
+              </>
+            )}
             <Tooltip>
               <TooltipTrigger
                 render={
@@ -869,6 +933,7 @@ export const ActiveSprintPage = () => {
           tasks={filteredTasks}
           epicNameByPbiId={epicNameByPbiId}
           selectedTaskId={selectedTaskId}
+          readOnly={isReadOnly}
           onSelectTask={setSelectedTaskId}
           onMoveTask={handleMoveTask}
         />
@@ -880,6 +945,7 @@ export const ActiveSprintPage = () => {
           pbis={filteredSprintPbis}
           taskStatsByPbiId={taskStatsByPbiId}
           selectedPbiId={selectedPbiId}
+          readOnly={isReadOnly}
           onSelectPbi={setSelectedPbiId}
           onMovePbi={handleMovePbi}
         />
@@ -892,6 +958,7 @@ export const ActiveSprintPage = () => {
         }}
         projectId={projectId}
         taskId={selectedTaskId}
+        isLocked={isReadOnly}
         members={members}
         pbis={pbis}
       />
@@ -903,18 +970,23 @@ export const ActiveSprintPage = () => {
         }}
         projectId={projectId}
         pbiId={selectedPbiId}
+        isLocked={isReadOnly}
         epics={epics}
-        onAddTask={(targetPbiId) => {
-          setCreateTaskDefaultPbiId(targetPbiId);
-          setIsCreateTaskOpen(true);
-        }}
+        onAddTask={
+          isReadOnly
+            ? undefined
+            : (targetPbiId) => {
+                setCreateTaskDefaultPbiId(targetPbiId);
+                setIsCreateTaskOpen(true);
+              }
+        }
         onSelectTask={(taskId) => {
           setSelectedPbiId(null);
           setSelectedTaskId(taskId);
         }}
       />
 
-      {project && (
+      {project && !isReadOnly && (
         <>
           <CreateTaskDialog
             open={isCreateTaskOpen}

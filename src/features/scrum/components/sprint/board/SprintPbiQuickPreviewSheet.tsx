@@ -244,6 +244,7 @@ type SprintPbiQuickPreviewSheetProps = {
   onOpenChange: (open: boolean) => void;
   projectId: string;
   pbiId: string | null;
+  isLocked?: boolean;
   epics: EpicResponse[];
   onAddTask?: (pbiId: string) => void;
   onSelectTask?: (taskId: string) => void;
@@ -254,6 +255,7 @@ export const SprintPbiQuickPreviewSheet = ({
   onOpenChange,
   projectId,
   pbiId,
+  isLocked: isSheetLocked = false,
   epics,
   onAddTask,
   onSelectTask,
@@ -270,7 +272,7 @@ export const SprintPbiQuickPreviewSheet = ({
   const pointsCancelledRef = useRef(false);
 
   const pbi = data?.pbi;
-  const isLocked = Boolean(pbi?.isLocked);
+  const isLocked = isSheetLocked || Boolean(pbi?.isLocked);
   const isControlsDisabled = updatePbiMutation.isPending || isLocked;
   const tasks = data?.tasks ?? [];
 

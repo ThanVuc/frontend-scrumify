@@ -230,13 +230,22 @@ export const SprintListRow = ({
           )}
 
           {status === SPRINT_STATUS.COMPLETED && (
-            <Link
-              to={`/projects/${projectId}/sprints/${sprint.id}/retrospective`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
-            >
-              <MessageSquareQuoteIcon className="size-3.5 text-info" />
-              <span>{t("sprint.actions.retrospective")}</span>
-            </Link>
+            <>
+              <Link
+                to={`/projects/${projectId}/sprints/${sprint.id}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
+              >
+                <PlayIcon className="size-3.5 text-emerald-400" />
+                <span>{t("sprint.actions.viewHistory")}</span>
+              </Link>
+              <Link
+                to={`/projects/${projectId}/sprints/${sprint.id}/retrospective`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-foreground-secondary transition-colors hover:bg-white/[0.08] hover:text-foreground"
+              >
+                <MessageSquareQuoteIcon className="size-3.5 text-info" />
+                <span>{t("sprint.actions.retrospective")}</span>
+              </Link>
+            </>
           )}
         </div>
       </div>

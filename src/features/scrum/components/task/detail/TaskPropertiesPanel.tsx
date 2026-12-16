@@ -503,6 +503,7 @@ export const TaskPropertiesPanel = ({
         worklogs={worklogs}
         estimatedTimeHour={task.estimatedTimeHour}
         members={members}
+        isLocked={isLocked}
       />
 
       <div className="space-y-2 border-t border-border pt-3 text-xs">

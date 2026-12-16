@@ -73,6 +73,10 @@ export const scrumProjectRoutes: RouteObject[] = [
         element: <ActiveSprintPage />,
       },
       {
+        path: "sprints/:sprintId",
+        element: <ActiveSprintPage />,
+      },
+      {
         path: "sprints",
         element: <SprintListPage />,
       },

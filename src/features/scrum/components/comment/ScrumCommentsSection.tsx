@@ -32,11 +32,13 @@ const formatCommentTimestamp = (value: string, locale: string): string => {
 type ScrumCommentsSectionProps = {
   comments: CommentResponse[];
   target: CommentTarget;
+  isLocked?: boolean;
 };
 
 export const ScrumCommentsSection = ({
   comments,
   target,
+  isLocked = false,
 }: ScrumCommentsSectionProps) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
@@ -206,7 +208,7 @@ export const ScrumCommentsSection = ({
                     )}
                   </div>
 
-                  {isAuthor && !isEditing && (
+                  {!isLocked && isAuthor && !isEditing && (
                     <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
                       <button
                         type="button"
@@ -258,7 +260,7 @@ export const ScrumCommentsSection = ({
                       {t("pbi.detail.descriptionEditHint")}
                     </p>
                   </div>
-                ) : isAuthor ? (
+                ) : !isLocked && isAuthor ? (
                   <div
                     role="button"
                     tabIndex={0}
@@ -285,38 +287,40 @@ export const ScrumCommentsSection = ({
         </div>
       )}
 
-      <div className="rounded-xl border border-border bg-surface p-3 focus-within:border-accent/50">
-        <textarea
-          value={composerText}
-          onChange={(event) => setComposerText(event.target.value)}
-          placeholder={t("comment.placeholder")}
-          rows={3}
-          onKeyDown={(event) => {
-            if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
-              event.preventDefault();
-              handleSubmit();
-            }
-          }}
-          className="w-full resize-none bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
-        />
-        <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/60 pt-2">
-          <span className="text-[11px] text-muted-foreground">
-            {t("comment.shortcutHint")}
-          </span>
-          <Button
-            type="button"
-            size="sm"
-            disabled={!composerText.trim() || createMutation.isPending}
-            onClick={handleSubmit}
-            className="h-7 gap-1.5 bg-accent px-3 text-xs font-medium text-accent-foreground hover:bg-accent-hover disabled:opacity-40"
-          >
-            {createMutation.isPending && (
-              <Loader2Icon className="size-3 animate-spin" />
-            )}
-            {t("comment.submit")}
-          </Button>
+      {!isLocked && (
+        <div className="rounded-xl border border-border bg-surface p-3 focus-within:border-accent/50">
+          <textarea
+            value={composerText}
+            onChange={(event) => setComposerText(event.target.value)}
+            placeholder={t("comment.placeholder")}
+            rows={3}
+            onKeyDown={(event) => {
+              if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+                event.preventDefault();
+                handleSubmit();
+              }
+            }}
+            className="w-full resize-none bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
+          />
+          <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/60 pt-2">
+            <span className="text-[11px] text-muted-foreground">
+              {t("comment.shortcutHint")}
+            </span>
+            <Button
+              type="button"
+              size="sm"
+              disabled={!composerText.trim() || createMutation.isPending}
+              onClick={handleSubmit}
+              className="h-7 gap-1.5 bg-accent px-3 text-xs font-medium text-accent-foreground hover:bg-accent-hover disabled:opacity-40"
+            >
+              {createMutation.isPending && (
+                <Loader2Icon className="size-3 animate-spin" />
+              )}
+              {t("comment.submit")}
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 };

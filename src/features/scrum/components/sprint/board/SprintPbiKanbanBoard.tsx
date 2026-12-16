@@ -83,6 +83,7 @@ type KanbanPbiColumnProps = {
   columnPbis: PbiResponse[];
   taskStatsByPbiId: Map<string, { total: number; done: number }>;
   selectedPbiId: string | null;
+  readOnly?: boolean;
   onSelectPbi: (pbiId: string) => void;
 };
 
@@ -92,6 +93,7 @@ const KanbanPbiColumn = ({
   columnPbis,
   taskStatsByPbiId,
   selectedPbiId,
+  readOnly = false,
   onSelectPbi,
 }: KanbanPbiColumnProps) => {
   const { t } = useTranslation();
@@ -100,6 +102,7 @@ const KanbanPbiColumn = ({
     type: "pbi-column",
     accept: "pbi-item",
     collisionPriority: 1,
+    disabled: readOnly,
   });
 
   const emptyCopy = PBI_COLUMN_EMPTY_STATE_KEYS[columnStatus];
@@ -138,6 +141,17 @@ const KanbanPbiColumn = ({
               {t(emptyCopy.descriptionKey)}
             </p>
           </div>
+        ) : readOnly ? (
+          columnPbis.map((pbi) => (
+            <SprintPbiKanbanCard
+              key={pbi.id}
+              projectId={projectId}
+              pbi={pbi}
+              taskStats={taskStatsByPbiId.get(pbi.id)}
+              isSelected={selectedPbiId === pbi.id}
+              onSelect={onSelectPbi}
+            />
+          ))
         ) : (
           columnPbis.map((pbi) => (
             <DraggableSprintPbiKanbanCard
@@ -165,6 +179,7 @@ type SprintPbiKanbanBoardProps = {
   pbis: PbiResponse[];
   taskStatsByPbiId: Map<string, { total: number; done: number }>;
   selectedPbiId: string | null;
+  readOnly?: boolean;
   onSelectPbi: (pbiId: string) => void;
   onMovePbi: (payload: MoveSprintPbiPayload) => Promise<void>;
 };
@@ -174,6 +189,7 @@ export const SprintPbiKanbanBoard = ({
   pbis,
   taskStatsByPbiId,
   selectedPbiId,
+  readOnly = false,
   onSelectPbi,
   onMovePbi,
 }: SprintPbiKanbanBoardProps) => {
@@ -203,6 +219,25 @@ export const SprintPbiKanbanBoard = ({
   };
 
   const columns = liveColumns ?? groupPbisByStatus(pbis);
+
+  if (readOnly) {
+    return (
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {PBI_STATUS_OPTIONS.map((columnStatus) => (
+          <KanbanPbiColumn
+            key={columnStatus}
+            projectId={projectId}
+            columnStatus={columnStatus}
+            columnPbis={columns[columnStatus]}
+            taskStatsByPbiId={taskStatsByPbiId}
+            selectedPbiId={selectedPbiId}
+            readOnly
+            onSelectPbi={onSelectPbi}
+          />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <DragDropProvider

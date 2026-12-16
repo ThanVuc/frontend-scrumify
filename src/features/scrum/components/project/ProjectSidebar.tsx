@@ -58,6 +58,9 @@ export const getProjectSectionTitleKey = (
   ) {
     return "projectNav.retrospective" as const;
   }
+  if (pathname.startsWith(`${basePath}/sprints/`)) {
+    return "projectNav.sprintHistory" as const;
+  }
   if (pathname === `${basePath}/sprints`) {
     return "projectNav.allSprints" as const;
   }

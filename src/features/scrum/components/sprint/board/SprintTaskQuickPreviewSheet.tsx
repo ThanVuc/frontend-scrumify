@@ -712,6 +712,7 @@ export const SprintTaskQuickPreviewSheet = ({
                 worklogs={worklogs}
                 estimatedTimeHour={task.estimatedTimeHour}
                 members={members}
+                isLocked={effectiveIsLocked}
               />
 
               <div className="space-y-2 border-t border-border pt-4">

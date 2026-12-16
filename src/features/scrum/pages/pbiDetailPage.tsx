@@ -176,6 +176,7 @@ export const PbiDetailPage = () => {
           <ScrumCommentsSection
             comments={detail.comments ?? []}
             target={{ type: "pbi", pbiId: pbi.id }}
+            isLocked={isLocked}
           />
         </div>
 

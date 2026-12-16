@@ -41,6 +41,7 @@ type TaskWorklogSectionProps = {
   worklogs: WorklogResponse[];
   estimatedTimeHour?: number | null;
   members: MemberDetail[];
+  isLocked?: boolean;
 };
 
 export const TaskWorklogSection = ({
@@ -49,6 +50,7 @@ export const TaskWorklogSection = ({
   worklogs,
   estimatedTimeHour,
   members,
+  isLocked = false,
 }: TaskWorklogSectionProps) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
@@ -84,6 +86,7 @@ export const TaskWorklogSection = ({
   };
 
   const handleOpenAdd = () => {
+    if (isLocked) return;
     setHoursDraft("1");
     setLogDateDraft(getTodayIsoDate());
     setDescDraft("");
@@ -180,14 +183,16 @@ export const TaskWorklogSection = ({
           <span className="rounded-md bg-indigo-400/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-indigo-300">
             {totalLogged}h{estimate > 0 ? ` / ${estimate}h` : ""}
           </span>
-          <button
-            type="button"
-            onClick={handleOpenAdd}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-indigo-300 transition-colors hover:bg-indigo-400/10 hover:text-indigo-200"
-          >
-            <PlusIcon className="size-3" />
-            <span>{t("task.worklog.log")}</span>
-          </button>
+          {!isLocked && (
+            <button
+              type="button"
+              onClick={handleOpenAdd}
+              className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-indigo-300 transition-colors hover:bg-indigo-400/10 hover:text-indigo-200"
+            >
+              <PlusIcon className="size-3" />
+              <span>{t("task.worklog.log")}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -366,23 +371,27 @@ export const TaskWorklogSection = ({
                     <span className="text-[10px] text-muted-foreground">
                       {formatShortDate(entry.logDate || entry.createdAt, locale)}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => handleStartEdit(entry)}
-                      aria-label={t("common.edit")}
-                      className="rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground group-hover:opacity-100"
-                    >
-                      <PencilIcon className="size-3" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={deleteMutation.isPending}
-                      onClick={() => handleDelete(entry.id)}
-                      aria-label={t("task.worklog.delete")}
-                      className="rounded p-0.5 text-muted-foreground opacity-0 hover:text-destructive group-hover:opacity-100"
-                    >
-                      <Trash2Icon className="size-3" />
-                    </button>
+                    {!isLocked && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleStartEdit(entry)}
+                          aria-label={t("common.edit")}
+                          className="rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground group-hover:opacity-100"
+                        >
+                          <PencilIcon className="size-3" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={deleteMutation.isPending}
+                          onClick={() => handleDelete(entry.id)}
+                          aria-label={t("task.worklog.delete")}
+                          className="rounded p-0.5 text-muted-foreground opacity-0 hover:text-destructive group-hover:opacity-100"
+                        >
+                          <Trash2Icon className="size-3" />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
 
