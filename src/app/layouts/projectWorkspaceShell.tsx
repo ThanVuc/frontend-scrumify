@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useLocation, useParams } from "react-router-dom";
 import { DailyCheckinGuard } from "@/features/daily-checkin";
+import { recordProjectVisit } from "@/features/daily-news";
 import { DailyNoteFloatingPanel } from "@/features/daily-note";
 import {
   GUIDANCE_SCOPE,
@@ -12,6 +13,8 @@ import {
   useSprintRetrospective,
 } from "@/features/retrospective";
 import { useProjectDetail } from "@/features/scrum";
+import { queryClient } from "@/lib/query-client";
+import { DAILY_NEWS_QUERY_KEYS } from "@/shared/constants/queryKeys";
 
 type RouteGuidanceContext = {
   scope: GuidanceScope;
@@ -74,6 +77,17 @@ export const ProjectWorkspaceShell = () => {
   };
 
   const activeSprintId = project?.activeSprint?.id;
+
+  useEffect(() => {
+    if (!id) return;
+    void recordProjectVisit(id)
+      .then(() =>
+        queryClient.invalidateQueries({
+          queryKey: DAILY_NEWS_QUERY_KEYS.workspace,
+        }),
+      )
+      .catch(() => undefined);
+  }, [id]);
   const { data: activeSprintRetro } = useSprintRetrospective(
     id,
     activeSprintId,

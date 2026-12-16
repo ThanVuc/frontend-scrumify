@@ -952,5 +952,48 @@
     "conflictTitle": "Daily Note updated by a teammate",
     "conflictDescription": "Another member saved changes first. Reloaded the latest version.",
     "close": "Close Daily Note"
+  },
+  "dailyNews": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "workspaceBadge": "Personal Workspace",
+    "subtitle": "Here's what's happening across your workspace.",
+    "newProject": "New project",
+    "loadErrorTitle": "Unable to load Daily News",
+    "overview": {
+      "ariaLabel": "Personal Overview",
+      "myTasks": "My Tasks",
+      "myTasksHint": "unfinished assigned",
+      "inProgress": "In Progress",
+      "inProgressHint": "active right now",
+      "tasksDone": "Tasks Done",
+      "tasksDoneHint": "of {{total}} total tasks",
+      "activeProjects": "Active Projects",
+      "activeProjectsHint": "with running sprints"
+    },
+    "continueWorking": {
+      "title": "Continue Working",
+      "subtitle": "Pick up where you left off.",
+      "viewAll": "View all tasks",
+      "dueToday": "Due today",
+      "overdueDate": "Overdue ({{date}})",
+      "dueDate": "Due {{date}}",
+      "emptyTitle": "All caught up",
+      "emptyDescription": "You have no unfinished assigned tasks across your projects."
+    },
+    "recentProjects": {
+      "title": "Recent Projects",
+      "subtitle": "Jump back into your projects.",
+      "viewAll": "View all",
+      "activeSprintStatus": "{{name}} · Active",
+      "noActiveSprint": "No active sprint",
+      "doneUnit": "done",
+      "justNow": "Just now",
+      "emptyTitle": "No recent projects",
+      "emptyDescription": "Projects you open will appear here for quick access."
+    }
   }
 }

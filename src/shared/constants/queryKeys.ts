@@ -42,3 +42,7 @@ export const DAILY_NOTE_QUERY_KEYS = {
   byDate: (projectId: string | undefined, noteDate: string) =>
     ["projects", projectId, "daily-notes", noteDate] as const,
 };
+
+export const DAILY_NEWS_QUERY_KEYS = {
+  workspace: ["daily-news"] as const,
+};

@@ -952,5 +952,48 @@
     "conflictTitle": "Ghi chú đã được đồng đội cập nhật",
     "conflictDescription": "Một thành viên khác đã lưu thay đổi trước. Đã tải lại phiên bản mới nhất.",
     "close": "Đóng Ghi chú hằng ngày"
+  },
+  "dailyNews": {
+    "greeting": {
+      "morning": "Chào buổi sáng, {{name}}",
+      "afternoon": "Chào buổi chiều, {{name}}",
+      "evening": "Chào buổi tối, {{name}}"
+    },
+    "workspaceBadge": "Không gian cá nhân",
+    "subtitle": "Tổng quan nhanh các công việc và dự án của bạn.",
+    "newProject": "Dự án mới",
+    "loadErrorTitle": "Không thể tải Tin tức hằng ngày",
+    "overview": {
+      "ariaLabel": "Tổng quan cá nhân",
+      "myTasks": "Task của tôi",
+      "myTasksHint": "chưa hoàn thành",
+      "inProgress": "Đang thực hiện",
+      "inProgressHint": "đang làm hiện tại",
+      "tasksDone": "Đã hoàn thành",
+      "tasksDoneHint": "trên tổng {{total}} task",
+      "activeProjects": "Dự án đang chạy",
+      "activeProjectsHint": "có sprint đang mở"
+    },
+    "continueWorking": {
+      "title": "Tiếp tục công việc",
+      "subtitle": "Quay lại đúng chỗ bạn đang làm dở.",
+      "viewAll": "Xem tất cả task",
+      "dueToday": "Hết hạn hôm nay",
+      "overdueDate": "Quá hạn ({{date}})",
+      "dueDate": "Hạn {{date}}",
+      "emptyTitle": "Bạn đã xử lý hết công việc",
+      "emptyDescription": "Hiện không có task chưa hoàn thành nào được giao cho bạn."
+    },
+    "recentProjects": {
+      "title": "Dự án gần đây",
+      "subtitle": "Truy cập nhanh lại các dự án vừa mở.",
+      "viewAll": "Xem tất cả",
+      "activeSprintStatus": "{{name}} · Đang chạy",
+      "noActiveSprint": "Chưa có sprint đang chạy",
+      "doneUnit": "xong",
+      "justNow": "Vừa xong",
+      "emptyTitle": "Chưa có dự án gần đây",
+      "emptyDescription": "Các dự án bạn truy cập sẽ hiển thị tại đây để mở nhanh."
+    }
   }
 }

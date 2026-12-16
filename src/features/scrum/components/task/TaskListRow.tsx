@@ -39,8 +39,12 @@ export const TaskListRow = ({ projectId, task }: TaskListRowProps) => {
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex shrink-0 items-center gap-1.5">
-          <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
-          <TaskWorkTypeBadge workType={task.workType} />
+          <div className="w-20 shrink-0">
+            <TaskCodeBadge code={task.code} isDebt={task.isDebt} />
+          </div>
+          <div className="w-28 shrink-0">
+            <TaskWorkTypeBadge workType={task.workType} />
+          </div>
         </div>
         <TaskStatusIcon status={task.status} className="shrink-0" />
 

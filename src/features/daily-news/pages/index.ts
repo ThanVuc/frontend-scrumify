@@ -1,0 +1,1 @@
+export { DailyNewsPage } from "./dailyNewsPage";
