@@ -15,7 +15,7 @@ const REASON_OPTIONS: readonly NoWorklogReason[] = [
 type DailyCheckinReasonSelectorProps = {
   selectedReason: NoWorklogReason | null;
   customReason: string;
-  onSelectReason: (reason: NoWorklogReason) => void;
+  onSelectReason: (reason: NoWorklogReason | null) => void;
   onCustomReasonChange: (value: string) => void;
 };
 
@@ -72,7 +72,7 @@ export const DailyCheckinReasonSelector = ({
                 <button
                   key={reason}
                   type="button"
-                  onClick={() => onSelectReason(reason)}
+                  onClick={() => onSelectReason(isSelected ? null : reason)}
                   className={cn(
                     "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                     isSelected

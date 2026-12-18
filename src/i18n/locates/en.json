@@ -47,6 +47,10 @@
     "sprintHistory": "Sprint History",
     "retrospective": "Retrospective",
     "actionItems": "Action Items",
+    "statistics": "Statistics",
+    "sprintStatistic": "Sprint Statistic",
+    "historySprintStatistic": "History Sprint Statistic",
+    "myStatistic": "My Statistic",
     "dailyNote": "Daily Note",
     "scrumHelp": "Scrum Help",
     "backToProjects": "Back to Projects",
@@ -1058,6 +1062,147 @@
       "scrumifyNote": "Scrumify Note",
       "practicalExample": "Practical Example",
       "relatedConcepts": "Related Concepts"
+    }
+  },
+  "statistics": {
+    "common": {
+      "spUnit": "SP",
+      "estimated": "Estimated",
+      "actual": "Actual",
+      "dayLabel": "Day {{day}}",
+      "noData": "No data available yet.",
+      "none": "None"
+    },
+    "sprint": {
+      "title": "Sprint Statistic",
+      "subtitle": "Live progress, burndown, and effort tracking for the active sprint.",
+      "activeBadge": "Active",
+      "dayProgress": "Day {{current}} of {{total}}",
+      "kpisAria": "Active Sprint KPIs",
+      "emptyTitle": "No active sprint right now",
+      "emptyDescription": "Start a sprint from All Sprints to track live burndown and task progress, or inspect past performance in History Sprint Statistic.",
+      "viewHistoryCta": "View History Sprint Statistic",
+      "kpis": {
+        "totalSp": "Total Story Points",
+        "completedSp": "Completed Story Points",
+        "completedSpSub": "{{percent}} of committed SP",
+        "tasksCompleted": "Tasks Completed",
+        "tasksCompletedSub": "{{percent}} done",
+        "totalLoggedHours": "Total Logged Hours",
+        "estimatedSub": "of {{hours}} estimated"
+      },
+      "burndown": {
+        "title": "Sprint Burndown Chart",
+        "subtitle": "Ideal vs. actual remaining Story Points across sprint days.",
+        "ideal": "Ideal",
+        "actual": "Actual"
+      },
+      "pbiProgress": {
+        "title": "PBI Completion Progress",
+        "subtitle": "Product Backlog Items completed in this sprint.",
+        "completed": "{{count}} completed",
+        "remaining": "{{count}} remaining"
+      },
+      "taskStatus": {
+        "title": "Task Status Distribution",
+        "subtitle": "Current breakdown of sprint tasks by workflow status.",
+        "total": "{{count}} total"
+      },
+      "workTypeHours": {
+        "title": "Estimated vs Actual Hours",
+        "subtitle": "Effort comparison grouped by task work type."
+      },
+      "dailyHours": {
+        "title": "Daily Logged Hours Trend",
+        "subtitle": "Worklog hours recorded per day across the sprint.",
+        "logged": "Logged Hours",
+        "avgPerDay": "Avg {{hours}} / day"
+      }
+    },
+    "history": {
+      "title": "History Sprint Statistic",
+      "subtitle": "Review historical sprint velocity and completed sprint delivery outcomes.",
+      "readOnlyBadge": "Read-only",
+      "sprintLabel": "Sprint:",
+      "mostRecent": "Most Recent",
+      "completedBadge": "Completed",
+      "kpisAria": "Selected Sprint KPIs",
+      "emptyTitle": "No completed sprints yet",
+      "emptyDescription": "Once your team completes a sprint, its immutable velocity and delivery snapshot will appear here.",
+      "velocity": {
+        "title": "Historical Sprint Velocity",
+        "subtitle": "Committed vs. delivered Story Points across the last 5 completed sprints (avg velocity: {{avg}} SP).",
+        "committed": "Committed SP",
+        "delivered": "Delivered SP"
+      },
+      "detailsHeading": "{{name}} Details",
+      "kpis": {
+        "committedSp": "Committed Story Points",
+        "deliveredSp": "Delivered Story Points",
+        "deliveryRate": "Delivery Rate",
+        "loggedHours": "Total Logged Hours",
+        "estimatedSub": "of {{hours}} estimated"
+      },
+      "commitmentVsDelivered": {
+        "title": "Commitment vs Delivered",
+        "subtitle": "Planned scope compared against completed delivery.",
+        "pbiCompletion": "PBI Completion",
+        "taskCompletion": "Task Completion"
+      },
+      "effort": {
+        "title": "Estimated vs Actual Hours",
+        "subtitle": "Snapshot of estimated effort vs. total logged hours.",
+        "variance": "Variance (Logged - Estimated)"
+      }
+    },
+    "me": {
+      "title": "My Statistic",
+      "subtitle": "Private insights into your completed tasks, logged hours, and estimation accuracy.",
+      "privateBadge": "Private to you",
+      "rangeAria": "Sprint range filter",
+      "kpisAria": "Personal KPIs",
+      "emptyTitle": "No completed personal tasks yet",
+      "emptyDescription": "Complete tasks in a finished sprint to see your estimation accuracy, bias, and personal delivery summary.",
+      "ranges": {
+        "all": "All Sprints",
+        "last3": "Last 3 Sprints",
+        "last5": "Last 5 Sprints"
+      },
+      "kpis": {
+        "completedTasks": "Completed Tasks",
+        "totalLoggedHours": "Total Logged Hours",
+        "estimateAccuracy": "Estimate Accuracy",
+        "accuracyTooltip": "Percentage of evaluated tasks where actual logged hours were within ±25% of the estimated hours.",
+        "estimationBias": "Estimation Bias",
+        "biasOver": "Tasks took longer on average",
+        "biasUnder": "Tasks finished faster on average",
+        "biasBalanced": "On target on average"
+      },
+      "accuracyTrend": {
+        "title": "Estimate Accuracy Trend",
+        "subtitle": "Your estimation accuracy percentage across completed sprints.",
+        "seriesLabel": "Accuracy (%)"
+      },
+      "breakdown": {
+        "title": "Estimation Breakdown",
+        "subtitle": "Evaluated tasks classified by ±25% tolerance.",
+        "evaluatedCount": "{{count}} evaluated",
+        "noEvaluated": "No tasks with both estimated and logged hours in this range.",
+        "accurate": "Accurate (±25%)",
+        "underestimated": "Underestimated (>+25%)",
+        "overestimated": "Overestimated (<-25%)"
+      },
+      "sprintHours": {
+        "title": "Estimated vs Actual Hours",
+        "subtitle": "Your estimated hours vs. logged hours per completed sprint."
+      },
+      "completionSummary": {
+        "title": "Task Completion Summary",
+        "subtitle": "Personal delivery pace and consistency across selected sprints.",
+        "avgHoursPerTask": "Average Hours per Task",
+        "finishedWithinSprint": "Finished Within Sprint",
+        "mostAccurateSprint": "Most Accurate Sprint"
+      }
     }
   }
 }

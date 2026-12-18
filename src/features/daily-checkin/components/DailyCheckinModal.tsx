@@ -106,10 +106,12 @@ export const DailyCheckinModal = ({
     data.assignedTasks.some((task) => task.hasWorklog);
   const needsReason = hasAnyGlobalTasks && !hasAnyLoggedWork;
   const isOtherSelected = selectedReason === NO_WORKLOG_REASON.OTHER;
-  const isReasonValid = Boolean(
-    selectedReason && (!isOtherSelected || customReason.trim().length > 0),
-  );
-  const canComplete = !hasAnyGlobalTasks || hasAnyLoggedWork || isReasonValid;
+  const isOtherMissingText =
+    isOtherSelected && customReason.trim().length === 0;
+  const isReasonValid = Boolean(selectedReason && !isOtherMissingText);
+  const canComplete =
+    (!hasAnyGlobalTasks || hasAnyLoggedWork || isReasonValid) &&
+    !isOtherMissingText;
 
   const handleStageUpdate = (
     taskId: string,
@@ -135,7 +137,7 @@ export const DailyCheckinModal = ({
     const taskUpdatesList = Object.values(stagedUpdates);
     const payload: CompleteDailyCheckinRequest = {
       ...(taskUpdatesList.length > 0 ? { taskUpdates: taskUpdatesList } : {}),
-      ...(needsReason && selectedReason
+      ...(selectedReason && !isOtherMissingText
         ? {
             noWorklogReason: selectedReason,
             ...(isOtherSelected ? { customReason: customReason.trim() } : {}),
@@ -175,17 +177,17 @@ export const DailyCheckinModal = ({
       ? completeMutation.error.message
       : null;
 
-  const footerHint = !needsReason
-    ? hasAnyGlobalTasks
-      ? t("dailyCheckin.footer.ready")
-      : t("dailyCheckin.footer.noReasonRequired")
-    : isOtherSelected && !customReason.trim()
-      ? t("dailyCheckin.footer.enterOtherReason")
+  const footerHint = isOtherMissingText
+    ? t("dailyCheckin.footer.enterOtherReason")
+    : !needsReason
+      ? hasAnyGlobalTasks
+        ? t("dailyCheckin.footer.ready")
+        : t("dailyCheckin.footer.noReasonRequired")
       : !selectedReason
         ? t("dailyCheckin.footer.selectReasonHint")
         : t("dailyCheckin.footer.ready");
 
-  const isReadyTone = !hasAnyGlobalTasks || hasAnyLoggedWork || isReasonValid;
+  const isReadyTone = canComplete;
 
   return (
     <Dialog
@@ -258,29 +260,19 @@ export const DailyCheckinModal = ({
 
             <section className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {!hasVisibleTasks ? (
-                <>
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-6 py-10 text-center">
-                    <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-elevated text-muted-foreground">
-                      <ClipboardCheckIcon className="size-5" />
-                    </div>
-                    <div className="flex max-w-sm flex-col gap-1">
-                      <h2 className="text-sm font-semibold text-foreground">
-                        {t("dailyCheckin.empty.title")}
-                      </h2>
-                      <p className="text-xs leading-relaxed text-muted-foreground">
-                        {t("dailyCheckin.empty.description")}
-                      </p>
-                    </div>
+                <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-6 py-10 text-center">
+                  <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-elevated text-muted-foreground">
+                    <ClipboardCheckIcon className="size-5" />
                   </div>
-                  {needsReason && (
-                    <DailyCheckinReasonSelector
-                      selectedReason={selectedReason}
-                      customReason={customReason}
-                      onSelectReason={setSelectedReason}
-                      onCustomReasonChange={setCustomReason}
-                    />
-                  )}
-                </>
+                  <div className="flex max-w-sm flex-col gap-1">
+                    <h2 className="text-sm font-semibold text-foreground">
+                      {t("dailyCheckin.empty.title")}
+                    </h2>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {t("dailyCheckin.empty.description")}
+                    </p>
+                  </div>
+                </div>
               ) : (
                 <>
                   <div className="space-y-2">
@@ -337,20 +329,20 @@ export const DailyCheckinModal = ({
                     </div>
                   </div>
 
-                  {needsReason ? (
-                    <DailyCheckinReasonSelector
-                      selectedReason={selectedReason}
-                      customReason={customReason}
-                      onSelectReason={setSelectedReason}
-                      onCustomReasonChange={setCustomReason}
-                    />
-                  ) : (
+                  {!needsReason && (
                     <p className="text-[11px] text-muted-foreground">
                       {t("dailyCheckin.tasks.partialReminder")}
                     </p>
                   )}
                 </>
               )}
+
+              <DailyCheckinReasonSelector
+                selectedReason={selectedReason}
+                customReason={customReason}
+                onSelectReason={setSelectedReason}
+                onCustomReasonChange={setCustomReason}
+              />
             </section>
 
             <footer className="flex shrink-0 items-center justify-between gap-4 border-t border-border bg-surface px-6 py-3.5">

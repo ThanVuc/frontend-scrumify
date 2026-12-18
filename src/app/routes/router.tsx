@@ -7,6 +7,7 @@ import {
 import { ProtectedRoute } from "@/components/common";
 import { authRoutes } from "@/features/auth/router";
 import { retrospectiveProjectRoutes } from "@/features/retrospective";
+import { statisticsProjectRoutes } from "@/features/statistics";
 import {
   scrumProjectRoutes,
   scrumRootRoutes,
@@ -45,6 +46,7 @@ const projectRoutesWithRetrospective: RouteObject[] = scrumProjectRoutes.map(
           children: [
             ...(route.children ?? []),
             ...retrospectiveProjectRoutes,
+            ...statisticsProjectRoutes,
           ],
         }
       : route,

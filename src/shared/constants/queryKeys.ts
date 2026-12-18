@@ -46,3 +46,14 @@ export const DAILY_NOTE_QUERY_KEYS = {
 export const DAILY_NEWS_QUERY_KEYS = {
   workspace: ["daily-news"] as const,
 };
+
+export const STATISTICS_QUERY_KEYS = {
+  projectRoot: (projectId: string | undefined) =>
+    ["projects", projectId, "statistics"] as const,
+  activeSprint: (projectId: string | undefined) =>
+    ["projects", projectId, "statistics", "sprint"] as const,
+  history: (projectId: string | undefined, sprintId?: string) =>
+    ["projects", projectId, "statistics", "history", sprintId ?? "latest"] as const,
+  me: (projectId: string | undefined, range = "ALL") =>
+    ["projects", projectId, "statistics", "me", range] as const,
+};

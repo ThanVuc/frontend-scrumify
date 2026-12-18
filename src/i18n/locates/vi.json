@@ -47,6 +47,10 @@
     "sprintHistory": "Lịch sử Sprint",
     "retrospective": "Retrospective",
     "actionItems": "Action Items",
+    "statistics": "Thống kê",
+    "sprintStatistic": "Thống kê Sprint",
+    "historySprintStatistic": "Lịch sử Sprint",
+    "myStatistic": "Thống kê cá nhân",
     "dailyNote": "Ghi chú hằng ngày",
     "scrumHelp": "Hướng dẫn Scrum",
     "backToProjects": "Quay lại Dự án",
@@ -1058,6 +1062,147 @@
       "scrumifyNote": "Ghi chú của Scrumify",
       "practicalExample": "Ví dụ thực tế",
       "relatedConcepts": "Khái niệm liên quan"
+    }
+  },
+  "statistics": {
+    "common": {
+      "spUnit": "SP",
+      "estimated": "Ước lượng",
+      "actual": "Thực tế",
+      "dayLabel": "Ngày {{day}}",
+      "noData": "Chưa có dữ liệu.",
+      "none": "Không có"
+    },
+    "sprint": {
+      "title": "Thống kê Sprint",
+      "subtitle": "Theo dõi tiến độ, biểu đồ burndown và giờ làm thực tế của Sprint đang chạy.",
+      "activeBadge": "Đang chạy",
+      "dayProgress": "Ngày {{current}} / {{total}}",
+      "kpisAria": "Chỉ số Sprint đang chạy",
+      "emptyTitle": "Hiện chưa có Sprint đang chạy",
+      "emptyDescription": "Hãy bắt đầu một Sprint từ danh sách Tất cả Sprint để theo dõi burndown, hoặc xem lại hiệu suất ở Lịch sử Sprint.",
+      "viewHistoryCta": "Xem Lịch sử Sprint",
+      "kpis": {
+        "totalSp": "Tổng Story Points",
+        "completedSp": "Story Points hoàn thành",
+        "completedSpSub": "{{percent}} tổng SP cam kết",
+        "tasksCompleted": "Task hoàn thành",
+        "tasksCompletedSub": "Đạt {{percent}}",
+        "totalLoggedHours": "Tổng giờ đã log",
+        "estimatedSub": "trên {{hours}} ước lượng"
+      },
+      "burndown": {
+        "title": "Biểu đồ Sprint Burndown",
+        "subtitle": "So sánh Story Points còn lại lý tưởng và thực tế qua các ngày Sprint.",
+        "ideal": "Lý tưởng",
+        "actual": "Thực tế"
+      },
+      "pbiProgress": {
+        "title": "Tiến độ hoàn thành PBI",
+        "subtitle": "Số lượng PBI đã hoàn thành trong Sprint này.",
+        "completed": "{{count}} đã xong",
+        "remaining": "{{count}} còn lại"
+      },
+      "taskStatus": {
+        "title": "Phân bổ trạng thái Task",
+        "subtitle": "Tỷ lệ Task trong Sprint theo từng trạng thái xử lý.",
+        "total": "Tổng {{count}}"
+      },
+      "workTypeHours": {
+        "title": "Giờ Ước lượng vs Thực tế",
+        "subtitle": "So sánh nỗ lực ước lượng và giờ đã log theo loại công việc."
+      },
+      "dailyHours": {
+        "title": "Xu hướng giờ log hằng ngày",
+        "subtitle": "Tổng số giờ worklog được ghi nhận mỗi ngày trong Sprint.",
+        "logged": "Giờ đã log",
+        "avgPerDay": "TB {{hours}} / ngày"
+      }
+    },
+    "history": {
+      "title": "Lịch sử Sprint",
+      "subtitle": "Xem lại vận tốc (velocity) và kết quả bàn giao của các Sprint đã hoàn thành.",
+      "readOnlyBadge": "Chỉ đọc",
+      "sprintLabel": "Sprint:",
+      "mostRecent": "Gần nhất",
+      "completedBadge": "Đã hoàn thành",
+      "kpisAria": "Chỉ số Sprint đã chọn",
+      "emptyTitle": "Chưa có Sprint nào hoàn thành",
+      "emptyDescription": "Sau khi nhóm hoàn thành một Sprint, dữ liệu vận tốc và kết quả bất biến sẽ hiển thị tại đây.",
+      "velocity": {
+        "title": "Vận tốc Sprint qua các kỳ",
+        "subtitle": "Story Points cam kết và bàn giao trong 5 Sprint hoàn thành gần nhất (vận tốc TB: {{avg}} SP).",
+        "committed": "SP cam kết",
+        "delivered": "SP bàn giao"
+      },
+      "detailsHeading": "Chi tiết {{name}}",
+      "kpis": {
+        "committedSp": "Story Points cam kết",
+        "deliveredSp": "Story Points bàn giao",
+        "deliveryRate": "Tỷ lệ bàn giao",
+        "loggedHours": "Tổng giờ đã log",
+        "estimatedSub": "trên {{hours}} ước lượng"
+      },
+      "commitmentVsDelivered": {
+        "title": "Cam kết vs Bàn giao",
+        "subtitle": "Khối lượng kế hoạch so với kết quả hoàn thành thực tế.",
+        "pbiCompletion": "Hoàn thành PBI",
+        "taskCompletion": "Hoàn thành Task"
+      },
+      "effort": {
+        "title": "Giờ Ước lượng vs Thực tế",
+        "subtitle": "Bản ghi bất biến giữa giờ ước lượng và giờ đã log.",
+        "variance": "Chênh lệch (Thực tế - Ước lượng)"
+      }
+    },
+    "me": {
+      "title": "Thống kê cá nhân",
+      "subtitle": "Góc nhìn riêng tư về số task hoàn thành, giờ đã log và độ chính xác ước lượng của bạn.",
+      "privateBadge": "Chỉ mình bạn thấy",
+      "rangeAria": "Bộ lọc khoảng Sprint",
+      "kpisAria": "Chỉ số cá nhân",
+      "emptyTitle": "Chưa có task hoàn thành nào",
+      "emptyDescription": "Hoàn thành task trong một Sprint đã kết thúc để xem độ chính xác ước lượng và tổng kết cá nhân.",
+      "ranges": {
+        "all": "Tất cả Sprint",
+        "last3": "3 Sprint gần nhất",
+        "last5": "5 Sprint gần nhất"
+      },
+      "kpis": {
+        "completedTasks": "Task đã hoàn thành",
+        "totalLoggedHours": "Tổng giờ đã log",
+        "estimateAccuracy": "Độ chính xác ước lượng",
+        "accuracyTooltip": "Tỷ lệ các task được đánh giá có giờ thực tế nằm trong ngưỡng ±25% so với giờ ước lượng.",
+        "estimationBias": "Độ lệch ước lượng",
+        "biasOver": "Trung bình làm lâu hơn ước lượng",
+        "biasUnder": "Trung bình xong nhanh hơn ước lượng",
+        "biasBalanced": "Trung bình khớp với ước lượng"
+      },
+      "accuracyTrend": {
+        "title": "Xu hướng độ chính xác ước lượng",
+        "subtitle": "Tỷ lệ ước lượng chính xác của bạn qua các Sprint đã hoàn thành.",
+        "seriesLabel": "Độ chính xác (%)"
+      },
+      "breakdown": {
+        "title": "Phân bổ ước lượng",
+        "subtitle": "Phân loại các task được đánh giá theo ngưỡng ±25%.",
+        "evaluatedCount": "{{count}} task đánh giá",
+        "noEvaluated": "Chưa có task nào đủ cả giờ ước lượng và giờ log trong khoảng này.",
+        "accurate": "Chính xác (±25%)",
+        "underestimated": "Ước lượng thiếu (>+25%)",
+        "overestimated": "Ước lượng dư (<-25%)"
+      },
+      "sprintHours": {
+        "title": "Giờ Ước lượng vs Thực tế",
+        "subtitle": "So sánh giờ ước lượng và giờ đã log của bạn theo từng Sprint."
+      },
+      "completionSummary": {
+        "title": "Tổng kết hoàn thành Task",
+        "subtitle": "Nhịp độ và sự ổn định cá nhân qua các Sprint đã chọn.",
+        "avgHoursPerTask": "Giờ trung bình mỗi Task",
+        "finishedWithinSprint": "Xong đúng hạn Sprint",
+        "mostAccurateSprint": "Sprint ước lượng chuẩn nhất"
+      }
     }
   }
 }

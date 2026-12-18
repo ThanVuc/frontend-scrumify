@@ -1,18 +1,22 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  ActivityIcon,
+  BarChart3Icon,
   BellIcon,
   CalendarIcon,
   ChevronDownIcon,
   CirclePlayIcon,
   ClipboardCheckIcon,
   Columns3Icon,
+  HistoryIcon,
   LayoutGridIcon,
   LayersIcon,
   ListIcon,
   ListTodoIcon,
   PlusIcon,
   SlidersHorizontalIcon,
+  UserIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -67,6 +71,18 @@ export const getProjectSectionTitleKey = (
   if (pathname.startsWith(`${basePath}/retrospective/action-items`)) {
     return "projectNav.actionItems" as const;
   }
+  if (pathname.startsWith(`${basePath}/statistics/sprint`)) {
+    return "projectNav.sprintStatistic" as const;
+  }
+  if (pathname.startsWith(`${basePath}/statistics/history`)) {
+    return "projectNav.historySprintStatistic" as const;
+  }
+  if (pathname.startsWith(`${basePath}/statistics/me`)) {
+    return "projectNav.myStatistic" as const;
+  }
+  if (pathname.startsWith(`${basePath}/statistics`)) {
+    return "projectNav.statistics" as const;
+  }
 
   return "projectNav.overview" as const;
 };
@@ -94,6 +110,7 @@ export const ProjectSidebar = ({
 
   const [isBacklogOpen, setIsBacklogOpen] = useState(true);
   const [isSprintsOpen, setIsSprintsOpen] = useState(true);
+  const [isStatisticsOpen, setIsStatisticsOpen] = useState(true);
 
   const basePath = `/projects/${projectId}`;
 
@@ -134,6 +151,24 @@ export const ProjectSidebar = ({
     },
   ];
 
+  const statisticsItems = [
+    {
+      title: t("projectNav.sprintStatistic"),
+      path: `${basePath}/statistics/sprint`,
+      icon: ActivityIcon,
+    },
+    {
+      title: t("projectNav.historySprintStatistic"),
+      path: `${basePath}/statistics/history`,
+      icon: HistoryIcon,
+    },
+    {
+      title: t("projectNav.myStatistic"),
+      path: `${basePath}/statistics/me`,
+      icon: UserIcon,
+    },
+  ];
+
   const collapsedNavItems: Array<{
     title: string;
     path: string;
@@ -147,6 +182,7 @@ export const ProjectSidebar = ({
     },
     ...sprintItems,
     ...backlogItems,
+    ...statisticsItems,
   ];
 
   return (
@@ -366,6 +402,55 @@ export const ProjectSidebar = ({
                     {isBacklogOpen && (
                       <SidebarMenuSub className="mt-1 border-border py-0.5">
                         {backlogItems.map((item) => {
+                          const Icon = item.icon;
+                          const isActive =
+                            activePath === item.path ||
+                            activePath.startsWith(`${item.path}/`);
+
+                          return (
+                            <SidebarMenuSubItem key={item.path}>
+                              <SidebarMenuSubButton
+                                render={<button type="button" />}
+                                isActive={isActive}
+                                onClick={() => onSelectItem(item.path)}
+                                className="h-8 w-full cursor-pointer rounded-md px-2.5 text-[13px] text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:bg-white/[0.07] data-active:text-foreground"
+                              >
+                                <Icon
+                                  className={cn(
+                                    "size-4",
+                                    isActive
+                                      ? "text-info"
+                                      : "text-muted-foreground",
+                                  )}
+                                />
+                                <span>{item.title}</span>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          );
+                        })}
+                      </SidebarMenuSub>
+                    )}
+                  </SidebarMenuItem>
+
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      tooltip={t("projectNav.statistics")}
+                      onClick={() => setIsStatisticsOpen((prev) => !prev)}
+                      className="rounded-lg text-[13px] font-medium text-foreground-secondary transition-colors hover:bg-white/[0.04] hover:text-foreground"
+                    >
+                      <BarChart3Icon className="size-4 text-muted-foreground" />
+                      <span>{t("projectNav.statistics")}</span>
+                      <ChevronDownIcon
+                        className={cn(
+                          "ml-auto size-4 text-muted-foreground transition-transform duration-200",
+                          !isStatisticsOpen && "-rotate-90",
+                        )}
+                      />
+                    </SidebarMenuButton>
+
+                    {isStatisticsOpen && (
+                      <SidebarMenuSub className="mt-1 border-border py-0.5">
+                        {statisticsItems.map((item) => {
                           const Icon = item.icon;
                           const isActive =
                             activePath === item.path ||
