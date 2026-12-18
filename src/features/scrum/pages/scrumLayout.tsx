@@ -31,7 +31,7 @@ export const ScrumLayout = () => {
 
   return (
     <SidebarProvider
-      defaultOpen={false}
+      defaultOpen={true}
       style={{ "--sidebar-width": "13rem" } as CSSProperties}
     >
       <ScrumSidebar

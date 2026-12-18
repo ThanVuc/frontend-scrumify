@@ -78,7 +78,7 @@ export const ProjectLayout = () => {
 
   return (
     <SidebarProvider
-      defaultOpen={false}
+      defaultOpen={true}
       style={{ "--sidebar-width": "15.5rem" } as CSSProperties}
     >
       <ProjectSidebar

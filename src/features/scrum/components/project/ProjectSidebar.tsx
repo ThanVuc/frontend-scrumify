@@ -1,22 +1,18 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ActivityIcon,
-  BarChart3Icon,
   BellIcon,
-  CalendarIcon,
-  ChevronDownIcon,
+  ChartNoAxesCombinedIcon,
   CirclePlayIcon,
-  ClipboardCheckIcon,
   Columns3Icon,
   HistoryIcon,
   LayoutGridIcon,
   LayersIcon,
+  ListChecksIcon,
   ListIcon,
   ListTodoIcon,
   PlusIcon,
-  SlidersHorizontalIcon,
   UserIcon,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,9 +25,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
@@ -87,6 +80,20 @@ export const getProjectSectionTitleKey = (
   return "projectNav.overview" as const;
 };
 
+type ProjectSidebarNavItem = {
+  title: string;
+  path: string;
+  icon: LucideIcon;
+  hasDot?: boolean;
+  matchPrefix?: boolean;
+};
+
+type ProjectSidebarSection = {
+  id: string;
+  title: string;
+  items: ProjectSidebarNavItem[];
+};
+
 type ProjectSidebarProps = {
   projectId: string;
   activePath: string;
@@ -108,31 +115,15 @@ export const ProjectSidebar = ({
   const { state, isMobile } = useSidebar();
   const isCollapsed = state === "collapsed" && !isMobile;
 
-  const [isBacklogOpen, setIsBacklogOpen] = useState(true);
-  const [isSprintsOpen, setIsSprintsOpen] = useState(true);
-  const [isStatisticsOpen, setIsStatisticsOpen] = useState(true);
-
   const basePath = `/projects/${projectId}`;
 
-  const backlogItems = [
-    {
-      title: t("projectNav.allPbis"),
-      path: `${basePath}/pbis`,
-      icon: ListIcon,
-    },
-    {
-      title: t("projectNav.allTasks"),
-      path: `${basePath}/tasks`,
-      icon: ListTodoIcon,
-    },
-    {
-      title: t("projectNav.epics"),
-      path: `${basePath}/epics`,
-      icon: LayersIcon,
-    },
-  ];
+  const overviewItem: ProjectSidebarNavItem = {
+    title: t("projectNav.overview"),
+    path: basePath,
+    icon: LayoutGridIcon,
+  };
 
-  const sprintItems = [
+  const sprintItems: ProjectSidebarNavItem[] = [
     {
       title: t("projectNav.activeSprint"),
       path: `${basePath}/sprints/active`,
@@ -147,43 +138,80 @@ export const ProjectSidebar = ({
     {
       title: t("projectNav.actionItems"),
       path: `${basePath}/retrospective/action-items`,
-      icon: ClipboardCheckIcon,
+      icon: ListChecksIcon,
     },
   ];
 
-  const statisticsItems = [
+  const backlogItems: ProjectSidebarNavItem[] = [
+    {
+      title: t("projectNav.allPbis"),
+      path: `${basePath}/pbis`,
+      icon: ListIcon,
+      matchPrefix: true,
+    },
+    {
+      title: t("projectNav.allTasks"),
+      path: `${basePath}/tasks`,
+      icon: ListTodoIcon,
+      matchPrefix: true,
+    },
+    {
+      title: t("projectNav.epics"),
+      path: `${basePath}/epics`,
+      icon: LayersIcon,
+      matchPrefix: true,
+    },
+  ];
+
+  const statisticsItems: ProjectSidebarNavItem[] = [
     {
       title: t("projectNav.sprintStatistic"),
       path: `${basePath}/statistics/sprint`,
-      icon: ActivityIcon,
+      icon: ChartNoAxesCombinedIcon,
+      matchPrefix: true,
     },
     {
       title: t("projectNav.historySprintStatistic"),
       path: `${basePath}/statistics/history`,
       icon: HistoryIcon,
+      matchPrefix: true,
     },
     {
       title: t("projectNav.myStatistic"),
       path: `${basePath}/statistics/me`,
       icon: UserIcon,
+      matchPrefix: true,
     },
   ];
 
-  const collapsedNavItems: Array<{
-    title: string;
-    path: string;
-    icon: typeof LayoutGridIcon;
-    hasDot?: boolean;
-  }> = [
+  const workspaceSections: ProjectSidebarSection[] = [
     {
-      title: t("projectNav.overview"),
-      path: basePath,
-      icon: LayoutGridIcon,
+      id: "sprints",
+      title: t("projectNav.sprints"),
+      items: sprintItems,
     },
-    ...sprintItems,
-    ...backlogItems,
-    ...statisticsItems,
+    {
+      id: "backlog",
+      title: t("projectNav.productBacklog"),
+      items: backlogItems,
+    },
+    {
+      id: "insights",
+      title: t("projectNav.statistics"),
+      items: statisticsItems,
+    },
   ];
+
+  const collapsedGroups: ProjectSidebarNavItem[][] = [
+    [overviewItem],
+    sprintItems,
+    backlogItems,
+    statisticsItems,
+  ];
+
+  const isItemActive = (item: ProjectSidebarNavItem) =>
+    activePath === item.path ||
+    (Boolean(item.matchPrefix) && activePath.startsWith(`${item.path}/`));
 
   return (
     <Sidebar collapsible="icon">
@@ -230,33 +258,55 @@ export const ProjectSidebar = ({
             </div>
           </SidebarHeader>
 
-          <SidebarContent className="px-0 py-3">
-            <SidebarMenu className="items-center gap-1.5">
-              {collapsedNavItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activePath === item.path;
+          <SidebarContent className="overflow-x-hidden px-0 py-3 group-data-[collapsible=icon]:overflow-y-auto">
+            <div className="flex flex-col items-center gap-2.5">
+              {collapsedGroups.map((group, groupIndex) => (
+                <div
+                  key={group[0]?.path ?? groupIndex}
+                  className="flex w-full flex-col items-center gap-2.5"
+                >
+                  {groupIndex > 0 && (
+                    <div
+                      aria-hidden="true"
+                      className="h-px w-6 bg-border/70"
+                    />
+                  )}
+                  <SidebarMenu className="items-center gap-1">
+                    {group.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = isItemActive(item);
 
-                return (
-                  <SidebarMenuItem key={item.path}>
-                    <SidebarMenuButton
-                      tooltip={item.title}
-                      isActive={isActive}
-                      onClick={() => onSelectItem(item.path)}
-                      className="relative justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground data-active:bg-white/[0.08] data-active:text-foreground"
-                    >
-                      <Icon className="size-4" />
-                      {item.hasDot && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-sky-400"
-                        />
-                      )}
-                      <span className="sr-only">{item.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
+                      return (
+                        <SidebarMenuItem key={item.path}>
+                          <SidebarMenuButton
+                            tooltip={item.title}
+                            isActive={isActive}
+                            onClick={() => onSelectItem(item.path)}
+                            className="relative justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground data-active:bg-white/[0.08] data-active:text-foreground"
+                          >
+                            <Icon
+                              className={cn(
+                                "size-4",
+                                isActive
+                                  ? "text-info"
+                                  : "text-muted-foreground",
+                              )}
+                            />
+                            {item.hasDot && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-sky-400"
+                              />
+                            )}
+                            <span className="sr-only">{item.title}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      );
+                    })}
+                  </SidebarMenu>
+                </div>
+              ))}
+            </div>
           </SidebarContent>
         </>
       ) : (
@@ -294,7 +344,7 @@ export const ProjectSidebar = ({
           </SidebarHeader>
 
           <SidebarContent className="px-2 py-3">
-            <div className="px-1 pb-3">
+            <div className="px-1 pb-2.5">
               <button
                 type="button"
                 onClick={onNewTask}
@@ -310,177 +360,77 @@ export const ProjectSidebar = ({
               </button>
             </div>
 
+            <div className="px-1 pb-2">
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    tooltip={overviewItem.title}
+                    isActive={isItemActive(overviewItem)}
+                    onClick={() => onSelectItem(overviewItem.path)}
+                    className="rounded-lg text-[13px] font-medium text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:border data-active:border-border data-active:bg-white/[0.07] data-active:text-foreground"
+                  >
+                    <LayoutGridIcon
+                      className={cn(
+                        "size-4",
+                        isItemActive(overviewItem)
+                          ? "text-info"
+                          : "text-muted-foreground",
+                      )}
+                    />
+                    <span>{overviewItem.title}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </div>
+
             <SidebarGroup className="px-1 py-0">
               <SidebarGroupLabel className="px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
                 {t("projectNav.workspace")}
               </SidebarGroupLabel>
 
-              <SidebarGroupContent>
-                <SidebarMenu className="gap-1">
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      tooltip={t("projectNav.overview")}
-                      isActive={activePath === basePath}
-                      onClick={() => onSelectItem(basePath)}
-                      className="rounded-lg text-[13px] font-medium text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:border data-active:border-border data-active:bg-white/[0.07] data-active:text-foreground"
-                    >
-                      <LayoutGridIcon
-                        className={cn(
-                          "size-4",
-                          activePath === basePath
-                            ? "text-info"
-                            : "text-muted-foreground",
-                        )}
-                      />
-                      <span>{t("projectNav.overview")}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      tooltip={t("projectNav.sprints")}
-                      onClick={() => setIsSprintsOpen((prev) => !prev)}
-                      className="rounded-lg text-[13px] font-medium text-foreground-secondary transition-colors hover:bg-white/[0.04] hover:text-foreground"
-                    >
-                      <CalendarIcon className="size-4 text-muted-foreground" />
-                      <span>{t("projectNav.sprints")}</span>
-                      <ChevronDownIcon
-                        className={cn(
-                          "ml-auto size-4 text-muted-foreground transition-transform duration-200",
-                          !isSprintsOpen && "-rotate-90",
-                        )}
-                      />
-                    </SidebarMenuButton>
-
-                    {isSprintsOpen && (
-                      <SidebarMenuSub className="mt-1 border-border py-0.5">
-                        {sprintItems.map((item) => {
-                          const Icon = item.icon;
-                          const isActive = activePath === item.path;
-
-                          return (
-                            <SidebarMenuSubItem key={item.path}>
-                              <SidebarMenuSubButton
-                                render={<button type="button" />}
-                                isActive={isActive}
-                                onClick={() => onSelectItem(item.path)}
-                                className="h-8 w-full cursor-pointer rounded-md px-2.5 text-[13px] text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:bg-white/[0.07] data-active:text-foreground"
-                              >
-                                <Icon
-                                  className={cn(
-                                    "size-4",
-                                    isActive
-                                      ? "text-info"
-                                      : "text-muted-foreground",
-                                  )}
-                                />
-                                <span>{item.title}</span>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          );
-                        })}
-                      </SidebarMenuSub>
+              <SidebarGroupContent className="flex flex-col">
+                {workspaceSections.map((section, sectionIndex) => (
+                  <div
+                    key={section.id}
+                    className={cn(
+                      "flex flex-col gap-1",
+                      sectionIndex > 0 &&
+                        "mt-2.5 border-t border-border/60 pt-2.5",
                     )}
-                  </SidebarMenuItem>
+                  >
+                    <div className="px-2 py-1 text-[13px] font-semibold text-foreground">
+                      {section.title}
+                    </div>
 
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      tooltip={t("projectNav.productBacklog")}
-                      onClick={() => setIsBacklogOpen((prev) => !prev)}
-                      className="rounded-lg text-[13px] font-medium text-foreground-secondary transition-colors hover:bg-white/[0.04] hover:text-foreground"
-                    >
-                      <SlidersHorizontalIcon className="size-4 text-muted-foreground" />
-                      <span>{t("projectNav.productBacklog")}</span>
-                      <ChevronDownIcon
-                        className={cn(
-                          "ml-auto size-4 text-muted-foreground transition-transform duration-200",
-                          !isBacklogOpen && "-rotate-90",
-                        )}
-                      />
-                    </SidebarMenuButton>
+                    <SidebarMenu className="gap-0.5 pl-2">
+                      {section.items.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = isItemActive(item);
 
-                    {isBacklogOpen && (
-                      <SidebarMenuSub className="mt-1 border-border py-0.5">
-                        {backlogItems.map((item) => {
-                          const Icon = item.icon;
-                          const isActive =
-                            activePath === item.path ||
-                            activePath.startsWith(`${item.path}/`);
-
-                          return (
-                            <SidebarMenuSubItem key={item.path}>
-                              <SidebarMenuSubButton
-                                render={<button type="button" />}
-                                isActive={isActive}
-                                onClick={() => onSelectItem(item.path)}
-                                className="h-8 w-full cursor-pointer rounded-md px-2.5 text-[13px] text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:bg-white/[0.07] data-active:text-foreground"
-                              >
-                                <Icon
-                                  className={cn(
-                                    "size-4",
-                                    isActive
-                                      ? "text-info"
-                                      : "text-muted-foreground",
-                                  )}
-                                />
-                                <span>{item.title}</span>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          );
-                        })}
-                      </SidebarMenuSub>
-                    )}
-                  </SidebarMenuItem>
-
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      tooltip={t("projectNav.statistics")}
-                      onClick={() => setIsStatisticsOpen((prev) => !prev)}
-                      className="rounded-lg text-[13px] font-medium text-foreground-secondary transition-colors hover:bg-white/[0.04] hover:text-foreground"
-                    >
-                      <BarChart3Icon className="size-4 text-muted-foreground" />
-                      <span>{t("projectNav.statistics")}</span>
-                      <ChevronDownIcon
-                        className={cn(
-                          "ml-auto size-4 text-muted-foreground transition-transform duration-200",
-                          !isStatisticsOpen && "-rotate-90",
-                        )}
-                      />
-                    </SidebarMenuButton>
-
-                    {isStatisticsOpen && (
-                      <SidebarMenuSub className="mt-1 border-border py-0.5">
-                        {statisticsItems.map((item) => {
-                          const Icon = item.icon;
-                          const isActive =
-                            activePath === item.path ||
-                            activePath.startsWith(`${item.path}/`);
-
-                          return (
-                            <SidebarMenuSubItem key={item.path}>
-                              <SidebarMenuSubButton
-                                render={<button type="button" />}
-                                isActive={isActive}
-                                onClick={() => onSelectItem(item.path)}
-                                className="h-8 w-full cursor-pointer rounded-md px-2.5 text-[13px] text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:bg-white/[0.07] data-active:text-foreground"
-                              >
-                                <Icon
-                                  className={cn(
-                                    "size-4",
-                                    isActive
-                                      ? "text-info"
-                                      : "text-muted-foreground",
-                                  )}
-                                />
-                                <span>{item.title}</span>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          );
-                        })}
-                      </SidebarMenuSub>
-                    )}
-                  </SidebarMenuItem>
-                </SidebarMenu>
+                        return (
+                          <SidebarMenuItem key={item.path}>
+                            <SidebarMenuButton
+                              tooltip={item.title}
+                              isActive={isActive}
+                              onClick={() => onSelectItem(item.path)}
+                              className="h-8 rounded-lg px-2.5 text-[13px] font-normal text-foreground-subtle transition-colors hover:bg-white/[0.04] hover:text-foreground data-active:bg-white/[0.07] data-active:font-medium data-active:text-foreground"
+                            >
+                              <Icon
+                                className={cn(
+                                  "size-4",
+                                  isActive
+                                    ? "text-info"
+                                    : "text-muted-foreground",
+                                )}
+                              />
+                              <span className="truncate">{item.title}</span>
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        );
+                      })}
+                    </SidebarMenu>
+                  </div>
+                ))}
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
